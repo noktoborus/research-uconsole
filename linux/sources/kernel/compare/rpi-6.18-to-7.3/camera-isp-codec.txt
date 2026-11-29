@@ -1,0 +1,3 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+media: v4l2-subdev: Extend VIDIOC_SUBDEV_S_ROUTING error codes
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types

@@ -1,0 +1,4 @@
+hwmon: Add RP1 ADC and temperature driver
+hwmon: rp1-adc: fix spinlock leak on errors
+pwm: Add support for RP1 PWM
+rtc: rtc-rpi: Add simple RTC driver for Raspberry Pi

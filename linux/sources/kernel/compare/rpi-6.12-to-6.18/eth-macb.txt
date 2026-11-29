@@ -1,0 +1,33 @@
+Merge tag 'batadv-next-pullrequest-20250710' of git://git.open-mesh.org/linux-merge
+Revert "net: cadence: macb: sama7g5_emac: Remove USARIO CLKEN flag"
+Revert "net: macb: add TX stall watchdog as defence-in-depth safety net"
+Revert "net: macb: drop destructive ISR read, use IMR barrier in macb_tx_poll"
+Revert "net: macb: gate TX stall watchdog on netif_carrier_ok, use warn_ratelimited"
+Revert "net: macb: re-check ISR after IER re-enable in macb_tx_poll"
+net: cadence: macb: Add support for Raspberry Pi RP1 ethernet controller
+net: cadence: macb: Enable RMII for SAMA7 gem
+net: cadence: macb: Expose REFCLK as a device tree property
+net: cadence: macb: add EEE LPI statistics counters
+net: cadence: macb: add ethtool EEE support
+net: cadence: macb: convert from round_rate() to determine_rate()
+net: cadence: macb: enable EEE for Raspberry Pi RP1
+net: cadence: macb: implement EEE TX LPI support
+net: cadence: macb: sama7g5_emac: Remove USARIO CLKEN flag
+net: macb: Add TAPRIO traffic scheduling support
+net: macb: Add capability-based QBV detection and Versal support
+net: macb: Also set DMA coherent mask
+net: macb: Fix offset error in gem_update_stats
+net: macb: Validate the value of base_time properly
+net: macb: add TX stall timeout callback to recover from lost TSTART write
+net: macb: add TX stall watchdog as defence-in-depth safety net
+net: macb: drop destructive ISR read, use IMR barrier in macb_tx_poll
+net: macb: fix dma_alloc_coherent() leak on macb_alloc() error paths
+net: macb: flush PCIe posted write after TSTART doorbell
+net: macb: gate PCIe posted-write flush behind MACB_CAPS_PCIE_POSTED_WRITES
+net: macb: gate TX stall watchdog on netif_carrier_ok, use warn_ratelimited
+net: macb: move ring size computation to functions
+net: macb: put the "mdio" child node reference on success
+net: macb: re-check ISR after IER re-enable in macb_tx_poll
+net: macb: remove illusion about TBQPH/RBQPH being per-queue
+net: macb: single dma_alloc_coherent() for DMA descriptors
+net: macb: sort #includes

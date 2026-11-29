@@ -1,0 +1,42 @@
+2026-10-24, uConsole with a CM5 Lite, kernel 6.12.93-v8+, as root over ssh
+
+root@uconsole:~# xxd /proc/device-tree/battery@0/charge-full-design-microamp-hours
+00000000: 0011 1700                                ....
+root@uconsole:~# xxd /proc/device-tree/battery@0/energy-full-design-microwatt-hours
+00000000: 0267 3c00                                .g<.
+
+root@uconsole:~# grep -n -i 'battery\|^\[' /boot/firmware/config.txt
+1:[pi4]
+19:[pi5]
+31:[all]
+34:#dtoverlay=32-battery
+35:dtoverlay=clockworkpi-custom-battery,energy_full_design_uwh=40320000,charge_full_design_uah=11200000
+
+root@uconsole:~# sudo vclog -m | grep -i -A2 battery
+007415.621: Loaded overlay 'clockworkpi-custom-battery'
+007421.858: dtparam: energy_full_design_uwh=40320000
+007428.304: dtparam: charge_full_design_uah=1120000
+
+root@uconsole:~# modinfo axp20x_battery | head; dkms status
+filename:       /lib/modules/6.12.93-v8+/kernel/drivers/power/supply/axp20x_battery.ko.xz
+license:        GPL
+author:         Quentin Schulz <quentin.schulz@free-electrons.com>
+description:    Battery power supply driver for AXP20X and AXP22X PMICs
+srcversion:     EED14E994D4F3F5413482A1
+alias:          of:N*T*Cx-powers,axp813-battery-power-supplyC*
+alias:          of:N*T*Cx-powers,axp813-battery-power-supply
+alias:          of:N*T*Cx-powers,axp717-battery-power-supplyC*
+alias:          of:N*T*Cx-powers,axp717-battery-power-supply
+alias:          of:N*T*Cx-powers,axp221-battery-power-supplyC*
+rtw88/0.6, 6.12.93-v8+, aarch64: installed
+
+root@uconsole:~# vcgencmd version
+2026/09/25 15:59:09
+Copyright (c) 2012 Broadcom
+version 1accd665 (release) (embedded)
+root@uconsole:~# vcgencmd bootloader_version
+2026/09/25 15:59:09
+version 1accd6659983613cd104973ce2432da14f1a7682 (release)
+timestamp 1790351949
+update-time 1790800631
+capabilities 0x0000007f

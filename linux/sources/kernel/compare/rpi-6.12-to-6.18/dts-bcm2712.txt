@@ -1,0 +1,34 @@
+ARM: dts: bcm2712: add eee dtparam for Pi5 and CM5
+ARM: dts: bcm2712: re-enable EEE on Pi5 and CM5 PHY
+BCM2708: Add core Device Tree support
+DT: rp1: remove dwc3 parkmode-disable-hs quirk
+DTS: set default nvme Host Memory Buffer size to 32MB on BCM2711/2
+Merge tag 'perf-urgent-2025-06-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip
+Revert "arm64: dts: Revert to upstream"
+Revert "arm64: dts: broadcom: Revert to upstream of bcm2712-d-rpi-5-b.dts"
+arm64: dts: Remove the Pi5 FIRMWARE_UPDATED guards
+arm64: dts: Revert to upstream
+arm64: dts: bcm2712: Add external clock for RP1 chipset on Rpi5
+arm64: dts: broadcom: Add board DTS for Rpi5 which includes RP1 node
+arm64: dts: broadcom: Add overlay for RP1 device
+arm64: dts: broadcom: Assign clock rates in eth node for RPi5
+arm64: dts: broadcom: Enable RP1 ethernet for Raspberry Pi 5
+arm64: dts: broadcom: Enable USB devicetree entries for Rpi5
+arm64: dts: broadcom: Revert to upstream of bcm2712-d-rpi-5-b.dts
+arm64: dts: broadcom: amend the comment about the role of BCM2712 board DTS
+arm64: dts: broadcom: bcm2712-d-rpi-5-b: add fixes for pinctrl/pinctrl_aon
+arm64: dts: broadcom: bcm2712-d-rpi-5-b: update uart10 interrupt
+arm64: dts: broadcom: bcm2712-rpi.dtsi: add light DMAs
+arm64: dts: broadcom: bcm2712: Add UARTA controller node
+arm64: dts: broadcom: bcm2712: Add one more GPIO node
+arm64: dts: broadcom: bcm2712: Add pin controller nodes
+arm64: dts: broadcom: bcm2712: Add second SDHCI controller node
+arm64: dts: broadcom: bcm2712: Add watchdog DT node
+arm64: dts: broadcom: bcm2712: rpi-5: Add ethernet0 alias
+arm64: dts: broadcom: delete redundant pcie enablement nodes
+arm64: dts: broadcom: rp1: Add USB nodes
+arm64: dts: rp1: Add ethernet DT node
+arm64: dts: rp1: Add support for RaspberryPi's RP1 device
+arm64: dts: rp1: Declare the PIO interrupts
+arm64: dts: rp1: Mux SPI chip-select pins as GPIO
+of: Improve compatibility with old Pi 5 firmware

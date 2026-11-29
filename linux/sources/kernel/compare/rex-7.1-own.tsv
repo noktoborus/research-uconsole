@@ -1,0 +1,6 @@
+d483ba90b2	Rex	2026-07-23	Added: ClockworkPi Drivers
+0c3e0efeba	Ruben Paz	2026-07-23	power: supply: axp20x_battery: fix voltage_now cache assignment (#8)
+4ea54f379c	Oleg Proshkin	2026-07-23	mfd: axp20x: preserve CHGLED bit on power-off for AXP221/AXP223 (#9)
+96485a82d2	Oleg Proshkin	2026-07-23	backlight: ocp8178: only re-enter 1-wire mode on cold start (#10)
+5d816f6a3e	Rex	2026-07-25	Added: OpenVPN to be built as module
+210b58abde	Rex	2026-07-25	Added: M5Stack Cardputer Zero Drivers

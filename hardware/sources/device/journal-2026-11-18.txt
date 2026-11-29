@@ -1,0 +1,37 @@
+# 2026-11-18, uConsole with a CM5 and the HackerGadgets board with two 21700 cells: `journalctl`, the end of a boot; pasted by the user; the lines ending in `>` were cut by journalctl
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: Discharging
+Nov 18 09:22:51 uconsole waybar[1179]: [2026-11-18 09:22:51.430] [info] Bar removed from output: DSI-2
+Nov 18 09:22:51 uconsole raspberry-pi-wireplumber-hdmi[3951]: card 1 (vc4hdmi0): a display with no sound: the profiles fit
+Nov 18 09:22:51 uconsole raspberry-pi-wireplumber-hdmi[3951]: card 2 (vc4hdmi1): no display
+Nov 18 09:22:51 uconsole systemd[1037]: Finished WirePlumber probes the vc4hdmi cards again.
+Nov 18 09:22:51 uconsole kernel: usb 1-1.1: USB disconnect, device number 3
+Nov 18 09:22:52 uconsole kernel: hwmon hwmon3: Undervoltage detected!
+Nov 18 09:22:54 uconsole kernel: hwmon hwmon3: Voltage normalised
+Nov 18 09:22:56 uconsole axp22x-soft-battery[552]: the AXP is silent: the end of the run
+Nov 18 09:22:56 uconsole axp22x-soft-battery[552]: run of a discharge: started 1794978353, 4623 s, 463 reads, charge out 810 mA>
+Nov 18 09:22:56 uconsole axp22x-soft-battery[552]:   Q_full 810 mAh, E_full 3288 mWh, V_end 4027 mV, table 4201981,4177026,4162>
+Nov 18 09:22:56 uconsole axp22x-soft-battery[552]: the run failed the check: V_end 4027000 uV not in 2700000..3800000
+Nov 18 09:22:56 uconsole axp22x-soft-battery[552]: run of a discharge saved: /var/lib/axp22x-soft-battery/discharge/invalid/000>
+Nov 18 09:22:56 uconsole axp22x-soft-battery[552]: power off
+Nov 18 09:22:56 uconsole systemd[1]: Poweroff requested from client PID 3986 ('systemctl') (unit axp22x-soft-battery.service)...
+Nov 18 09:22:56 uconsole systemd[1]: Shutting down.
+Nov 18 09:22:56 uconsole systemd-shutdown[1]: Syncing filesystems and block devices.
+Nov 18 09:22:56 uconsole systemd-shutdown[1]: Sending SIGTERM to remaining processes...
+Nov 18 09:22:56 uconsole systemd-journald[202]: Received SIGTERM from PID 1 (systemd-shutdow).
+Nov 18 09:22:56 uconsole obexd[1349]: Terminating
+Nov 18 09:22:56 uconsole bluetoothd[553]: Terminating
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: org.bluez appeared
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: Bluetooth Adapter /org/bluez/hci0 found
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: player org.mpris.MediaPlayer2.playerctld at :1.34 found
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: org.bluez.obex appeared
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: Bluetooth Obex Client /org/bluez/obex found
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: Bluetooth Adapter /org/bluez/hci0 removed
+Nov 18 09:22:56 uconsole mpris-proxy[1071]: org.bluez disappeared
+Nov 18 09:22:56 uconsole sshd[635]: Received signal 15; terminating.

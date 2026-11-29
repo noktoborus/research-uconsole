@@ -1,0 +1,33 @@
+# The AXP228 on 2026-11-08, on charge near the end. Read from the bus
+# (i2cget -f -y 3 0x34, each pair until two reads agree) and from sysfs,
+# by the user; pasted into the session as it came.
+
+E2:E3 = 0xa2 0xcb, charge_now = 12968592 uAh (12968 mAh)
+
+uconsole ~ # sensors
+axp_hwmon-isa-000a
+Adapter: ISA adapter
+in1:           4.11 V
+in2:         779.00 mV
+temp1:        +37.5°C
+curr1:       529.00 mA
+curr2:         0.00 A
+
+axp20x_battery-isa-000a
+Adapter: ISA adapter
+in0:           4.11 V  (min =  +2.90 V, max =  +4.20 V)
+power1:        2.14 W
+curr1:       529.00 mA
+
+B8 0xe0  B9 0xe3  E4 0xe1  E5 0xe4
+E0:E1 0x98 0x53 valid=1 9066 mAh
+E2:E3 0xa2 0xd6 valid=1 12984 mAh
+
+uconsole ~ # grep . /sys/class/power_supply/axp20x-battery/{capacity,charge_full_design,energy_full_design}
+/sys/class/power_supply/axp20x-battery/capacity:99
+/sys/class/power_supply/axp20x-battery/charge_full_design:9067000
+/sys/class/power_supply/axp20x-battery/energy_full_design:33309000
+uconsole ~ # grep -n custom-battery /boot/config.txt -A2
+37:dtoverlay=clockworkpi-custom-battery
+38-dtparam=charge_full_design_uah=9067000
+39-dtparam=energy_full_design_uwh=33309000

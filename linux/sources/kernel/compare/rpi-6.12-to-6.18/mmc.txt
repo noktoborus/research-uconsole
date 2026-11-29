@@ -1,0 +1,12 @@
+Merge tag 'perf-urgent-2025-06-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip
+Revert "mmc/host/sdhci-of-dwcmshc: Revert to upstream"
+drivers: mmc: sdhci-brcmstb: improve bcm2712 card removal handling
+drivers: sdhci-brcmstb: work around mystery CQE CMD_IDLE_TIMER trampling
+mmc: brcmstb: add support for BCM2712
+mmc: sdhci-brcmstb: Drop the use of sdhci_pltfm_free()
+mmc: sdhci-brcmstb: add hs400_downgrade callback for bcm2712
+mmc: sdhci-brcmstb: use modern PM macros
+mmc: sdhci-of-dwcmshc: Drop the use of sdhci_pltfm_free()
+mmc: sdhci-of-dwcmshc: use modern PM macros
+mmc: use downstream DT property to modify CQE and/or SD CQ behaviour
+sdhci: Add SD Express hook

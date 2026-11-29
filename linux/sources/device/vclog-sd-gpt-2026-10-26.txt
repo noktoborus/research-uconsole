@@ -1,0 +1,66 @@
+$ sudo vclog -m
+007192.190: AB: P:N C:1
+007192.197: PCI2 init
+007192.206: PCI2 reset
+007192.213: PCIe scan 00001de4:00000001
+007192.222: RP1_CHIP_INFO 20001927
+007192.232: RPi: BOOTLOADER release VERSION:1accd665 DATE: 2026/09/25 TIME: 15:59:09
+007192.244: MFG_VER: 2
+007192.255: BOOTMODE: 0x06 partition 0 build-ts BUILD_TIMESTAMP=1790351949 serial 9652dc6f boardrev d041a0 stc 6494742
+007192.268: EEPROM ID 0xef4015
+007192.278: SFDP v1.5 Param v1.5 Capacity 2048KB
+007192.287:  state 03
+007192.297: usb_pd_init status 0
+007192.307: SD HOST: 200000000 CTL0: 0x00800000 BUS: 400000 Hz actual: 390625 HZ div: 512 (256) status: 0x1f6f0000 delay: 276
+007192.320: SD HOST: 200000000 CTL0: 0x00800f00 BUS: 400000 Hz actual: 390625 HZ div: 512 (256) status: 0x1f0f0000 delay: 276
+007192.334: OCR c0ff8000 [5]
+007192.342: SD: bus-width: 4 spec: 2 SCR: 0x02358487 0x00000000
+007192.353: SD HOST: 200000000 CTL0: 0x00800f04 BUS: 50000000 Hz actual: 50000000 HZ div: 4 (2) status: 0x1fff0000 delay: 2
+007192.366: MBR: 0x00000001,11479039 type: 0xee
+007192.375: MBR: 0x00000000,       0 type: 0x00
+007192.386: MBR: 0x00000000,       0 type: 0x00
+007192.394: MBR: 0x00000000,       0 type: 0x00
+007192.407: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.418: Select partition rsts 0 C(boot_partition) 0 EEPROM config 0 result 1
+007192.429: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.440: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.452: Select partition rsts 0 C(boot_partition) 0 EEPROM config 0 result 1
+007192.460: Partition walk: 1
+007192.469: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.485: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.498: Finished partition walk
+007192.508: Retry SD 1
+007192.518: SD HOST: 200000000 CTL0: 0x00800000 BUS: 400000 Hz actual: 390625 HZ div: 512 (256) status: 0x1fff0000 delay: 276
+007192.531: SD HOST: 200000000 CTL0: 0x00800f00 BUS: 400000 Hz actual: 390625 HZ div: 512 (256) status: 0x1fff0000 delay: 276
+007192.544: OCR c0ff8000 [5]
+007192.552: SD: bus-width: 4 spec: 2 SCR: 0x02358487 0x00000000
+007192.563: SD HOST: 200000000 CTL0: 0x00800f04 BUS: 50000000 Hz actual: 50000000 HZ div: 4 (2) status: 0x1fff0000 delay: 2
+007192.576: MBR: 0x00000001,11479039 type: 0xee
+007192.585: MBR: 0x00000000,       0 type: 0x00
+007192.596: MBR: 0x00000000,       0 type: 0x00
+007192.603: MBR: 0x00000000,       0 type: 0x00
+007192.616: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.628: Select partition rsts 0 C(boot_partition) 0 EEPROM config 0 result 1
+007192.639: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.652: GPT 05aa8aa0a006ca4ab50a0c9ad63eacfd 000000001 003a4cfff num-partitions 128 entry-size 128 pentry 2016 first 0
+007192.662: Finished partition walk
+007192.670: PCI1 init
+007192.678: PCI1 reset
+007192.686: PCIe scan 00001344:00005413
+007192.694: PCIe scan 00001344:00005413
+007192.704: MBR: 0x00800000, 1048576 type: 0x0b
+007192.712: MBR: 0x00900000,957222912 type: 0x83
+007192.722: MBR: 0x399e1000,33554432 type: 0x83
+007192.732: MBR: 0x00000000,       0 type: 0x00
+007192.742: rsc 32 fat-sectors 2040 root dir cluster 2 sectors 0 entries 0
+007192.754: FAT32 clusters 261116
+007192.764: [nvme] autoboot.txt not found
+007192.773: Select partition rsts 0 C(boot_partition) 0 EEPROM config 0 result 1
+007192.785: rsc 32 fat-sectors 2040 root dir cluster 2 sectors 0 entries 0
+007192.796: FAT32 clusters 261115
+007192.807: gpio_cmd: '10=ip,np' pins: 10-10 drive: -1 fsel: 0 term: 0
+007192.816: gpio_cmd: '9=op,dh' pins: 9-9 drive: 1 fsel: 16 term: -1
+007192.825: [nvme] pieeprom.upd not found
+007192.834: dt-match: compatible: raspberrypi,5-compute-module match: brcm,bcm2712
+007192.846: dt-match: compatible: brcm,bcm2712 match: brcm,bcm2712
+007192.892: *** Restart logging

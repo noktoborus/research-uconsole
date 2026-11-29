@@ -1,0 +1,15 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+backlight: Use sysfs_emit() instead of sprintf()
+drm/mipi-dsi: add mipi_dsi_shutdown_peripheral_multi
+drm/panel: Use drm_of_get_panel_orientation()
+drm/panel: ilitek-ili9881c: Add configuration for 5" Raspberry Pi 720x1280
+drm/panel: ilitek-ili9881c: Turn ILI9881C_COMMAND_INSTR() parameters lowercase
+drm/panel: ilitek-ili9881c: do not fail probe if iovcc is absent
+drm/panel: ilitek-ili9881c: support Waveshare 7.0" DSI panel
+drm/panel: ilitek-ili9881d: Add support for Wanchanglong W552946AAA panel
+iio: inkern: Use namespaced exports
+mfd: axp20x: AXP717: Add type-C CC registers
+mfd: axp20x: Preserve other control bits when powering off
+power: supply: axp20x_ac_power: Remove redundant dev_err()/dev_err_probe()
+power: supply: axp20x_usb_power: Remove redundant dev_err()/dev_err_probe()
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types

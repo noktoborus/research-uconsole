@@ -1,0 +1,21 @@
+mmc: cqhci: Remove unused intmask parameter from cqhci_irq()
+mmc: sdhci-brcmstb: Add BCM74371 support
+mmc: sdhci-brcmstb: clear CFG_OP_DLY when using HS200
+mmc: sdhci-brcmstb: move SDIO_CFG_CQ_CAPABILITY define
+mmc: sdhci-brcmstb: save and restore registers during PM
+mmc: sdhci-brcmstb: silence noise when boot_regs absent
+mmc: sdhci-brcmstb: use correct register offset for V1 pin_sel restore
+mmc: sdhci-dwcmshc: Add Canaan K230 DWCMSHC controller support
+mmc: sdhci-dwcmshc: Refactor Rockchip platform data for controller revisions
+mmc: sdhci-of-dwcmshc: Add HPE GSC eMMC support
+mmc: sdhci-of-dwcmshc: Add command queue support for rockchip SOCs
+mmc: sdhci-of-dwcmshc: Add support for Eswin EIC7700
+mmc: sdhci-of-dwcmshc: Disable internal clock auto gate for Rockchip SOCs
+mmc: sdhci-of-dwcmshc: Fix DMA 128MB boundary for Eswin EIC7700
+mmc: sdhci-of-dwcmshc: Fix command queue support for RK3576
+mmc: sdhci-of-dwcmshc: Fix init for AXI clock for Eswin EIC7700
+mmc: sdhci-of-dwcmshc: Fix reset, clk, and SDIO support for Eswin EIC7700
+mmc: sdhci-of-dwcmshc: Log eMMC reset calls
+mmc: sdhci-of-dwcmshc: reduce CIT for better performance
+mmc: sdhci-of-dwcmshc: remove redundant IS_ERR() check
+mmc: sdhci-of-dwcmshc: use dev_err_probe() to simplify error paths

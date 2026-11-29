@@ -1,0 +1,66 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+Revert "net: macb: Clean up the .usrio settings in macb_config instances"
+net: cadence: macb: Discard pm_runtime_put() return value
+net: cadence: macb: add ethtool nway_reset support
+net: cadence: macb: enable EEE for Mobileye EyeQ5
+net: ethernet: Remove redundant pm_runtime_mark_last_busy() calls
+net: macb: Add "mobileye,eyeq5-gem" compatible
+net: macb: Clean up the .clk_init setting in the macb_config instances
+net: macb: Clean up the .init settings in macb_config instances
+net: macb: Clean up the .usrio settings in macb_config instances
+net: macb: Factor out the handling of non-hot IRQ events into a separate function
+net: macb: Introduce macb_queue_isr_clear() helper function
+net: macb: Remove dedicated IRQ handler for WoL
+net: macb: Remove duplicate linux/inetdevice.h header
+net: macb: Remove local variables clk_init and init in macb_probe()
+net: macb: Replace open-coded device config retrieval with of_device_get_match_data()
+net: macb: Use napi_schedule_irqoff() in IRQ handler
+net: macb: add mpfs specific usrio configuration
+net: macb: add no LSO capability (MACB_CAPS_NO_LSO)
+net: macb: add safeguards for jumbo frame larger than 10240
+net: macb: add support for Microchip pic64hpsc ethernet endpoint
+net: macb: add support for reporting SGMII inband link status
+net: macb: add the .pcs_inband_caps() callback for SGMII
+net: macb: allocate tieoff descriptor once across device lifetime
+net: macb: apply reverse christmas tree in macb_tx_map()
+net: macb: check TX ring before modifying skb
+net: macb: clean up tsu clk rate acquisition
+net: macb: convert to use .get_rx_ring_count
+net: macb: copy shared skbs before appending the FCS
+net: macb: drop "consistent" from alloc/free function names
+net: macb: drop CONFIG_OF #if block
+net: macb: drop `count` local variable in macb_tx_map()
+net: macb: drop `entry` local variable in macb_tx_map()
+net: macb: drop macb_config NULL checking
+net: macb: drop usrio pointer on EyeQ5 config
+net: macb: enforce reverse christmas tree (RCT) convention
+net: macb: exclude software FCS from TX byte statistics
+net: macb: fix SGMII with inband aneg disabled
+net: macb: fix use of at91_default_usrio without CONFIG_OF
+net: macb: introduce DMA descriptor helpers (is 64bit? is PTP?)
+net: macb: match skb_reserve(skb, NET_IP_ALIGN) with HW alignment
+net: macb: move bp->hw_dma_cap flags to bp->caps
+net: macb: np4 doesn't need a usrio pointer
+net: macb: refuse set_ringparam on EMAC
+net: macb: reject an unknown link speed in the taprio setup
+net: macb: remove bp->queue_mask
+net: macb: remove gap in MACB_CAPS_* flags
+net: macb: remove unused ENST Q0/Q1 time register defines
+net: macb: rename macb_default_usrio to at91_default_usrio as not all platforms have mii mode control in usrio
+net: macb: replace min() with umin() calls
+net: macb: rework usrio refclk selection code
+net: macb: runtime detect MACB_CAPS_USRIO_DISABLED
+net: macb: set MACB_CAPS_USRIO_DISABLED if no usrio config is provided
+net: macb: set default_an_inband to true for SGMII
+net: macb: simplify macb_adj_dma_desc_idx()
+net: macb: simplify macb_dma_desc_get_size()
+net: macb: split USRIO_HAS_CLKEN capability in two
+net: macb: timer adjust mode is not supported
+net: macb: unify queue index variable naming convention and types
+net: macb: unify variable naming convention in at91ether functions
+net: macb: use BIT() macro for capability definitions
+net: macb: use ethtool_sprintf to fill ethtool stats strings
+net: macb: warn on pclk use as a tsu_clk fallback
+net: macb: zero the link settings taprio reads back
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types
+treewide: refresh kmalloc_obj() conversions

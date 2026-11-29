@@ -1,0 +1,8 @@
+ASoC: Add SPDX ids to many soc files
+ASoC: bcm: cygnus: use scoped child node loop
+ASoC: bcm: name back to pcm_new()/pcm_free()
+ASoC: bcm: use .auto_selectable_formats
+ASoC: dwc: Propagate -EPROBE_DEFER from IRQ lookup
+ASoC: dwc: name back to pcm_new()/pcm_free()
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types

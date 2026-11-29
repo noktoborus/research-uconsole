@@ -1,0 +1,38 @@
+Merge tag 'perf-urgent-2025-06-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip
+Merge tag 'pstore-v6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux
+Revert "media/hevc_d: Fix height rounding for old sand formats"
+Revert "media/hevc_d: Fix old-style bit_size handling support"
+Revert "media: hevc_dec: Add in downstream single planar SAND variant"
+Revert "media: hevc_dec: Add module parameter for video_nr"
+Revert "media: hevc_dec: Drop the new image formats until we have Mesa 24"
+Revert "media: platform: Add Raspberry Pi HEVC decoder driver"
+drivers: media: pisp_be: Add support for YUV422 planar format
+drivers: media: pispbe: Add V4L2_PIX_FMT_NV12MT_COL128 format support
+drm/vc4: Don't assume 4:2:0 subsampling in the scaler phase calculation
+hevc_d: Pick the fixes from the latest upstreaming reviews
+media/hevc_d: Do not reject slice header with bad ref_idx entries
+media/hevc_d: Fix height rounding for old sand formats
+media/hevc_d: Fix old-style bit_size handling support
+media/hevc_d: Improve checking and cleanup of decoder
+media/hevc_d: Restore slice header ref_idx handling
+media: hevc_dec: Add compatible string for BCM2712.
+media: hevc_dec: Add in downstream single planar SAND variant
+media: hevc_dec: Add module parameter for video_nr
+media: hevc_dec: Drop the new image formats until we have Mesa 24
+media: pisp_be: Add support for the NV12MT_10_COL128 format
+media: pisp_be: Re-introduce multi-context support
+media: pisp_be: Re-introduce video node offset
+media: platform: Add Raspberry Pi HEVC decoder driver
+media: platform: raspberrypi: rp1_cfe: Add more debug registers
+media: raspberrypi: cfe: Fix min_reqbufs_allocation
+media: raspberrypi: use int type to store negative error codes
+media: rp1-cfe-downstream: Allow for repacking in RGB/BGR fix
+media: rp1-cfe-downstream: Fix RGB format / mbus code association
+media: rp1-cfe: Add an unbind callback to tear down the graph
+media: rp1-cfe: Allow for repacking and compression in RGB/BGR fix
+media: rp1-cfe: Fix RGB format / mbus code association
+media: rp1-cfe: Release the vb2 queue when unregistering a node
+media: rp1-cfe: Reset the video_device before re-registering it
+media: rp1-cfe: Restore unbind callback
+media: rp1: Add downstream CFE (Camera Front End) driver
+media: rp1: Add lane-polarity support to CFE driver

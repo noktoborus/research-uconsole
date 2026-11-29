@@ -1,0 +1,2 @@
+configs: Enable RTW8852AU support
+configs: Regenerate defconfigs

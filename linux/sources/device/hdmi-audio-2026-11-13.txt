@@ -1,0 +1,139 @@
+$ amixer -c vc4hdmi0 contents | grep -A2 'HDMI Jack'
+numid=1,iface=CARD,name='HDMI Jack'
+  ; type=BOOLEAN,access=r-------,values=1
+  : values=off
+
+$ alsactl monitor
+node hw:1, #1 (0,0,0,HDMI Jack,0) VALUE
+node hw:1, #1 (0,0,0,HDMI Jack,0) VALUE
+
+$   wpctl status | grep -i hdmi
+ │  *   33. Built-in Audio Digital Stereo (HDMI) [MAI PCM i2s-hifi-0] [vol: 0.40]
+
+$ pw-dump | grep -E '"api.alsa.pcm.card"|"node.name": "alsa_output'
+        "api.alsa.pcm.card": 0,
+        "api.alsa.pcm.card": 1,
+        "node.name": "alsa_output.platform-107c701400.hdmi.hdmi-stereo",
+        "api.alsa.pcm.card": 2,
+        "node.name": "alsa_output.platform-uconsole-sound.HiFi__Speaker__sink",
+
+$ busctl --user list | grep Reserve
+org.freedesktop.ReserveDevice1.Audio0       49733 wireplumber     noktoborus :1.60         user@60348.service -       -
+org.freedesktop.ReserveDevice1.Audio1       49733 wireplumber     noktoborus :1.60         user@60348.service -       -
+org.freedesktop.ReserveDevice1.Audio2       49733 wireplumber     noktoborus :1.60         user@60348.service -       -
+org.freedesktop.ReserveDevice1.Audio3       49733 wireplumber     noktoborus :1.60         user@60348.service -       -
+
+# Another boot, a USB sound card plugged in. `busctl --user call
+# org.freedesktop.ReserveDevice1.Audio1 /org/freedesktop/ReserveDevice1/Audio1
+# org.freedesktop.ReserveDevice1 RequestRelease i 0`, with no display:
+# the music in the browser paused. The log of wireplumber at that time:
+Nov 13 22:20:14 uconsole wireplumber[1232]: wp-event-dispatcher: <WpAsyncEventHook:0x559cac7d90> failed: failed to activate item: Object activation aborted: proxy destroyed
+
+$ cat /proc/asound/cards
+ 0 [Device         ]: USB-Audio - USB PnP Sound Device
+                      C-Media Electronics Inc. USB PnP Sound Device at usb-1000480000.usb-1.4.2, full
+ 1 [uConsole       ]: simple-card - uConsole
+                      uConsole
+ 2 [vc4hdmi0       ]: vc4-hdmi - vc4-hdmi-0
+                      vc4-hdmi-0
+ 3 [vc4hdmi1       ]: vc4-hdmi - vc4-hdmi-1
+                      vc4-hdmi-1
+
+$ wpctl status   (the part on sound)
+ ├─ Sinks:
+ │  *   44. Built-in Audio Speakers             [vol: 1.22]
+ └─ Streams:
+        84. Google Chrome
+             51. output_FR       > rp1-aout-dit-hifi dit-hifi-0:playback_FR    [active]
+             86. output_FL       > rp1-aout-dit-hifi dit-hifi-0:playback_FL    [active]
+
+# Boot with no display, then the display plugged, then the script below
+# (vc4hdmi* cards with "HDMI Jack" on and no node: RequestRelease).
+$ wpctl status | grep -i hdmi
+ │      79. Built-in Audio Digital Stereo (HDMI) [MAI PCM i2s-hifi-0] [vol: 0.40]
+# The user: the music on the speakers went on with no pause during that call.
+# The user: after that, each new plug of the display brings the HDMI output with no call and no restart.
+
+# As the user, with no root; the display plugged and unplugged.
+$ udevadm monitor --udev --property --subsystem-match=drm
+monitor will print the received events for:
+UDEV - the event which udev sends out after rule processing
+
+UDEV  [1865.697315] change   /devices/platform/axi/axi:gpu/drm/card2 (drm)
+ACTION=change
+DEVPATH=/devices/platform/axi/axi:gpu/drm/card2
+SUBSYSTEM=drm
+HOTPLUG=1
+CONNECTOR=36
+DEVNAME=/dev/dri/card2
+DEVTYPE=drm_minor
+SEQNUM=3208
+USEC_INITIALIZED=3330864
+ID_PATH=platform-axi:gpu
+ID_PATH_TAG=platform-axi_gpu
+ID_FOR_SEAT=drm-platform-axi_gpu
+MAJOR=226
+MINOR=2
+DEVLINKS=/dev/dri/by-path/platform-axi:gpu-card
+TAGS=:uaccess:master-of-seat:seat:
+CURRENT_TAGS=:uaccess:master-of-seat:seat:
+
+UDEV  [1868.610423] change   /devices/platform/axi/axi:gpu/drm/card2 (drm)
+ACTION=change
+DEVPATH=/devices/platform/axi/axi:gpu/drm/card2
+SUBSYSTEM=drm
+HOTPLUG=1
+CONNECTOR=36
+DEVNAME=/dev/dri/card2
+DEVTYPE=drm_minor
+SEQNUM=3209
+USEC_INITIALIZED=3330864
+ID_PATH=platform-axi:gpu
+ID_PATH_TAG=platform-axi_gpu
+ID_FOR_SEAT=drm-platform-axi_gpu
+MAJOR=226
+MINOR=2
+DEVLINKS=/dev/dri/by-path/platform-axi:gpu-card
+TAGS=:uaccess:master-of-seat:seat:
+CURRENT_TAGS=:uaccess:master-of-seat:seat:
+
+# The profiles of the ALSA devices in pw-dump (api.alsa.card, card name,
+# names of EnumProfile); vc4hdmi0 made again with the display in,
+# vc4hdmi1 with no display on it.
+0 USB PnP Sound Device ['off', 'input:analog-mono', 'pro-audio']
+3 vc4-hdmi-1 ['off', 'pro-audio']
+1 uConsole ['off', 'HiFi (Headphones)', 'HiFi (Speaker)', 'pro-audio']
+2 vc4-hdmi-0 ['off', 'output:hdmi-stereo', 'pro-audio']
+
+# The package raspberry-pi-wireplumber-hdmi installed; the journal of the
+# user unit on a plug of a display (2026-11-14).
+$ journalctl --user -u raspberry-pi-wireplumber-hdmi -f
+Nov 14 00:07:20 uconsole systemd[1193]: Starting WirePlumber probes the vc4hdmi cards again...
+Nov 14 00:07:21 uconsole raspberry-pi-wireplumber-hdmi[6676]: card 2 (vc4hdmi0): XG27ACS: made again: b true
+Nov 14 00:07:21 uconsole raspberry-pi-wireplumber-hdmi[6676]: card 3 (vc4hdmi1): no display
+Nov 14 00:07:21 uconsole systemd[1193]: Finished WirePlumber probes the vc4hdmi cards again.
+# Then, the same journal, on plugs and unplugs of two displays:
+Nov 14 00:07:54 uconsole systemd[1193]: Starting WirePlumber probes the vc4hdmi cards again...
+Nov 14 00:07:54 uconsole raspberry-pi-wireplumber-hdmi[6747]: card 2 (vc4hdmi0): no display
+Nov 14 00:07:54 uconsole raspberry-pi-wireplumber-hdmi[6747]: card 3 (vc4hdmi1): no display
+Nov 14 00:07:54 uconsole systemd[1193]: Finished WirePlumber probes the vc4hdmi cards again.
+Nov 14 00:08:10 uconsole systemd[1193]: Starting WirePlumber probes the vc4hdmi cards again...
+Nov 14 00:08:10 uconsole raspberry-pi-wireplumber-hdmi[6830]: card 2 (vc4hdmi0): Rokid Max: made again: b true
+Nov 14 00:08:10 uconsole raspberry-pi-wireplumber-hdmi[6830]: card 3 (vc4hdmi1): no display
+Nov 14 00:08:10 uconsole systemd[1193]: Finished WirePlumber probes the vc4hdmi cards again.
+Nov 14 00:08:20 uconsole systemd[1193]: Starting WirePlumber probes the vc4hdmi cards again...
+Nov 14 00:08:20 uconsole raspberry-pi-wireplumber-hdmi[6889]: card 2 (vc4hdmi0): no display
+Nov 14 00:08:20 uconsole raspberry-pi-wireplumber-hdmi[6889]: card 3 (vc4hdmi1): no display
+Nov 14 00:08:20 uconsole systemd[1193]: Finished WirePlumber probes the vc4hdmi cards again.
+Nov 14 00:08:30 uconsole systemd[1193]: Starting WirePlumber probes the vc4hdmi cards again...
+Nov 14 00:08:30 uconsole raspberry-pi-wireplumber-hdmi[6964]: card 2 (vc4hdmi0): Rokid Max: the profiles fit
+Nov 14 00:08:30 uconsole raspberry-pi-wireplumber-hdmi[6964]: card 3 (vc4hdmi1): no display
+Nov 14 00:08:30 uconsole systemd[1193]: Finished WirePlumber probes the vc4hdmi cards again.
+Nov 14 00:08:33 uconsole systemd[1193]: Starting WirePlumber probes the vc4hdmi cards again...
+Nov 14 00:08:33 uconsole raspberry-pi-wireplumber-hdmi[7017]: card 2 (vc4hdmi0): no display
+Nov 14 00:08:33 uconsole raspberry-pi-wireplumber-hdmi[7017]: card 3 (vc4hdmi1): no display
+Nov 14 00:08:33 uconsole systemd[1193]: Finished WirePlumber probes the vc4hdmi cards again.
+# The user, 2026-11-14: after the card was made again and the HDMI output set as the default (wpctl set-default), the sound plays on the display.
+# The user, 2026-11-14: on an unplug of the display the playing stops.
+# The user, 2026-11-14: on resume after the unplug the sound comes from the speakers.
+# The user, 2026-11-14: the same pause on an unplug of the headphones.

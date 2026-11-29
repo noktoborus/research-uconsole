@@ -1,0 +1,10 @@
+Merge tag 'pstore-v6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux
+PCI: brcmstb: Add link statistics debug features
+PCI: brcmstb: Enable CRS software visibility after linkup
+PCI: brcmstb: add NO_SSC quirk for BCM2712
+PCI: brcmstb: add support for BCM2712 priority forwarding
+PCI: brcmstb: set BCM7712/2712-specific AXI bridge handling behaviours
+PCI: pcie-brcmstb: add more safeguards for clkreq "safe" mode
+PCI: pcie-brcmstb: fake MSIx support on internal MSI target
+PCI: pcie-brcmstb: optionally extend Tperst_clk time
+pcie-brcmstb: preserve HARD_DEBUG register bits in brcm_config_clkreq()

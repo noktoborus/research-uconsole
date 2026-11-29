@@ -1,0 +1,58 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+Revert "i2c: designware: defer probe if child GpioInt controllers are not bound"
+drivers/i2c/busses: use min() instead of min_t()
+i2c: designware-pcidrv: Consistently define pci_device_ids using named initializers
+i2c: designware-platdrv: fix cleanup on probe failure
+i2c: designware-platdrv: simplify reset control
+i2c: designware: Add ACPI ID LECA0003 for LECARC SoCs
+i2c: designware: Add a new ACPI HID for GOOG5000 I2C controller
+i2c: designware: Add dedicated algorithm for AMD NAVI
+i2c: designware: Combine some of the common functions
+i2c: designware: Combine the init functions
+i2c: designware: Convert PCI driver to use shutdown hook
+i2c: designware: Convert platform driver to use shutdown hook
+i2c: designware: Enable mode swapping
+i2c: designware: Handle active target cleanly
+i2c: designware: Implement I2C_M_STOP support
+i2c: designware: Introduce shutdown exported function
+i2c: designware: Omit a variable reassignment in dw_i2c_plat_probe()
+i2c: designware: Optimize flag reading in i2c_dw_read()
+i2c: designware: Remove an unnecessary condition
+i2c: designware: Remove dead code in AMD ISP case
+i2c: designware: Remove i2c_dw_remove_lock_support()
+i2c: designware: Remove not-going-to-be-supported code for Baikal SoC
+i2c: designware: Remove unnecessary function exports
+i2c: designware: Remove useless driver specific option for I2C target
+i2c: designware: Replace magic numbers with named constants
+i2c: designware: Sort compatible strings in alphabetical order
+i2c: designware: Support of controller with IC_EMPTYFIFO_HOLD_MASTER disabled
+i2c: designware: Use PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()
+i2c: designware: Use device_is_compatible() instead of custom approach
+i2c: designware: Use runtime PM macro for auto-cleanup
+i2c: designware: defer probe if child GpioInt controllers are not bound
+spi: Consistently define pci_device_ids using named initializers
+spi: Drop duplicate device_set_node() call
+spi: dw-mmio: support suspend/resume
+spi: dw-pci: remove redundant pci_free_irq_vectors() calls
+spi: dw-pci: use modern PM macros
+spi: dw: Add support for StarFive JHB100 SoC SFC
+spi: dw: Add support for snps,dwc-ssi-2.00a
+spi: dw: Introduce enhanced single/dual/quad/octal spi
+spi: dw: Introduce spi_frf and STD_SPI
+spi: dw: Remove duplicate error message
+spi: dw: Remove not-going-to-be-supported code for Baikal SoC
+spi: dw: Remove shadowed dws in dw_spi_setup()
+spi: dw: add check for support of enhanced spi
+spi: dw: add target mode support
+spi: dw: adjust size of mem_op
+spi: dw: detect enhanced spi mode
+spi: dw: fix first spi transfer with dma always fallback to PIO
+spi: dw: fix race between IRQ handler and error handler on SMP
+spi: dw: rename the spi controller to ctlr
+spi: dw: send cmd and addr to start the spi transfer
+spi: dw: update NDF while using enhanced spi mode
+spi: dw: update SPI_CTRLR0 register
+spi: dw: use irq handler for enhanced spi
+spi: dw: use the correct error msg if request_irq() fails
+spi: fix controller registration API inconsistency
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types

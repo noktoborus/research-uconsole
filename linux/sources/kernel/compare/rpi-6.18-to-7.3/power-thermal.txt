@@ -1,0 +1,9 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+pmdomain: bcm: bcm2835-power: Prepare to support BCM2712
+pmdomain: bcm: bcm2835-power: Replace open-coded polling with readl_poll_timeout_atomic()
+soc: brcmstb: consolidate initcall functions
+thermal/drivers/brcmstb_thermal: Use max to simplify brcmstb_get_temp
+thermal/drivers/broadcom: Use clamp to simplify bcm2835_thermal_temp2adc
+thermal/drivers: Remove redundant error messages on IRQ request failure
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types
+treewide: refresh kmalloc_obj() conversions

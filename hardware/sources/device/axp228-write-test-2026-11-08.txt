@@ -1,0 +1,19 @@
+# A write test of the AXP228 on 2026-11-08, by the user, with a shell
+# script of i2cget/i2cset (bus of the PMIC from sysfs, address 0x34):
+# 04 (data buffer) set to a5 and back; D0 (a point of the OCV table) set
+# to its value + 1 and back; E2:E3 (coulomb meter) set 10 units lower,
+# then read every 15 s. On the charger, about 1 A of charge. As it came:
+
+04: 0xa5 (ждём 0xa5)
+D0: 0x2a (ждём 0x2a)
+04, D0 возвращены: 0x00 0x29
+E2:E3 было 0xa5 0x03 = 9475, пишем 9465
+16:26:24 E2:E3 0xa4 0xf9 = 9465 E5=0xe4
+16:26:39 E2:E3 0xa4 0xfb = 9467 E5=0xe4
+16:26:54 E2:E3 0xa4 0xfe = 9470 E5=0xe4
+16:27:09 E2:E3 0xa5 0x01 = 9473 E5=0xe4
+16:27:24 E2:E3 0xa5 0x04 = 9476 E5=0xe4
+16:27:39 E2:E3 0xa5 0x07 = 9479 E5=0xe4
+16:27:54 E2:E3 0xa5 0x0a = 9482 E5=0xe4
+16:28:09 E2:E3 0xa5 0x0d = 9485 E5=0xe4
+16:28:24 E2:E3 0xa5 0x0f = 9487 E5=0xe4

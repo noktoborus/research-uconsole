@@ -1,0 +1,9 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+clk: rp1: use clk_determine_rate_noop()
+misc: Unify code style for various *_device_id arrays
+misc: rp1: Switch to irq_domain_create_linear()
+misc: rp1: clear chained IRQ handlers on teardown
+misc: rp1: do not put borrowed OF node
+misc: rp1: drop overlay support
+pinctrl: pinctrl-rp1: Make use of str_hi_lo helper
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types

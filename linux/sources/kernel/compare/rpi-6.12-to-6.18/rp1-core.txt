@@ -1,0 +1,48 @@
+clk: rp1: Add support for clocks provided by RP1
+clk: rp1: Allow audio out to use PLL_AUDIO_SEC; workaround rounding error
+clk: rp1: Bug fix! Set correct value for PLL_CS_REFDIV_MASK
+clk: rp1: Correct declarations of divider parents
+clk: rp1: Fix rp1_pll_divider_determine_rate
+clk: rp1: Implement remaining clock tree
+clk: rp1: convert from round_rate() to determine_rate()
+firmware: Add an RP1 firmware interface over mbox
+firmware: rp1-fw: Call mbox_client_txdone after TX
+fixup! misc: rp1-pio: Reverse christmas tree declarations
+mfd: Add rp1 driver
+mfd: rp1: fix IRQ thread affinity on PREEMPT_RT
+misc: Add RP1 PIO driver
+misc: rp1-pio: Add sm_get_dmactrl and sm_get_flags
+misc: rp1-pio: Add support for PIO interrupts
+misc: rp1-pio: Clear stale RX data on close
+misc: rp1-pio: Handle signals correctly
+misc: rp1-pio: Minor cyclic DMA error path fixes
+misc: rp1-pio: Non-blocking blocking operations
+misc: rp1-pio: Reverse christmas tree declarations
+misc: rp1-pio: Use the correct dev in dma_free
+misc: rp1-pio: add PIO_IOC_SM_CONFIG_XFER_V2
+misc: rp1-pio: add RP1_PIO_CYCLIC_MIN_BUF_SIZE
+misc: rp1-pio: add cyclic DMA support
+misc: rp1-pio: add cyclic TX DMA support
+misc: rp1-pio: better handling of corner cases
+misc: rp1-pio: buf_size was overwritten, which was confusing
+misc: rp1-pio: disable SM before freeing DMA
+misc: rp1-pio: ensure >= 2 buffers are available for cyclic DMA
+misc: rp1-pio: guard against unreasonable buffer allocations
+misc: rp1-pio: name the DMA direction with a tx bool
+misc: rp1-pio: split off cyclic part of rp1_pio_sm_rx_user
+misc: rp1: Fix an error handling path in rp1_probe()
+misc: rp1: RaspberryPi RP1 misc driver
+misc: rp1: Send IACK on IRQ activate to fix kdump/kexec
+misc: rpi-pio: In-kernel API fixes
+pinctrl: Reinstate the downstream pinctrl-rp1 driver
+pinctrl: generic: rename PIN_CONFIG_OUTPUT to LEVEL
+pinctrl: remove unneeded 'fast_io' parameter in regmap_config
+pinctrl: rp1: Add regmap ranges to RP1 gpio controller
+pinctrl: rp1: Fix node leak and mapping check in probe
+pinctrl: rp1: Implement RaspberryPi RP1 gpio support
+pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support
+pinctrl: rp1: Make IRQ usage set a pin to an input
+pinctrl: rp1: enable strict pinmux mode
+pinctrl: rp1: fix GPIO IRQ thread affinity on PREEMPT_RT
+pinctrl: rp1: use new GPIO line value setter callbacks
+treewide: rename GPIO set callbacks back to their original names

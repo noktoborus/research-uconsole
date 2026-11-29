@@ -1,0 +1,27 @@
+Merge tag 'perf-urgent-2025-06-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip
+Revert "i2c: designware: Add support for bus clear feature"
+i2c: Remove redundant pm_runtime_mark_last_busy() calls
+i2c: amd-isp: Initialize unique adapter name
+i2c: designware: Add SMBUS quick command support
+i2c: designware: Add support for bus clear feature
+i2c: designware: Enable interrupt mask workaround for HJMC3001
+i2c: designware: Global register definitions
+i2c: designware: Initialize adapter name only when not set
+i2c: designware: Make the SDA hold time half LCNT
+i2c: designware: Support non-standard bus speeds
+i2c: designware: Use SCL rise and fall times in DT
+i2c: designware: Use polling by default when there is no irq resource
+i2c: designware: amdisp: Fix resume-probe race condition issue
+i2c: designware: convert to dev_err_probe() on request IRQ error
+i2c: designware: use dev_err_probe() when probing platform device
+spi: dw-mmio: add error handling for reset_control_deassert()
+spi: dw: Clamp the minimum clock speed
+spi: dw: Fix duplicate condition check in transfer_one
+spi: dw: Fix non-DMA transmit-only transfers
+spi: dw: Handle any number of gpiod CS lines
+spi: dw: Handle combined tx and rx messages
+spi: dw: Let the DMAC set the transfer widths
+spi: dw: Save bandwidth with the TMOD_RO feature
+spi: dw: Save bandwidth with the TMOD_TO feature
+spi: dw: Wait for idle after TX
+spi: dw: don't immediately kill DMA transfers if an error occurs

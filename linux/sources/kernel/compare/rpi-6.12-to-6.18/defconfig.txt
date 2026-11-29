@@ -1,0 +1,26 @@
+ARM/ARM64: defconfig: enable DRM_PANEL_TDO_DSI_V1
+arm64/configs: Enable Microchip KSZ DSA support
+arm64: configs: fix stale HIFIBERRY_STUDIO_DAC8X symbol name
+arm64: defconfig: Add IMX355 to Pi configurations
+arm64: defconfig: Enable CONFIG_REGULATOR_EDATEC_PANEL as module
+config: Add CLK_HOG=m
+config: Add default configs
+configs: Add CAN_VXCAN=m
+configs: Add SERIAL_RP1_PIO_UART=m
+configs: Enable CONFIG_DRM_PANIC
+configs: Enable GTP (GPRS Tunneling Protocol) support
+configs: Enable ILWMLD
+configs: Enable MIDI 2.0 / UMP support
+configs: Enable MT7921 and MT7922 support
+configs: Enable OVPN (OpenVPN data channel offload) as module
+configs: Enable ST7123 touchscreen support
+configs: Enable TLS-encryped NFS
+configs: Enable USB Type-C/PD support for FUSB302-based HATs
+configs: Enable the HX711 load-cell ADC driver
+configs: Enable the rtw8852au driver module
+configs: Regenerate the defconfigs
+configs: enable NET_ACT_CTINFO in Raspberry Pi defconfigs
+configs: enable the inv_icm42600 driver module.
+defconfig: Enable RT5616 codec in Pi configurations
+defconfig: Enable vd55g1 and vd56g3 camera sensor module in all Pi configs
+defconfigs: Add SONY_STARVIS2 sensor driver to Pi defconfigs

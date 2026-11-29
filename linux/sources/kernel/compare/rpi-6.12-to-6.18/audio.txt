@@ -1,0 +1,9 @@
+ASoC: Add support for all the downstream rpi sound card drivers
+ASoC: dwc: Raise sample rate limit to 768kHz
+ASoC: dwc: Revert i2s_stop to the upstream version
+ASoC: hifiberry-studio: add AES CS Mode control (channel status format)
+ASoC: hifiberry_studio: add multi-card and Digi/AES support
+ASoC: iqaudio-codec: Add mic-only start-up delay
+ASoC: rename hifiberry_studio_dac8x.c to hifiberry_studio.c
+Merge tag 'pstore-v6.18-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/kees/linux
+bcm2835-i2s: fail capture open cleanly when FIFO clear has no clock

@@ -1,0 +1,714 @@
+947b23c5cd	Jai Luthra	2026-07-23	DONOTCOMMIT: arm64: armv8_deprecated: Drop deprecated CP15 warning
+e75da318ae	Jai Luthra	2026-07-23	clk: bcm: rpi: Mark ISP clock as critical
+08a49bcb88	Jai Luthra	2026-07-23	[DNI] media: bcm2835-unicam: Add upstream compatible
+83f517a8c5	Laurent Pinchart	2026-07-23	[DNI] arm64: dts: broadcom: Add overlay for Raspberry Pi 4B IMX219 camera
+43d13895db	Jai Luthra	2026-07-23	[DNI] arm64: dts: broadcom: Add overlay for RPi 4B OV5647 camera
+c7e26566d8	Jai Luthra	2026-07-23	======== VC SM CMA ========
+0dc153b01c	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Avoid use of bool in structures
+2dac003ec7	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Add support for event callbacks.
+aedfcf491d	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Support sending data to MMAL ports
+e568f68be7	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Fix client_component for 64 bit kernel
+3122651ba6	Sebastián Alba Vives	2026-07-23	staging: vc04_services: vchiq-mmal: validate component index in event_to_host_cb()
+57ec18d8a2	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Add in the bayer and gray formats
+3a2f2eb71a	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Update video parameters
+b63fa57d73	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Free the event context for control ports
+2dc73f305f	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Fix memory leak in error path
+b24650ed81	Dave Stevenson	2026-07-23	platform/raspberrypi: Add new vc-sm-cma driver
+234dab8c7e	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Use vc-sm-cma to support zero copy
+8f950600ce	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Reset buffers_with_vpu on port_enable
+295df594c0	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq-mmal: Add defines for mmal_es_format flags
+ea5195b034	Dave Stevenson	2026-07-23	platform/raspberrypi: vchiq: Register vc-sm-cma as a platform driver
+11cbb008c9	Jai Luthra	2026-07-23	======== BCM2835 ISP ========
+b86ff9a1f6	Jai Luthra	2026-07-23	platform/raspberrypi: vchiq-mmal: Support ISP parameters and stats
+fe45cf2bc6	Jai Luthra	2026-07-23	platform/raspberrypi: vchiq-mmal: Support unpacked formats
+f7564cfb30	Jai Luthra	2026-07-23	media: platform: broadcom: Move unicam driver to subdir
+6fb7caf3ce	Jai Luthra	2026-07-23	media: platform: broadcom: Add bcm2835-isp driver
+3bf620e9e1	Naushir Patuck	2026-07-23	media: uapi: v4l-ctrls: Add CID base for the bcm2835-isp driver
+a3855754d5	Dave Stevenson	2026-07-23	uapi/v4l2-controls: Reset V4L2_CID_USER_BCM2835_ISP_BASE to same as 5.10
+d04cc1be5a	Naushir Patuck	2026-07-23	media: uapi: v4l2-core: Add sensor ancillary data V4L2 foucc type.
+f4d1773527	Naushir Patuck	2026-07-23	media: uapi: v4l2-core: Add ISP statistics output V4L2 fourcc type
+5da834bf85	Dave Stevenson	2026-07-23	media: videobuf2: Allow exporting of a struct dmabuf
+7c1e06485a	Umang Jain	2026-07-23	staging: vc04_services: Add helpers for vchiq driver data
+5fee576266	Naushir Patuck	2026-07-23	platform/raspberrypi: vchiq: Load bcm2835_isp driver from vchiq
+e9de0f9eae	Jai Luthra	2026-07-23	staging: vchiq_arm: Set up dma ranges on child devices
+12ae575747	Dom Cobley	2026-07-23	fixup:staging: vchiq_arm: Set up dma ranges on child devices
+762fc6d39c	Dave Stevenson	2026-07-23	docs: uapi: media: Document Raspberry Pi NV12 column format
+100d710fe8	Dave Stevenson	2026-07-23	media: ioctl: Add pixel formats NV12MT_COL128 and NV12MT_10_COL128
+5e4bfc4659	John Cox	2026-07-23	media: v4l2-common: Add pixel formats NV12MT_COL128 and NV12MT_10_COL128
+38b9100f51	John Cox	2026-07-23	docs: uapi: media: Clarify HEVC slice_param bit_size, data_byte_offset
+706d5feb3c	Dave Stevenson	2026-07-23	dt-bindings: media: Add the Raspberry Pi HEVC decoder
+90f2947be1	John Cox	2026-07-23	media: platform: Add Raspberry Pi HEVC decoder driver
+75e98c2b63	Dave Stevenson	2026-07-23	media: v4l2: Add single planar NV12 column formats
+58cf0d1f7d	Dave Stevenson	2026-07-23	workflows: We all love checkpatch, so add it to the CI workflows
+18ec595e96	Dave Stevenson	2026-07-23	README: Add README.md with CI kernel build status tags
+d9c06a88b0	Andreas Blaesius	2026-07-23	Use GitHubs issue form for bug reports
+f936f6a037	Phil Elwell	2026-07-23	Revert "spi: spidev: Fix CS polarity if GPIO descriptors are used"
+4e60e72d46	Phil Elwell	2026-07-23	Revert "usb: phy: generic: Get the vbus supply"
+a7093fdfb7	Phil Elwell	2026-07-23	Revert "PCI: Warn if no host bridge NUMA node info"
+3f32f81613	Phil Elwell	2026-07-23	of: overlay: Correct symbol path fixups
+81a34d50f7	Ben Hutchings	2026-07-23	module: Avoid ABI changes when debug info is disabled
+4156bbbf97	Phil Elwell	2026-07-23	dma-mapping: Use any dma_range_map for phys to DMA
+5eeb762acf	Dom Cobley	2026-07-23	raspberrypi-firmware: Update mailbox commands
+e3ec479f51	Dave Stevenson	2026-07-23	drm/atomic: Don't fixup modes that haven't been reset
+b019c0ae4e	Dave Stevenson	2026-07-23	drm: Check whether the gamma lut has changed before updating
+e1f8a8d0d3	Dave Stevenson	2026-07-23	drm/dsi: Document the meaning and spec references for MIPI_DSI_MODE_*
+fc462bb6b5	Dave Stevenson	2026-07-23	drm/bridge: tc358762: Ignore EPROBE_DEFER when logging errors
+27c41b6e53	Dom Cobley	2026-07-23	drm: Add chroma siting properties
+af53f25eaa	Daniel Vetter	2026-07-23	drm/atomic-helpers: remove legacy_cursor_update hacks
+7cbc9e35ca	Dave Stevenson	2026-07-23	drm/atomic: If margins are updated, update all planes.
+d27eccf49e	Maxime Ripard	2026-07-23	arm64: setup: Fix build warning
+67a5a52c10	Dom Cobley	2026-07-23	BCM2708: Add core Device Tree support
+0b54aa4996	popcornmix	2026-07-23	config: Add default configs
+b22a32969a	Martin Sperl	2026-07-23	clk: clk-bcm2835: Register the clocks early during the boot process
+4b6adce2f5	Phil Elwell	2026-07-23	clk-bcm2835: Mark used PLLs and dividers CRITICAL
+0b8eb02ac4	Phil Elwell	2026-07-23	clk-bcm2835: Add claim-clocks property
+e1bd7fbc8c	Phil Elwell	2026-07-23	clk-bcm2835: Read max core clock from firmware
+3009f61c0f	Phil Elwell	2026-07-23	clk-bcm2835: Don't wait for pllh lock
+6f89ed5230	Eric Anholt	2026-07-23	clk: bcm2835: Add support for setting leaf clock rates while running.
+a84eab9a89	Eric Anholt	2026-07-23	clk: bcm2835: Allow reparenting leaf clocks while they're running.
+8076fe9175	popcornmix	2026-07-23	clk-bcm2835: Avoid null pointer exception
+2d9f6cef1b	popcornmix	2026-07-23	clk-bcm2835: Disable v3d clock
+2a49ad9d2b	Dave Stevenson	2026-07-23	clk-bcm2835: Use PLLD for DSI0 HS clock
+01f07eaa9c	Sam Nazarko	2026-07-23	smsc95xx: Experimental: Enable turbo_mode and packetsize=2560 by default
+d5bc01ce1e	popcornmix	2026-07-23	Allow mac address to be set in smsc95xx
+ac93f9ddab	Phil Elwell	2026-07-23	Protect __release_resource against resources without parents
+d453a4ad75	Phil Elwell	2026-07-23	irq-bcm2836: Avoid "Invalid trigger warning"
+01e306b007	Noralf Trønnes	2026-07-23	irqchip: bcm2835: Add FIQ support
+7d8622b8f9	Noralf Trønnes	2026-07-23	irqchip: irq-bcm2835: Add 2836 FIQ support
+1e5a450157	Dom Cobley	2026-07-23	spi: spidev: Completely disable the spidev warning
+822e866d7c	Noralf Trønnes	2026-07-23	dmaengine: bcm2835: Load driver early and support legacy API
+f34e998980	Phil Elwell	2026-07-23	rtc: Add SPI alias for pcf2123 driver
+0203206eba	Noralf Trønnes	2026-07-23	watchdog: bcm2835: Support setting reboot partition
+f1eb018e11	popcornmix	2026-07-23	reboot: Use power off rather than busy spinning when halt is requested
+f4fa9973e7	popcornmix	2026-07-23	bcm2835-rng: Avoid initialising if already enabled
+6c7bee5b8f	Claggy3	2026-07-23	Update vfpmodule.c
+41eacef85b	Noralf Trønnes	2026-07-23	i2c: bcm2835: Add debug support
+d04d739171	Phil Elwell	2026-07-23	irqchip: irq-bcm2836: Remove regmap and syscon use
+11e3477322	Phil Elwell	2026-07-23	amba_pl011: Insert mb() for correct FIFO handling
+ff6507c5ce	Phil Elwell	2026-07-23	amba_pl011: Add cts-event-workaround DT property
+e16e816715	Phil Elwell	2026-07-23	tty: amba-pl011: Avoid rare write-when-full error
+5666060390	popcornmix	2026-07-23	Main bcm2708/bcm2709 linux port
+9ef9ba9b31	popcornmix	2026-07-23	Add dwc_otg driver
+714d6a094b	popcornmix	2026-07-23	bcm2708_fb: Add framebuffer driver
+3d2ac3a031	Florian Meier	2026-07-23	dmaengine: Add support for BCM2708
+bc2cc82491	gellert	2026-07-23	mmc: bcm2835-mmc: added alternative MMC driver
+9b36aafd79	popcornmix	2026-07-23	vc_mem: Add vc_mem driver for querying firmware memory addresses
+68217467d9	Luke Wren	2026-07-23	Add SMI driver
+b7e121de66	popcornmix	2026-07-23	Add Chris Boot's i2c driver
+367199829f	popcornmix	2026-07-23	char: Add broadcom char drivers back to build files
+88ff32a5ec	Noralf Trønnes	2026-07-23	char: broadcom: Add vcio module
+49e83cd72a	Jonathan Bell	2026-07-23	drivers: char: add generic gpiomem driver
+6493b29a2d	Noralf Trønnes	2026-07-23	firmware: bcm2835: Support ARCH_BCM270x
+a0057d2953	Phil Elwell	2026-07-23	leds: Add the "input" trigger, for pwr_led
+a38bb0e084	popcornmix	2026-07-23	Added Device IDs for August DVB-T 205
+78bafed340	popcornmix	2026-07-23	Improve __copy_to_user and __copy_from_user performance
+df168a0769	Phil Elwell	2026-07-23	mfd: Add Raspberry Pi Sense HAT core driver
+91e4017796	Charles Mirabile	2026-07-23	drivers/mfd: sensehat: Add Raspberry Pi Sense HAT to simple_mfd_i2c
+82d953f912	Dave Stevenson	2026-07-23	Input: sensehat-joystick : Revert to downstream keymap
+628ca93044	Florian Meier	2026-07-23	ASoC: Add support for all the downstream rpi sound card drivers
+3b12c8800a	P33M	2026-07-23	rpi_display: add backlight driver and overlay
+8a0befa1c6	popcornmix	2026-07-23	bcm2835-virtgpio: Virtual GPIO driver
+dde05980fc	Pantelis Antoniou	2026-07-23	OF: DT-Overlay configfs interface
+9cdd546c8f	Cheong2K	2026-07-23	brcm: adds support for BCM43341 wifi
+213e9c2fd3	Phil Elwell	2026-07-23	hci_h5: Don't send conf_req when ACTIVE
+401e22955c	Michael Zoran	2026-07-23	ARM64: Round-Robin dispatch IRQs between CPUs.
+a096879118	Michael Zoran	2026-07-23	ARM64: Force hardware emulation of deprecated instructions.
+93d96ca320	James Hughes	2026-07-23	AXI performance monitor driver (#2222)
+f7041ef07f	Noralf Trønnes	2026-07-23	ARM: bcm2835: Set Serial number and Revision
+025e8e586f	Phil Elwell	2026-07-23	dwc-otg: FIQ: Fix "bad mode in data abort handler"
+223ba1dfc2	Phil Elwell	2026-07-23	ARM: Activate FIQs to avoid __irq_startup warnings
+52ba9e8f20	Phil Elwell	2026-07-23	i2c-gpio: Also set bus numbers from reg property
+b5dec01be0	hdoverobinson	2026-07-23	added capture_clear option to pps-gpio via dtoverlay (#2433)
+c400623f8b	popcornmix	2026-07-23	hid: Reduce default mouse polling interval to 60Hz
+605dcf30af	Phil Elwell	2026-07-23	firmware/raspberrypi: Notify firmware of a reboot
+f38c18c44c	Phil Elwell	2026-07-23	irqchip: irq-bcm2835: Calc. FIQ_START at boot-time
+c5cb6c61ab	popcornmix	2026-07-23	cxd2880: CXD2880_SPI_DRV should select DVB_CXD2880 with MEDIA_SUBDRV_AUTOSELECT
+4b0d7856d7	Dave Stevenson	2026-07-23	firmware: raspberrypi: Report the fw variant during probe
+c7de7ac116	Dave Stevenson	2026-07-23	net: lan78xx: Disable TCP Segmentation Offload (TSO)
+6a5842c1ce	Joshua Emele	2026-07-23	lan78xx: Debounce link events to minimize poll storm
+98fdb82935	Dave Stevenson	2026-07-23	media: adv7180: Default to the first valid input
+4d9d25a0b6	Dave Stevenson	2026-07-23	media: adv7180: Add YPrPb support for ADV7282M
+b4be10e93f	Dave Stevenson	2026-07-23	media: videodev2: Add helper defines for printing FOURCCs
+058a12f1a1	Dave Stevenson	2026-07-23	dt-bindings: Document BCM283x CSI2/CCP2 receiver
+928169bb6d	Dave Stevenson	2026-07-23	staging: mmal-vchiq: Free the event context for control ports
+7186a95b42	Phil Elwell	2026-07-23	w1: w1-gpio: Make GPIO an output for strong pullup
+b61d965d97	Phil Elwell	2026-07-23	arm: bcm2835: Fix FIQ early ioremap
+d592b4fade	Phil Elwell	2026-07-23	arm: bcm2835: DMA can only address 1GB
+c2540acc1b	Stefan Wahren	2026-07-23	hwrng: iproc-rng200: Add BCM2838 support
+e60e2c65e2	Phil Elwell	2026-07-23	bcmgenet: Better coalescing parameter defaults
+1ad3844d7e	Jonathan Bell	2026-07-23	usb: add plumbing for updating interrupt endpoint interval state
+2a7680667a	Jonathan Bell	2026-07-23	xhci: implement xhci_fixup_endpoint for interval adjustments
+cebdd07d0f	Jonathan Bell	2026-07-23	usb: xhci: workaround for bogus SET_DEQ_PENDING endpoint state
+e77772ad60	Jonathan Bell	2026-07-23	usb: xhci: drop and add the endpoint context in xhci_fixup_endpoint()
+e42f3ddaac	Phil Elwell	2026-07-23	ARM: bcm: Backport BCM2711 support from upstream
+1bda37ec6c	Phil Elwell	2026-07-23	i2c: bcm2835: Set clock-stretch timeout to 35ms
+8e502132e4	Jonathan Bell	2026-07-23	hid: usb: Add device quirks for Freeway Airmouse T3 and MX3
+a5eae85caa	Phil Elwell	2026-07-23	arch/arm: Add model string to cpuinfo
+387d40befc	Phil Elwell	2026-07-23	arch/arm64: Add Revision, Serial, Model to cpuinfo
+4bb52860d7	Naushir Patuck	2026-07-23	media: i2c: imx477: Support for the Sony IMX477 sensor
+6b53cd50ef	Naushir Patuck	2026-07-23	drivers: media: imx296: Disable 2x2 binned mode
+414313facb	Ben Benson	2026-07-23	drivers: media: imx296: Updated imx296 driver for external trigger
+6dede6f6f5	Nick Hollinghurst	2026-07-23	drivers: media: i2c: imx296: Configure tigger_mode every time
+49a22a39bc	Nick Hollinghurst	2026-07-23	media: i2c: imx296: Updated register setting to fix Fast Trigger
+b5edd21e4f	Naushir Patuck	2026-07-23	media: i2c: imx296: Get sensor crop working
+9729ddff93	Naushir Patuck	2026-07-23	media: i2c: imx296: Add helper for hblank control
+c343002202	Naushir Patuck	2026-07-23	media: i2c: imx296: Set a 1 frame gain delay
+48e51dfef3	Naushir Patuck	2026-07-23	media: i2c: imx296: Add horizontal/vertical flip support
+e371758eac	Naushir Patuck	2026-07-23	media: i2c: imx296: Adjust cropping limits
+c24a156ec5	Dave Stevenson	2026-07-23	media: i2c: imx296: Add OF option for vsync sink for XTRIG
+d4011abd54	Lee Jackson	2026-07-23	media: i2c: imx519: Support for the Sony IMX519 sensor
+468a35c3fe	David Plowman	2026-07-23	Documentation: devicetree: Add documentation for imx378 sensor
+ae10eb6fab	Dave Stevenson	2026-07-23	v4l2: Add a Greyworld AWB mode.
+c067e3e97b	John Cox	2026-07-23	media: v4l2: Add Greyworld AWB control name
+f9d9886f72	Markus Proeller	2026-07-23	dt-bindings: Add binding for the Infineon IRS1125 sensor
+6cd79590dc	Markus Proeller	2026-07-23	media: i2c: Add a driver for the Infineon IRS1125 depth sensor
+bee348c8c4	James Hughes	2026-07-23	net: phy: broadcom: Allow ethernet LED mode to be set via device tree
+a4d18fa4aa	Jonathan Bell	2026-07-23	phy: broadcom: split out the BCM54213PE from the BCM54210E IDs
+746bfc5913	Phil Elwell	2026-07-23	phy: broadcom: Add bcm54213pe configuration
+165c883212	Jonathan Bell	2026-07-23	net: phy: broadcom: optionally enable link-down powersave based on DT
+ed7a908088	Jonathan Lemon	2026-07-23	net: phy: Populate phy driver block for BCM54213PE
+75da1b9a00	Phil Elwell	2026-07-23	net: phy: BCM54210PE does not support PTP
+113b95e300	Nicolai Buchwitz	2026-07-23	net: phy: broadcom: Handle irqs on BCM54213PE
+ddcb1ad57f	Nicolai Buchwitz	2026-07-23	net: phy: broadcom: Preserve LED4 settings
+2b36df163c	Nicolai Buchwitz	2026-07-23	net: phy: broadcom: Remove conflicting ECR global interrupt mask in config_init
+247836e462	Phil Elwell	2026-07-23	net: phy: broadcom: Add led-swap property support
+e6e63cb1ec	Dave Stevenson	2026-07-23	staging: vchiq_arm: Set up dma ranges on child devices
+89ae6beda3	detule	2026-07-23	staging: vchiq_arm: Usa a DMA pool for small bulks
+e19876eeff	Phil Elwell	2026-07-23	pinctrl: bcm2835: Remove gpiochip on error
+02237ebda0	Jim Quinlan	2026-07-23	dt-bindings: pci: Add DT docs for Brcmstb PCIe device
+03dc34dad9	Phil Elwell	2026-07-23	spi: Force CS_HIGH if GPIO descriptors are used
+397c29ee4f	Naushir Patuck	2026-07-23	media: uapi: Add MEDIA_BUS_FMT_SENSOR_DATA media bus format
+44db61b4be	Phil Elwell	2026-07-23	gpiolib: Don't prevent IRQ usage of output GPIOs
+943d5b9983	Phil Elwell	2026-07-23	brcmfmac: Prefer a ccode from OTP over nvram file
+8cc8594114	Naushir Patuck	2026-07-23	media: bcm2835-unicam: Driver for CCP2/CSI2 camera interface
+1d17a099b0	Phil Elwell	2026-07-23	serial: 8250: bcm2835aux - defer if clock is zero
+137f77f59c	Phil Elwell	2026-07-23	leds: Add the actpwr trigger
+40394fd849	Phil Elwell	2026-07-23	staging/fbtft: Add support for display variants
+4a8959208a	Phil Elwell	2026-07-23	brcmfmac: Increase power saving delay to 2s
+2118736441	Phil Elwell	2026-07-23	gpio: Add gpio-fsm driver
+7c9ca0b08c	Tim Gover	2026-07-23	watchdog: bcm2835: Ignore params after the partition number
+a9a5976f3b	Tim Gover	2026-07-23	firmware: raspberrypi: Add support for tryonce reboot flag
+209df5d9d5	Dave Stevenson	2026-07-23	Input: edt-ft5x06: Poll the device if no interrupt is configured.
+6f6ac2386a	Dave Stevenson	2026-07-23	dt-bindings: Add compatible for BCM2711 DSI1
+e08d2d23d0	Dave Stevenson	2026-07-23	staging/vc04_services: Add additional unpacked raw formats
+03b634e8a0	Phil Elwell	2026-07-23	spi: bcm2835: Workaround/fix for zero-length transfers
+ee1272ee24	Phil Elwell	2026-07-23	staging: fbtft: Add minipitft13 variant
+2dc24edaec	Dave Stevenson	2026-07-23	media: i2c: ov7251: Add fwnode properties controls
+d4f87b04ab	Dave Stevenson	2026-07-23	drm/panel/raspberrypi-touchscreen: Use independent I2C actions with delay.
+38c0c8a4ec	Dave Stevenson	2026-07-23	drm/panel-simple: Add a timing for the Raspberry Pi 7" panel
+1f06321cd6	Dave Stevenson	2026-07-23	drm/panel: jdi-lt070me05000: Use gpiod_set_value_cansleep
+ed38e5ae6a	Dom Cobley	2026-07-23	Extending ili9881c driver support for nwe080 panel
+1139b2c4c0	Dave Stevenson	2026-07-23	dt-bindings: ili9881c: add compatible string for new panels
+e3d6bf6df3	Dave Stevenson	2026-07-23	drm/panel: Add panel driver for TDO Y17B based panels
+03b6064a4b	Dave Stevenson	2026-07-23	drm/panel: Add panel driver for Waveshare DSI touchscreens
+e26f83e61f	Waveshare_Team	2026-07-23	drivers/regulator : Add a regulator to Waveshare DSI-TOUCH series panels
+51092353de	Chris Morgan	2026-07-23	dt-bindings: vendor-prefixes: Add Geekworm
+9fd7306a74	Chris Morgan	2026-07-23	dt-bindings: display: simple: add Geekworm MZP280 Panel
+0f4f4011f3	Timon Skerutsch	2026-07-23	dt-bindings: display: panel-dsi bindings
+6b2be0e91a	Dave Stevenson	2026-07-23	staging/vchiq-mmal: Add buffer flags for interlaced video
+9543f37a9a	Dave Stevenson	2026-07-23	staging/vchiq-mmal: Add parameters for interlaced video support
+21e2590e4a	Dave Stevenson	2026-07-23	staging/vchiq-mmal: Add the deinterlace image effects enums
+4f3806bc11	Serge Schneider	2026-07-23	Add Raspberry Pi PoE+ HAT support
+b88651eb78	Dave Stevenson	2026-07-23	mfd: simple-mfd-i2c: Add configuration for RPi POE HAT
+487a1c7b39	Dave Stevenson	2026-07-23	pwm: raspberrypi-poe: Add option of being created by MFD or FW
+098aec872c	Dave Stevenson	2026-07-23	staging/mmal-vchiq: Add module parameter to enable logging.
+242dc63def	Phil Elwell	2026-07-23	hwmon: (pwm-fan) Add fan speed register support
+a0c98d6923	Phil Elwell	2026-07-23	brcmfmac: Don't promote INFO logging to ERR
+9565f1a546	Phil Elwell	2026-07-23	spi: spidev: Restore loading from Device Tree
+0a99563f37	Dave Stevenson	2026-07-23	regulator/rpi-panel-attiny: Don't read the LCD power status
+8eb24f0973	Phil Elwell	2026-07-23	rtc: pcf8523: Fix oscillator stop bit handling
+db0b1d4697	Dave Stevenson	2026-07-23	media: i2c: ov7251: Make the enable GPIO optional.
+0ab3777572	Phil Elwell	2026-07-23	bindings: Add sck-idle-input to spi-gpio
+ad15244399	Phil Elwell	2026-07-23	spi: gpio: Add sck-idle-input property
+2be6b29c19	Dave Stevenson	2026-07-23	media: i2c: ov7251: Reinstate setting ov7251_global_init_setting
+f0771617a1	Dave Stevenson	2026-07-23	media/i2c: Add driver for Omnivision OV2311
+a0da330f69	Dave Stevenson	2026-07-23	dt-bindings: media: i2c: Add binding for ad5398 VCM
+f0081e3215	Dave Stevenson	2026-07-23	media: i2c: Add driver for AD5398 VCM lens driver
+8604ade779	David Plowman	2026-07-23	mm,page_alloc,cma: introduce a customisable threshold for allocating pages in cma
+aca3d87d24	Scovotto Davide	2026-07-23	tpm_tis_spi_main: Force probe routine to run synchronously with driver and device registration when IMA is enabled
+36f950bc5b	Lee Jackson	2026-07-23	dt-bindings: vendor-prefixes: Add Arducam
+ad85004af3	Lee Jackson	2026-07-23	media: dt-bindings: media: i2c: Add Arducam Pivariety Series CMOS sensor binding
+92b6e0ba64	Lee Jackson	2026-07-23	media: i2c: Add driver of Arducam Pivariety series camera
+33c0fc9333	Dave Stevenson	2026-07-23	thermal: broadcom: Use dev_err_probe to suppress defer errors
+fa92ba5dd4	Phil Elwell	2026-07-23	hwmon: emc2305: fixups for driver submitted to mailing lists
+208d3364dc	Lee Jackson	2026-07-23	media: dt-bindings: media: i2c: Add Arducam 64MP CMOS sensor binding
+338fa32e77	Lee Jackson	2026-07-23	media: i2c: Add driver of Arducam 64MP camera
+6b902ae48a	Dom Cobley	2026-07-23	Add HDMI1 facility to the driver.
+190a9d3085	Dave Stevenson	2026-07-23	media: video-mux: Read CSI2 config from FW, and pass to receiver
+4c56af2bf6	Dave Stevenson	2026-07-23	media: adv7180: Nasty hack to allow input selection.
+bdf926ad7c	Dave Stevenson	2026-07-23	media: i2c: ov7251: Add module param to select ext trig mode
+be9dde5a5e	Dave Stevenson	2026-07-23	media: dt-bindings: Add DW9817 to DW9807 binding
+2d41610912	Dave Stevenson	2026-07-23	media: dw9807-vcm: Add support for DW9817 bidirectional VCM driver
+86fd2d96a4	Dave Stevenson	2026-07-23	media: dt-bindings: Add regulator to dw9807-vcm
+e16cc2bfe3	Dave Stevenson	2026-07-23	media: dw9807-vcm: Add regulator support to the driver
+a702b2441f	Dave Stevenson	2026-07-23	media: dw9807-vcm: Smooth the first user movement of the lens
+694925ffb4	Dave Stevenson	2026-07-23	dtbindings: media: i2c: Add IMX708 CMOS sensor binding
+4a5e143f01	Naushir Patuck	2026-07-23	dt-bindings: media: i2c: Replace IMX708 sensor binding documentation file
+7ed15d6595	Nick Hollinghurst	2026-07-23	media/i2c: Add a driver for the Sony IMX708 image sensor
+1297c91919	Phil Elwell	2026-07-23	iio: adc: mcp3422: Add correct compatible strings
+16903e6d6c	Phil Elwell	2026-07-23	gpio: pca953x: Add ti,tca9554 compatible string
+72dd36338f	Phil Elwell	2026-07-23	hwmon: (ds1621) Add DT compatible strings
+e447f6a785	Phil Elwell	2026-07-23	rtc: ds3232: Add DT compatible string for ds3234
+fec67df163	Phil Elwell	2026-07-23	hwmon: (sht3x) Add DT compatible string
+ef522ac980	Phil Elwell	2026-07-23	iio: light: tsl4531: Add DT compatible string
+770d13fc62	Phil Elwell	2026-07-23	hwrng: bcm2835 - sleep more intelligently
+fa3022a889	Phil Elwell	2026-07-23	serial: 8250: Add NOMSI bug for bcm2835aux
+8b48985677	Phil Elwell	2026-07-23	Bluetooth: hci_sync: Add fallback-bd-address prop
+e1d19fd18c	Phil Elwell	2026-07-23	Bluetooth: hci_bcm: Add more invalid BDADDRs
+db5ebd40fd	Phil Elwell	2026-07-23	pinctrl: bcm2835: Workaround for edge IRQ loss
+bc0188faa4	Phil Elwell	2026-07-23	mmc: bcm2835: Use phys addresses for slave DMA config
+8edcb9115e	Phil Elwell	2026-07-23	spi: bcm2835: Use phys addresses for slave DMA config
+ee4e2ebe51	Phil Elwell	2026-07-23	pps: Compatibility hack should be X86-specific
+0854bf0f62	Phil Elwell	2026-07-23	serial: sc16is7xx: Read modem line state at startup
+05a32a48f7	Phil Elwell	2026-07-23	xhci: add quirk for host controllers that don't update endpoint DCS
+23cbdb82a1	Jonathan Bell	2026-07-23	xhci: quirks: add link TRB quirk for VL805
+ce87835ac2	Jonathan Bell	2026-07-23	usb: xhci: add VLI_SS_BULK_OUT_BUG quirk
+41478d0d7b	Jonathan Bell	2026-07-23	usb: xhci: add XHCI_VLI_HUB_TT_QUIRK
+d773dd8718	Nicolai Buchwitz	2026-07-23	cfg80211: ship debian certificates as hex files
+83e39be418	Dave Stevenson	2026-07-23	drm/ili9486: Resolve clash in spi_device_id names
+4b73e9ac4d	Phil Howard	2026-07-23	rtc: rv3028: Add backup switchover mode support
+9c027038f0	Dom Cobley	2026-07-23	gpio_brcmstb: Allow to build for ARCH_BCM2835
+63d8d60d06	Phil Elwell	2026-07-23	sdhci: Add SD Express hook
+d41476cd7f	Phil Elwell	2026-07-23	reset: reset-brcmstb-rescal: Support shared use
+b080204894	Phil Elwell	2026-07-23	net: macb: Also set DMA coherent mask
+79a13d2ff5	Jonathan Bell	2026-07-23	usb: dwc3: Set DMA and coherent masks early
+f3d0c0b379	Phil Elwell	2026-07-23	dt-binding: mfd: Add binding for Raspberry Pi RP1
+025f0fdefb	Phil Elwell	2026-07-23	mfd: Add rp1 driver
+f61a3b0f9f	Phil Elwell	2026-07-23	dt-bindings: pinctrl: Add bindings for Raspberry Pi RP1
+ec89496020	Phil Elwell	2026-07-23	serial: pl011: rp1 uart support
+5ff8e4e02a	Liam Fraser	2026-07-23	mmc: sdhci-of-dwcmshc: define sdio timeout clocks
+f10aa9f94e	Phil Elwell	2026-07-23	clk: rp1: Add sdio-clk driver
+4cc9777747	Phil Elwell	2026-07-23	i2c: designware: Add SMBUS quick command support
+cb44d81335	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Fixes for RP1
+465b65a5b0	Phil Elwell	2026-07-23	spi: dw: Handle combined tx and rx messages
+578f696bfd	Phil Elwell	2026-07-23	pwm: Add support for RP1 PWM
+487efba306	Nick Hollinghurst	2026-07-23	drm: Add RP1 DSI driver
+15baa74a2f	Nick Hollinghurst	2026-07-23	drm: Add RP1 DPI driver
+4e95847fbe	Nick Hollinghurst	2026-07-23	drm: Add RP1 VEC driver
+541489194e	Dom Cobley	2026-07-23	nvmem: raspberrypi: Add nvmem driver for accessing OTP data
+0fd0af7032	Phil Elwell	2026-07-23	dt-bindings: net: cdns,macb: AXI tuning properties
+858dd1aa12	Phil Elwell	2026-07-23	hwmon: Add RP1 ADC and temperature driver
+8271ca481b	Nick Hollinghurst	2026-07-23	spi: gpio: Fix spi-gpio to correctly implement sck-idle-input
+9805699a8f	Nick Hollinghurst	2026-07-23	spi: spi-gpio: Implement spidelay when requested bit rate <= 1 Mbps
+47ffe92224	Iago Toral Quiroga	2026-07-23	dt-bindings: gpu: v3d: Add BCM2712 to compatibility list
+92836b84a8	Phil Elwell	2026-07-23	dmaengine: bcm2835: Add BCM2712 support
+29b8110bb1	Maxime Ripard	2026-07-23	dmaengine: bcm2835: HACK: Support DMA-Lite channels
+34e179a918	Dom Cobley	2026-07-23	dmaengine: bcm2835: Rename to_bcm2711_cbaddr to to_40bit_cbaddr
+677486c6f5	Nick Hollinghurst	2026-07-23	drivers: iommu: Add BCM2712 IOMMU
+1aa84fc923	Dom Cobley	2026-07-23	rtc: rtc-rpi: Add simple RTC driver for Raspberry Pi
+261dfcf684	Dom Cobley	2026-07-23	dt-bindings: rtc: new binding for Raspberry Pi RTC driver
+ff85ea62ae	Dave Stevenson	2026-07-23	media: i2c: ov9282: Read chip ID via 2 reads
+19b2c5b9d8	Omer Faruk Edemen	2026-07-23	media: i2c: ov9282: Add external FSIN trigger snapshot mode
+e65c523932	Dave Stevenson	2026-07-23	fbdev: Allow client to request a particular /dev/fbN node
+10bc0944f3	Dave Stevenson	2026-07-23	drm/fb-helper: Look up preferred fbdev node number from DT
+50a2407b28	Jonathan Bell	2026-07-23	drivers: mmc: sdhci: add SPURIOUS_INT_RESP quirk
+5d1f748716	Jonathan Bell	2026-07-23	dt-bindings: mmc: sdhci-of-dwcmhsc: Add Raspberry Pi RP1 support
+c95d1bda94	Nick Bulleid	2026-07-23	Add ability to export gpio used by gpio-poweroff
+dae3b92fa7	Phil Elwell	2026-07-23	gpio-poweroff: Disable the WARN
+44941f3b12	Phil Elwell	2026-07-23	w1: Disable kernel log spam
+a5400be667	Jonathan Bell	2026-07-23	xhci: Use more event ring segment table entries
+d85f96c03c	Dave Stevenson	2026-07-23	media/i2c: ov7251: Switch from V4L2_CID_GAIN to V4L2_CID_ANALOGUE_GAIN
+d7a6bf542c	Dave Stevenson	2026-07-23	drm/bridge: display-connector: Select DRM_KMS_HELPER
+c323d28513	Phil Elwell	2026-07-23	dtc update
+c02b60660c	Kieran Bingham	2026-07-23	media: dt-bindings: i2c: Add Rohm BU64754 bindings
+6c333f9635	Kieran Bingham	2026-07-23	media: i2c: Add ROHM BU64754 Camera Autofocus Actuator
+f857d8a396	Phil Elwell	2026-07-23	firmware/psci: Pass given partition number through
+322cee676d	Dave Stevenson	2026-07-23	media: i2c: adv7180: Use MEDIA_BUS_FMT_UYVY8_1X16 for CSI2 output
+2b4d143469	Dave Stevenson	2026-07-23	media: i2c: adv7180: Add support for V4L2_CID_LINK_FREQ
+abf5b858b7	Phil Elwell	2026-07-23	spi: bcm2835: Support spi0-0cs and SPI_NO_CS mode
+482a4c6c4f	Jonathan Bell	2026-07-23	dt-bindings: usb: update dwc3 bindings for parkmode-disable quirks
+af58d9d18e	Jonathan Bell	2026-07-23	drivers: usb: dwc3: add FS/LS bus instance parkmode disable bit
+0ada9f6ec5	Phil Elwell	2026-07-23	i2c: designware: Use SCL rise and fall times in DT
+72189f434b	Dom Cobley	2026-07-23	i2c: designware: Support non-standard bus speeds
+0e90a771df	Phil Elwell	2026-07-23	serial: sc16is7xx: Don't spin if no data received
+1c75087586	Phil Elwell	2026-07-23	arm64/Kconfig: Don't set DMA_BOUNCE_UNALIGNED_KMALLOC
+957740cdcc	Phil Elwell	2026-07-23	Bluetooth: btbcm: Add entry for BCM43439 UART BT
+17efa7adc0	Phil Elwell	2026-07-23	i2c: mux: Add support for generic base-nr property
+1ca92a6f67	Praveen Babu C	2026-07-23	non-upstream: support DS1 exit firmware re-download
+573cfc7745	Kurt Lee	2026-07-23	brcmfmac: Fix interoperating DPP and other encryption network access
+38342f502d	Mike Cui	2026-07-23	brcmfmac: Fix 802.1x
+f19b8e40c8	Jonathan Bell	2026-07-23	drivers: mmc: add SD support for Command Queueing
+979bacad72	Jonathan Bell	2026-07-23	drivers: mmc: preallocate a block for SD extension register accesses
+1a82dee332	Jonathan Bell	2026-07-23	drivers: mmc: trigger activity LED when CQE is active
+9a6ec7603c	Jonathan Bell	2026-07-23	drivers: sdhci-brcmstb: work around mystery CQE CMD_IDLE_TIMER trampling
+585ca51165	Jonathan Bell	2026-07-23	drivers: mmc: cqhci: clear CQHCI_CTL if halt fails
+f2e7c0db37	Jonathan Bell	2026-07-23	drivers: mmc: export SD extension register read/write functions
+05ab749c72	Jonathan Bell	2026-07-23	drivers: mmc: be more cautious when manipulating Command Queue enable
+4b443e9f79	Jonathan Bell	2026-07-23	drivers: mmc: add debugfs entries for SD extension registers
+4976ac1fa2	Jonathan Bell	2026-07-23	drivers: mmc: handle 1024-byte SD General Info lengths
+46b7d593c1	Jonathan Bell	2026-07-23	mmc: sdhci-brcmstb: add hs400_downgrade callback for bcm2712
+ede9916ddd	Jonathan Bell	2026-07-23	mmc: sdhci: extend maximum ADMA transfer length to 4MiB
+151d5dd32c	Jonathan Bell	2026-07-23	drivers: mmc: sdhci-brcmstb: improve bcm2712 card removal handling
+e006b71a94	Jonathan Bell	2026-07-23	drivers: mmc: core: handle card-removal when running CQE recovery
+956b794bdc	Jonathan Bell	2026-07-23	mmc: restrict posted write counts for SD cards in CQ mode
+075ba93c6e	Jonathan Bell	2026-07-23	mmc: don't reference requests after finishing them
+d479d32cf0	Jonathan Bell	2026-07-23	drivers: mmc: disable write-caching on Samsung 2023 model year SD cards
+708af45d01	Jonathan Bell	2026-07-23	mmc: quirks: disable cache on more known-bad Sandisk card date ranges
+fb5aade661	Jonathan Bell	2026-07-23	mmc: block: disable CQ on SD cards when doing non-Discard erase
+dbc479013b	Jonathan Bell	2026-07-23	mmc: quirks: add MMC_QUIRK_BROKEN_ERASE for Phison/Integral cards
+e2cc51729f	Phil Elwell	2026-07-23	i2c: designware: Add support for bus clear feature
+3b7399f3f2	Phil Elwell	2026-07-23	i2c: designware: Make the SDA hold time half LCNT
+6e4e9caf0e	popcornmix	2026-07-23	dw-axi-dmac-platform: Avoid trampling with zero length buffer
+cbea8a7aba	Dave Stevenson	2026-07-23	drm/panel: Add and initialise an orientation field to drm_panel from OF
+e32f57d583	Dave Stevenson	2026-07-23	drm/bridge: tc358762: Program the DPI mode into the chip
+bd47b556e0	Dave Stevenson	2026-07-23	drm/bridge: tc358762: revert move ops to enable
+1542d4df02	Phil Elwell	2026-07-23	pinctrl: bcm2835: Persist outputs by default
+f2f90b2db9	Phil Elwell	2026-07-23	spi: dw: Handle any number of gpiod CS lines
+6d7196843c	Dave Stevenson	2026-07-23	backlight: Add a display name to the core, and a function to set it
+44e5ea2771	Dave Stevenson	2026-07-23	drm/bridge: panel: Name an associated backlight device
+9fe1276a87	Naushir Patuck	2026-07-23	media: pisp_be: Re-introduce video node offset
+203c2d0c30	Richard Oliver	2026-07-23	spi: dt-bindings: Add RPI RP2040 GPIO Bridge
+5c736fbfa3	Richard Oliver	2026-07-23	spi: Add a driver for the RPI RP2040 GPIO bridge
+cddbc7f8b5	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Honour snps,block-size
+855dcaef77	Phil Elwell	2026-07-23	brcmfmac: Only match complete feature names
+ce438c04bc	Phil Elwell	2026-07-23	brcmfmac: Add "extsae" as an alias for "sae_ext"
+51f6af82f1	Chien-Chia Chen	2026-07-23	brcmfmac: support extsae with psk / 1x offloading
+bc842c4b8e	Phil Elwell	2026-07-23	spi: dw: Save bandwidth with the TMOD_TO feature
+6a555ac70f	Phil Elwell	2026-07-23	spi: dw: Save bandwidth with the TMOD_RO feature
+1a0a9dd472	Jonathan Bell	2026-07-23	spi: dw: don't immediately kill DMA transfers if an error occurs
+2429efb095	Jonathan Bell	2026-07-23	drivers: dw-axi-dmac: make more sensible choices about memory accesses
+7f47341a67	Jonathan Bell	2026-07-23	DT: bindings: add a dma-maxburst property to snps,designware-i2s
+727584a53e	Phil Elwell	2026-07-23	spi: dw: Fix non-DMA transmit-only transfers
+947addafda	Phil Elwell	2026-07-23	spi: dw: Clamp the minimum clock speed
+3f9aaa2c89	Phil Elwell	2026-07-23	gpiolib: Override gpiochip numbers with DT aliases
+59ca09d8da	Phil Elwell	2026-07-23	Bluetooth: hci_sync: Fix crash on NULL parent
+d4a976c360	Axel	2026-07-23	rtc: pcf8523: Fix oscillator stop bit handling reading from Control_1
+6605e27761	Richard Oliver	2026-07-23	media: dt-bindings: i2c: Add Sony IMX500
+e25f2551a3	Richard Oliver	2026-07-23	media: i2c: Add driver for Sony IMX500 sensor
+393ed512bf	Richard Oliver	2026-07-23	lib: earlycpio: export symbol find_cpio_data()
+bc749f7942	Kieran Bingham	2026-07-23	NotForUpstream: media: video-mux: Propagate controls to source
+a67d61cb87	Tvrtko Ursulin	2026-07-23	dma-buf: system_heap: Allow specifying maximum allocation order
+c47b5bc68c	Tvrtko Ursulin	2026-07-23	mm/numa: Allow override of kernel's default NUMA policy
+0c7aee16e4	Tvrtko Ursulin	2026-07-23	numa/emulation: Check emulated zones around the CMA window
+93d3e0821c	Tvrtko Ursulin	2026-07-23	iommu/dma: Add ability to configure NUMA allocation policy for remapped allocations
+82ec47fa65	Tvrtko Ursulin	2026-07-23	mm/mempolicy: Add MPOL_RANDOM
+79f27869f3	Dom Cobley	2026-07-23	mm/mempolicy: Ignore runtime policy changes when set through cmdline
+cb583ba174	Phil Elwell	2026-07-23	mm/vmscan: Maintain TLB coherency in LRU code
+feb95e42e4	Jonathan Bell	2026-07-23	mmc: quirks: add more broken Kingston Canvas Go! SD card date ranges
+bbf4714621	Jonathan Bell	2026-07-23	dt-bindings: usb: snps,dwc3: add FS/HS periodic NAK polling quirk
+79bb28bea5	Jonathan Bell	2026-07-23	usb: dwc3: core: add support for setting NAK enhancement bits for FS/HS
+9e4b6efd9f	Jonathan Bell	2026-07-23	drivers: usb: xhci: prevent a theoretical race on non-coherent platforms
+a7b88e85f2	Phil Elwell	2026-07-23	iio: humidity: dht11: Allow non-zero decimals
+2474bc3d12	Dave Stevenson	2026-07-23	drm: Set non-desktop property to true for writeback and virtual connectors
+f27896dcda	Dave Stevenson	2026-07-23	drm: Increase plane_mask to 64bit.
+e93d3108e6	Dave Stevenson	2026-07-23	drm: Add a DRM_MODE_TRANSPOSE option to the DRM rotation property
+d2d55ee752	Dave Stevenson	2026-07-23	drm: Add a rotation parameter to connectors.
+2fc684ec23	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Allow client-chosen width
+4948d820d8	Phil Elwell	2026-07-23	spi: dw: Let the DMAC set the transfer widths
+33d018d542	Jonathan Bell	2026-07-23	drivers: usb: xhci: set HID bit in streaming endpoint contexts
+6bae444003	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Only start idle channels
+3eefc8553e	Phil Elwell	2026-07-23	mailbox: Add RP1 mailbox support
+86cd11744f	Phil Elwell	2026-07-23	firmware: Add an RP1 firmware interface over mbox
+593ccb0575	Phil Elwell	2026-07-23	misc: Add RP1 PIO driver
+47412d1e4f	Phil Elwell	2026-07-23	pwm: Add pwm-pio-rp1 driver
+82d3404f31	Phil Elwell	2026-07-23	misc: Add ws2812-pio-rp1 driver
+5e87a5b506	Dave Stevenson	2026-07-23	drm/connector: Initialise max_bpc to the minimum value supported
+97f29eb1ba	Dave Stevenson	2026-07-23	drm: vc4: dsi: Handle the different command FIFO widths
+7fa2a26160	Maxime Ripard	2026-07-23	drm/vc4: hvs: Defer dlist slots deallocation
+cf1a8ad317	Dave Stevenson	2026-07-23	drm/vc4: Add hvs_dlist_allocs debugfs function.
+95cb00699d	Dave Stevenson	2026-07-23	drm/vc4: Disable overrun interrupts
+f82d378e66	Dave Stevenson	2026-07-23	drm: vc4: Block swiotlb bounce buffers being imported as dmabuf
+d4d25e6254	Dave Stevenson	2026-07-23	drm/vc4: Add option to call from crtc to encoder on vblank
+fba25775ff	Dave Stevenson	2026-07-23	drm: vc4: dsi: Clocks should be running before reset
+c68133718e	Dave Stevenson	2026-07-23	drm: vc4: Reset DSI AFE on disable
+1301e67392	Dave Stevenson	2026-07-23	drm/vc4: Ensure DSI is enabled for FIFO resets
+3ed719dcdf	Dave Stevenson	2026-07-23	drm/vc4: Add vblank callback to DSI0 to reset FIFO
+0c86c765d0	Dave Stevenson	2026-07-23	drm/vc4: Fixup mode for 7inch panel on DSI0
+441d8a6b31	Dave Stevenson	2026-07-23	drm/vc4: dsi: Don't reset the host until post_disable
+dae6f948c4	Dave Stevenson	2026-07-23	drm: vc4: dsi: enable video and then retry failed transfers
+61918479ec	Mateusz Kwiatkowski	2026-07-23	drm/vc4: Allow setting the TV norm via module parameter
+8c76f13d19	Dave Stevenson	2026-07-23	drm/vc4: Initialise the tv_mode property default from cmdline_mode.
+62468281a0	Dom Cobley	2026-07-23	drm/vc4_hdmi: Allow hotplug detect to be forced
+920ee43bd5	Dom Cobley	2026-07-23	vc4/hdmi: Ignore hotplug interrupt with force_hotplug
+7b4631ce02	Dom Cobley	2026-07-23	drm/vc4: Add a delay after disabling hdmi phy output
+609342f312	Dom Cobley	2026-07-23	drm/vc4: Implement vc6_hdmi_phy_disable
+e8fc7bf532	Dom Cobley	2026-07-23	drm/vc4: Also power down the PLL core when resetting PHY
+3e28305617	Dave Stevenson	2026-07-23	drm/vc4: dpi: Add override for RGB order
+a67f8edeb8	Dom Cobley	2026-07-23	vc4/drm:plane: Make use of chroma siting parameter
+3ef71d116a	Dave Stevenson	2026-07-23	drm/vc4: Add support for per plane scaling filter selection
+794e2a2bae	Dave Stevenson	2026-07-23	drm/vc4: Use the TPZ scaling filter for 1x1 source images
+699690dd8d	Dave Stevenson	2026-07-23	drm/vc4: hvs: Defer updating the enable_bg_fill until vblank
+ef87435f04	Dave Stevenson	2026-07-23	drm/vc4: Increase number of overlay planes from 16 to 48
+d34bf3e439	Dave Stevenson	2026-07-23	drm/vc4: Assign 32 overlay planes to writeback only
+2a82ce0610	Dave Stevenson	2026-07-23	drm/vc4: Do not include writeback conn load in load tracker
+c22c25dcf6	Dave Stevenson	2026-07-23	drm/vc4: Drop panic priority for writeback connector
+c917155ae9	Dave Stevenson	2026-07-23	drm/vc4: txp: Add a rotation property to the writeback connector
+957896753c	Dom Cobley	2026-07-23	drm/vc4: Remove request for min clocks when hdmi output is disabled
+b8f5c5eb94	Dom Cobley	2026-07-23	drm/vc4: Disable the 2pixel/clock odd timings workaround for interlaced
+8a81a800a5	Dave Stevenson	2026-07-23	drm/vc4: fkms: Add firmware-kms mode
+301eff1ee9	Maxime Ripard	2026-07-23	drm/vc4: tests: Switch generation mockup to a switch
+c2c4bfb982	Maxime Ripard	2026-07-23	drm/vc4: tests: Drop drm parameter for vc4_find_crtc_for_encoder
+3ade11f133	Maxime Ripard	2026-07-23	drm/vc4: tests: Return the allocated output
+b033e3cc7c	Maxime Ripard	2026-07-23	drm/vc4: tests: Add BCM2712 mock driver
+b2901fae34	Maxime Ripard	2026-07-23	drm/vc4: tests: Add tests for BCM2712 PixelValve Muxing
+e7cee0c863	Maxime Ripard	2026-07-23	drm/vc4: tests: Use custom plane state for mock
+5360bf5612	Maxime Ripard	2026-07-23	drm/vc4: tests: Add function to lookup a plane for a CRTC
+621054cf12	Maxime Ripard	2026-07-23	drm/vc4: tests: Add helper to add a new plane to a state
+992ae8eaf3	Maxime Ripard	2026-07-23	drm/vc4: tests: Support a few more plane formats
+691042b248	Maxime Ripard	2026-07-23	drm/vc4: tests: Introduce a test for LBM buffer size
+45782a324e	Dave Stevenson	2026-07-23	drm/vc4: tests: Update pv muxing tests now DSI1 is more flexible
+f9d385de05	Phil Elwell	2026-07-23	drm/vc4: tests: Fix up vc4_test_lbm_size
+a12083ef3e	Maíra Canal	2026-07-23	drm/vc4: backport 27e0a194a256 and b3bf19552ea3
+a68adc3043	Dave Stevenson	2026-07-23	drm/vc4: Cache LBM allocations to avoid double-buffering
+c153cb947b	David Turner	2026-07-23	vc4: Add jack detection to HDMI audio driver
+ffdcac97e5	Phil Elwell	2026-07-23	drm/vc4: Use phys addresses for slave DMA config
+fe1619d874	Dave Stevenson	2026-07-23	drm/vc4: PV1 can be driven via any HVS channel, so adapt to allow it
+c2a066bdee	Dave Stevenson	2026-07-23	drm/edid: When reset, assume HDMI displays support RGB444
+27382098e7	Dave Stevenson	2026-07-23	drm/vc4: Correct one logging message that got promoted from dbg to err
+90c67ffe26	Dave Stevenson	2026-07-23	drm: vc4: hvs: Fix vc6_hvs_debugfs_dlist state lookup
+58af900dd1	Dave Stevenson	2026-07-23	drm/vc4: Add algorithmic handling for SAND
+422ff73958	Dave Stevenson	2026-07-23	drm: vc4: plane: Avoid using pitch in calculating UBM for SAND
+aa84947b40	Dave Stevenson	2026-07-23	drm/vc4: Correct arithmetic for shifting between columns of SAND images
+e236633c34	Dave Stevenson	2026-07-23	drm/vc4: plane: Correct SAND30 word sizing for cropping on BCM2712
+59663c7469	Dave Stevenson	2026-07-23	drm/vc4: plane: Ensure fetch_count is sufficient for hw in SAND mode
+5c593b65ca	Dave Stevenson	2026-07-23	drm/vc4: plane: Increase UPM allocation size for YUV444
+8bc93e155b	Dave Stevenson	2026-07-23	drm/vc4: plane: Enable scaler for YUV444 on GEN6
+12a65bbfc0	Dave Stevenson	2026-07-23	drm/vc4: plane: Use nearest neighbour filter with YUV444 workaround
+b507ff589d	Dave Stevenson	2026-07-23	drm/vc4: plane: Fix incorrect handling of GEN_6_D in vc4_plane_async_set_fb
+93d984c872	Maíra Canal	2026-07-23	drm/vc4: tests: Use the correct return type in vc4_mock_atomic_add_output()
+e0f9784848	Dave Stevenson	2026-07-23	drm/vc4: plane: Add support for P01[026] and Q01[026] formats
+4f18362193	Dave Stevenson	2026-07-23	drm/vc4: hvs: Populate YUV to RGB matrices for GEN_6D
+f980e0eca6	Dave Stevenson	2026-07-23	drm/vc4: plane: Swap Cb/Cr pointers for YVU formats
+7b02c5a3b8	Dom Cobley	2026-07-23	drm/vc4: plane: Remove dead channels_scaled code
+2973d0baaf	Dom Cobley	2026-07-23	drm/vc4: plane: TPZ scaling modes cannot reduce lbm size when alpha-less
+ccece55c99	Dave Stevenson	2026-07-23	drm/vc4: Correct buffer address on async commit when vertically flipped
+2d9568fbba	Dave Stevenson	2026-07-23	drm/vc4: plane: Add support for RGB[AX]8888 and BGR[AX]8888 formats
+4a1143792b	Dave Stevenson	2026-07-23	drm/vc4: Remove duplicated defines for GEN_6D registers
+c28d41d754	Dave Stevenson	2026-07-23	drm/vc4: crtc: Add support for a custom background color
+c02aadabe8	Dave Stevenson	2026-07-23	drm/modes: Handle reflect_[xy] in the middle of the cmd line
+02a25e784f	Dave Stevenson	2026-07-23	drm/tests: Add cmd line test for reflect_[xy] not being last param
+b50b1358da	Tim Gover	2026-07-23	serial: core: Add the Raspberry Pi firmware UART id
+6827c6cd4e	Tim Gover	2026-07-23	serial: tty: Add a driver for the RPi firmware UART
+11712569c1	Phil Elwell	2026-07-23	cgroup: Add cgroup_enable option
+c3ebbd7880	Nick Hollinghurst	2026-07-23	drm: bridge: panel: Connector to allow interlaced modes
+a452f23f11	Stephen Gordon	2026-07-23	docs: pcm3168a: Add DT bindings to force clock consumer mode
+e24b868c51	Dave Stevenson	2026-07-23	media: imx290: Add module parameter to allow selection of HCG mode
+d6ad03d0aa	Jonathan Bell	2026-07-23	mmc: sd: filter card CQ support based on an allow-list
+7e21985782	Jonathan Bell	2026-07-23	mmc: set MMC_QUIRK_KNOWN_WORKING_SD_CQ on Raspberry Pi class A2 cards
+0dfd3f67e7	Jonathan Bell	2026-07-23	mmc: use downstream DT property to modify CQE and/or SD CQ behaviour
+d0b1dbf7e0	Naushir Patuck	2026-07-23	media: rp1: Add downstream CFE (Camera Front End) driver
+ae4bb07f83	Phil Elwell	2026-07-23	mmc: bcm2835: Add downstream overclocking support
+e884f17d18	Naushir Patuck	2026-07-23	drivers: media: pisp_be: Add support for YUV422 planar format
+b7d7f0faa0	Naushir Patuck	2026-07-23	drivers: media: pisp_be: Remove unused fields in struct pisp_be_config
+8b65c9533c	Phil Elwell	2026-07-23	dmaengine: bcm2835: Fix a build warning
+7b682f0007	Phil Elwell	2026-07-23	spi: dw: Wait for idle after TX
+1e0af21f4f	Dave Stevenson	2026-07-23	drm/framebuffer: Pitch checks aren't valid for non-linear modifiers
+2d72c50285	Jonathan Bell	2026-07-23	PCI: brcmstb: set BCM7712/2712-specific AXI bridge handling behaviours
+3fdcadf9b9	Jonathan Bell	2026-07-23	PCI: brcmstb: Enable CRS software visibility after linkup
+4a14621f91	Jonathan Bell	2026-07-23	PCI: brcmstb: add NO_SSC quirk for BCM2712
+31cb741dce	Jonathan Bell	2026-07-23	dt-bindings: pci: pcie-brcmstb: add BCM2712-specific properties
+b76e1c1b76	Jonathan Bell	2026-07-23	PCI: brcmstb: add support for BCM2712 priority forwarding
+789a883fc1	Jonathan Bell	2026-07-23	dt-bindings: pci: pcie-brcmstb: add optional brcm,tperst-clk-ms property
+4f42387088	Jonathan Bell	2026-07-23	PCI: pcie-brcmstb: optionally extend Tperst_clk time
+57a22d8dd7	Jonathan Bell	2026-07-23	dt-bindings: PCI: brcmstb: add optional property - "brcm,tperst-clk-ms"
+44fe79ae11	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Improve axi_desc_put
+d79ea2f75f	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Fix alignment checks
+05ac8e1e46	Jonathan Bell	2026-07-23	PCI: brcmstb: Add link statistics debug features
+3798579f58	Jonathan Bell	2026-07-23	PCI: pcie-brcmstb: add more safeguards for clkreq "safe" mode
+f725b3d410	Jonathan Bell	2026-07-23	PCI: quirks: work around VL805 firmware ASPM meddling
+a01b808a16	Jonathan Bell	2026-07-23	usb: xhci: default to Intel scheme for calculating U1/U2 timeouts
+21015f07a3	Phil Elwell	2026-07-23	watchdog: Reduce severity of release without stop
+0f1284bcfe	Phil Elwell	2026-07-23	wifi: brcmfmac: Include modinfo for 43456 CLM blob
+7ff99426e1	Jonathan Bell	2026-07-23	usb: xhci: set Input Slot Context bit in xhci_fixup_endpoint
+f9d6b1fbc9	Etienne Buira	2026-07-23	firmware/raspberrypi: raise timeout to 3s
+6f504a6699	Phil Elwell	2026-07-23	gpiolib: Avoid the hotplug performance reduction
+207c7a0165	philippe baetens	2026-07-23	media/i2c: Add driver for ams Mira220
+ab1e8de306	Jonathan Bell	2026-07-23	drivers: irq-bcm2836: preserve unrelated bits in LOCAL_GPU_ROUTING
+510f8d8035	Jonathan Bell	2026-07-23	drivers: irq-bcm283x: swizzle interrupts on ARMv7 too
+b29a902fae	Jonathan Bell	2026-07-23	usb: dwc2: return correct frame counts with high-speed host
+aff8e541d5	Jonathan Bell	2026-07-23	usb: dwc2: limit "maximum packet size" for split-IN transfers
+70c1971b57	Jonathan Bell	2026-07-23	drivers: dwc2: don't use shifted frame number internally
+d04839787e	Jonathan Bell	2026-07-23	drivers: dwc2: better handle hardware length & alignment issues
+a5683758d8	Jonathan Bell	2026-07-23	usb: dwc2: masquerade split-interrupt transfers
+a1adb183b3	Phil Elwell	2026-07-23	brcmfmac: On RPi, 43430 and 43455 are CYW parts
+81fad27eaa	Dave Stevenson	2026-07-23	drm/probe-helper: Ensure cmdline mode matches interlace mode
+b40440c0c7	Richard Oliver	2026-07-23	clk: clk-gpio: Support acquire/release semantics
+95fb1c6077	Richard Oliver	2026-07-23	dt-bindings: clock: Add gpio-gate-clock-releasing
+ab7c94a81c	Naushir Patuck	2026-07-23	drivers: meida: pisp_be: Rename format align field
+2644096231	Naushir Patuck	2026-07-23	drivers: media: pisp_be: Add minimal alinment to the format structure
+85d3b04eb8	John Cox	2026-07-23	arm64/dma-mapping: Fix arch_sync_dma_for_device to respect dir parameter
+2565d10040	Naushir Patuck	2026-07-23	media: pisp_be: Re-introduce multi-context support
+fca95a34fb	Phil Elwell	2026-07-23	net: lan78xx: Ack pending PHY ints when resetting
+0a1a5055ee	Phil Elwell	2026-07-23	lan78xx: Enable LEDs and auto-negotiation
+fecd0f760e	Jonathan Bell	2026-07-23	PCI: pcie-brcmstb: fake MSIx support on internal MSI target
+7ecc4e53f9	Dave Stevenson	2026-07-23	drm/connector: hdmi: Attempt YUV422 output if RGB isn't supported
+4a5fbb2a45	Dom Cobley	2026-07-23	pinctrl: Reinstate the downstream pinctrl-rp1 driver
+6cdec56634	Phil Elwell	2026-07-23	config: Allow MFD_RP1 as well as MISC_RP1
+771a02b771	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Per-channel burst limits
+ba18e484c5	Ben Benson	2026-07-23	Fullscreen Splash Images
+906bcb7d11	Ram Chandrasekar	2026-07-23	drivers: thermal: step_wise: add support for hysteresis
+081f560704	Maxime Ripard	2026-07-23	media: tc358743: Fix the RGB MBUS format
+e34c12e383	Dave Stevenson	2026-07-23	video: fbdev: simplefb: Add b8g8r8 and b5g6r5 formats
+4a809a4aee	Akira Ouchi	2026-07-23	drm/panel: st7701: Add support for Pimoroni HyperPixel 2.1 Round
+5e02de5e13	Dave Stevenson	2026-07-23	staging: vchiq_arm: Register bcm2835-codec as a platform driver
+110a3d368b	Dom Cobley	2026-07-23	staging: vchiq_arm: Register bcm2835-camera as a platform driver
+11b3b615f0	Dom Cobley	2026-07-23	staging: vc04_services: bcm2835-camera: Add back the downstream driver
+ee2ffc5578	Dave Stevenson	2026-07-23	staging: vc04_services: Add a V4L2 M2M codec driver
+1f024dd04e	Dave Stevenson	2026-07-23	media: platform: Move bcm2835-unicam compatible to downstream driver
+439fec78c0	Dom Cobley	2026-07-23	irqchip/irq-brcmstb-l2: Add config for 2711 controller
+28c18e9518	Ulf Hansson	2026-07-23	mmc: brcmstb: add support for BCM2712
+8bc33c25d6	Nick Hollinghurst	2026-07-23	clk: rp1: Allow audio out to use PLL_AUDIO_SEC; workaround rounding error
+7d24b26342	Phil Elwell	2026-07-23	clk: rp1: Correct declarations of divider parents
+b51fb3c1f7	Nick Hollinghurst	2026-07-23	clk: rp1: Bug fix! Set correct value for PLL_CS_REFDIV_MASK
+a9db9dfed0	Phil Elwell	2026-07-23	clk: rp1: Fix rp1_pll_divider_determine_rate
+15f3d603a7	j-schambacher	2026-07-23	ASoC:Add Hifiberry Studio DAC8x soundcard driver
+a36668acb0	Naushir Patuck	2026-07-23	drivers: media: pispbe: Add V4L2_PIX_FMT_NV12MT_COL128 format support
+fb2dace9cb	Jonathan Bell	2026-07-23	pcie-brcmstb: move the unilateral disable of CLKREQ# before link-up
+e4d88bf117	Dave Stevenson	2026-07-23	media: pisp_be: Add support for the NV12MT_10_COL128 format
+e70e89f31b	Dave Stevenson	2026-07-23	gpu/drm: panel: Add panel driver for Ilitek 79600A based panels
+25a5ec655e	Dave Stevenson	2026-07-23	input: touch: Add a driver for the Ilitek V3 touch controllers
+cd2fda53db	Dave Stevenson	2026-07-23	regulator/rpi-panel-v2: Disable the PWM when off
+2b950a75e8	Maíra Canal	2026-07-23	[DOWNSTREAM] drm/v3d: Delete downstream CLK management
+4706fa0e80	Maíra Canal	2026-07-23	drm/v3d: Use devm_reset_control_get_optional_exclusive()
+7e0f408021	Maíra Canal	2026-07-23	[BACKPORTED] drm/v3d: Allocate all resources before enabling the clock
+98b46d817a	Maíra Canal	2026-07-23	[BACKPORTED] drm/v3d: Introduce Runtime Power Management
+f5a4260a76	Nicolai Buchwitz	2026-07-23	net: phy: broadcom: fix BCM54213PE per-PHY init never called
+de40e567ef	Nicolai Buchwitz	2026-07-23	net: phy: broadcom: disable AutogrEEEn mode on BCM54xx
+360696e0c8	Dave Stevenson	2026-07-23	input: goodix: Don't retry individual reads when polling
+19ba102830	Dave Stevenson	2026-07-23	clk: bcm2835: Don't avoid PLLC on BCM2711
+e71eb348ea	Dom Cobley	2026-07-23	fw/btrfs/discard: Avoid uninitialized build error
+252700059a	Jonathan Bell	2026-07-23	nvme-pci: manually allocate Host Memory Buffer segments on arm64
+e9c7fa8b0c	Dom Cobley	2026-07-23	gpiolib: skip hogs that don't apply to multi-bank gpio chips
+accc42ad4d	Dom Cobley	2026-07-23	mmc: sdhci-brcmstb: silence noise when boot_regs absent
+760d916f90	Phil Elwell	2026-07-23	configs: Update the defconfigs for 7.1
+270ae2b15c	Phil Elwell	2026-07-23	fbdev: Don't cancel deferred work if pagelist empty
+584a6a435b	Josh Martinez	2026-07-23	hwmon: aht10: Fix AHT20 initialization
+b4cc016192	Dave Stevenson	2026-07-23	media: dt-bindings: media: Add binding for the Raspberry PI HEVC decoder
+1e4ab0f96b	sandyol55	2026-07-23	media: i2c: imx477: Fix crop height for 12Mpix 16:9
+878bddf4ef	Dave Stevenson	2026-07-23	media: imx708: Support configuring continuous clock from DT
+c06f484e55	Dave Stevenson	2026-07-23	regulator: rpi-panel-v2: Cache regmap values
+ede3c499f8	Dave Stevenson	2026-07-23	dtoverlays: Fixup ili79600 overlay for upstream regulator changes
+dd847c5730	Dave Stevenson	2026-07-23	drm: Look for an alias for the displays to use as the DRM device name
+75f49136bf	Phil Elwell	2026-07-23	overlays: README: Fix typos
+72bf1c45ea	Nick Hollinghurst	2026-07-23	media: platform: raspberrypi: rp1_cfe: Add more debug registers
+df3d7232bb	Lukasz Raczylo	2026-07-23	net: macb: flush PCIe posted write after TSTART doorbell
+ca8e0e68a8	Lukasz Raczylo	2026-07-23	net: macb: re-check ISR after IER re-enable in macb_tx_poll
+fbb57ea495	Lukasz Raczylo	2026-07-23	net: macb: add TX stall watchdog as defence-in-depth safety net
+7ac0fa1bec	Dom Cobley	2026-07-23	char: broadcom: vcio: Create addtional vcio nodes for fine grained acccess
+e3d3db9a00	Phil Howard	2026-07-23	dtoverlays: hyperpixel2r: Add PWM backlight support.
+370968ab6b	Phil Howard	2026-07-23	dtoverlays: hyperpixel2r: Document PWM backlight support.
+de5b86b3bd	Phil Elwell	2026-07-23	configs: Regenerate defconfigs
+1278738664	Jonathan Bell	2026-07-23	mmc: set MMC_QUIRK_KNOWN_WORKING_SD_CQ on select Transcend SD cards
+96cae02d1f	Dom Cobley	2026-07-23	usb: dwc3: Fixup downstream for add of dwc pointer to dwc3_readl/writel
+efc08029d6	John Cox	2026-07-23	media/hevc_d: Fix old-style bit_size handling support
+3600bed3c1	John Cox	2026-07-23	media/hevc_d: Fix height rounding for old sand formats
+073bfb7169	Dave Stevenson	2026-07-23	workflows: Discard mainline and RT build artifacts after 5 and 30 days
+d2d0527134	Dom Cobley	2026-07-23	clk: rp1: select REGMAP_MMIO
+8255353bbe	Dave Stevenson	2026-07-23	drm/panel-simple: Fix handling of panel-dsi
+6d5f26089b	Waveshare_Team	2026-07-23	drivers/gpu/drm/panel : Add Waveshare 6.25inch B screen support
+f748f0e7ea	Waveshare_Team	2026-07-23	arch/arm/boot/dts/overlays : Add Waveshare 6.25inch B screen support
+4719f3c249	Phil Elwell	2026-07-23	Partially revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"
+8a3808ec1a	Nicolai Buchwitz	2026-07-23	ARM: dts: bcm2710: replace lan78xx downstream EEE properties with eee-broken
+1c9e9d8009	Maíra Canal	2026-07-23	pmdomain: bcm: bcm2835-power: Raise ASB poll timeout to 100us
+5ee285f8df	Maíra Canal	2026-07-23	[BACKPORT] drm/v3d: Introduce Runtime Power Management
+2bdad37cbc	Maíra Canal	2026-07-23	drm/v3d: Flush MMU TLB and cache during runtime resume
+0d0340f690	Maíra Canal	2026-07-23	drm/v3d: Clean caches before runtime suspend
+72c626d2e1	Jonathan Bell	2026-07-23	nvme: pci: use LE accessors for HMB segment table entries on arm64
+d7fb7af877	Jonathan Bell	2026-07-23	pcie-brcmstb: preserve HARD_DEBUG register bits in brcm_config_clkreq()
+0641138065	Phil Elwell	2026-07-23	of: Improve compatibility with old Pi 5 firmware
+d4d630b20f	Nicolai Buchwitz	2026-07-23	arm64/configs: Enable Microchip KSZ DSA support
+a029e60b95	Dave Stevenson	2026-07-23	dtoverlays: camera-mux-N-port: Allow multiple simultaneous instances
+3401eb2d41	Waveshare_Team	2026-07-23	regulator: waveshare-panel: Support pre-power-on control
+337d0de23d	Waveshare_Team	2026-07-23	drm/panel: waveshare-dsi-v2: Request GPIOs as-is instead of forcing low
+f6e9145355	Waveshare_Team	2026-07-23	overlays: Enable pre-power-on for Waveshare 8.8-DSI-TOUCH-A
+28ab333f55	Waveshare_Team	2026-07-23	dt-bindings: display: panel: Add waveshare,dsi-touch.yaml
+9ce305700e	Waveshare_Team	2026-07-23	drm/panel: waveshare-dsi-v2: Add 4-DSI-TOUCH-A and 4.3-DSI-TOUCH-A
+b617174621	Waveshare_Team	2026-07-23	overlays: vc4-kms-dsi-waveshare-panel-v2: Add 4-DSI-TOUCH-A and 4.3-DSI-TOUCH-A
+fee620b1fc	Phil Elwell	2026-07-23	configs: Enable MT7921 and MT7922 support
+daf66a014e	FrankLeeEDA	2026-07-23	drm/panel: ilitek-ili9881c: Add support for edatec 101c panel
+75d55d1e7c	FrankLeeEDA	2026-07-23	regulator: edatec-panel-regulator: Add edatec panel regulator driver
+de537e38d0	FrankLeeEDA	2026-07-23	arm64: defconfig: Enable CONFIG_REGULATOR_EDATEC_PANEL as module
+b1495470e9	FrankLeeEDA	2026-07-23	arm64: dts: overlays: add edatec 101c and 070c DSI panel overlays
+7707948f61	Dave Stevenson	2026-07-23	drm/vc4: Skip input lines when doing a large downscale
+faba3af079	David Plowman	2026-07-23	media: i2c: ov5647: Fix v4l2-compliance failure subscribing to events
+2ad6d1c6fd	Manawyrm	2026-07-23	configs: Enable GTP (GPRS Tunneling Protocol) support
+a157aba516	Phil Elwell	2026-07-23	configs: Enable ILWMLD
+44babbf735	Dave Stevenson	2026-07-23	drm/gem-framebuffer: Don't validate buffer size when non-linear
+3d287bf91f	Phil Elwell	2026-07-23	watchdog: bcm2835: Clamp timeouts to the h/w max
+de76d2376a	Dave Stevenson	2026-07-23	drm/vc4: hdmi: Remove unused packet_ram_enabled flag
+fa9510f8a4	Dave Stevenson	2026-07-23	drm/vc4: hdmi: Move packet RAM enable to pm_runtime
+673c9f1843	Dave Stevenson	2026-07-23	Revert "media: tc358743: Fix the RGB MBUS format"
+3a32bfba25	Dave Stevenson	2026-07-23	media: rp1-cfe: Fix RGB format / mbus code association
+6be2c2b25b	Dave Stevenson	2026-07-23	media: rp1-cfe-downstream: Fix RGB format / mbus code association
+b4986f8d9a	Jonathan Bell	2026-07-23	pwm: pio-rp1: don't flag driver as using atomic ops
+33453b5c82	zjzhao-eda	2026-07-23	r8152: add vendor/device ID for CoreChips SR9900
+4852f8b91d	Lukasz Raczylo	2026-07-23	net: macb: gate PCIe posted-write flush behind MACB_CAPS_PCIE_POSTED_WRITES
+b1f5fdd3f6	Lukasz Raczylo	2026-07-23	net: macb: drop destructive ISR read, use IMR barrier in macb_tx_poll
+b22e2aaba8	Lukasz Raczylo	2026-07-23	net: macb: gate TX stall watchdog on netif_carrier_ok, use warn_ratelimited
+b9a2f5d80f	Phil Elwell	2026-07-23	misc: rp1-pio: Include maxburst in PIO_DMACTRL
+fe05620586	Phil Elwell	2026-07-23	misc: rp1-pio: Ensure transfers are configured
+fc342201d6	Eugen Hristev	2026-07-23	media: bcm2835-unicam: Fix pipeline wrong validation for unpacked formats
+67bd517c78	Dave Stevenson	2026-07-23	media: rp1-cfe-downstream: Allow for repacking in RGB/BGR fix
+a698ae91ed	Dave Stevenson	2026-07-23	media: rp1-cfe: Allow for repacking and compression in RGB/BGR fix
+12985b5c4c	Phil Elwell	2026-07-23	usb: dwc2: gadget: Demote stall-related messages
+520cc362ec	Arardeth	2026-07-23	overlays: Add support for Sixfab M1M PCIe Gen3 AI HAT+
+0750c426d2	Bogdan Nicolae	2026-07-23	brcmfmac: pass PMKID to firmware if present
+6228d65d66	FrankLeeEDA	2026-07-23	regulator: edatec-panel-regulator: Fix backlight power state restoration
+f6e4c8b1ef	Phil Elwell	2026-07-23	github: Add prune_stale_artifacts.sh
+3dab381754	Phil Elwell	2026-07-23	README.md: Add the 7.1 build status
+7f501ce42c	Bogdan Nicolae	2026-07-23	brcmfmac: use a valid cookie for management frames
+cf29eefb83	Marta Momotko	2026-07-23	spi: dw: Fix duplicate condition check in transfer_one
+86c17ea526	Phil Elwell	2026-07-23	overlays: Add nospi10 to the overlay map
+d3633e5d0c	Annaliese McDermond	2026-07-23	overlays: draws: Fix reset-gpios polarity for gpiod conversion
+dd67d56a78	Annaliese McDermond	2026-07-23	overlays: Add draws-pi5 overlay for Raspberry Pi 5
+654152703c	Annaliese McDermond	2026-07-23	overlays: draws: Use GPIO flag constants for the reset and PPS lines
+6bf3d41db6	zjzhao	2026-07-23	overlays: sdhost: Add gpios_22_27 parameter
+506b2b2558	Bogdan Nicolae	2026-07-23	brcmfmac-cyw: clean up PMKID and cookie code
+f0688931b5	Phil Elwell	2026-07-23	configs: Enable MIDI 2.0 / UMP support
+cb458d7cbf	Phil Elwell	2026-07-23	dmaengine: dw-axi-dmac: Wait for runtime resume...
+9bd91cc6e5	David Heidelberg	2026-07-23	media: i2c: imx355: Add support for 24 MHz external clock
+fce3ab2057	Dave Stevenson	2026-07-23	dt-bindings: media: imx355: Allow 2 CSI2 data lane output
+d2463ed3be	Dave Stevenson	2026-07-23	media: imx355: Remove duplicated registers from the mode tables
+e43241d63e	Dave Stevenson	2026-07-23	media: imx355: Remove setting FRM_LENGTH_LINES in the mode regs
+526e9dbcbe	Dave Stevenson	2026-07-23	media: imx355: Programmatically set the crop parameters for each mode
+3e1b168c85	Dave Stevenson	2026-07-23	media: imx355: Set register LINE_LENGTH_PCK programmatically
+1d39056cd1	Dave Stevenson	2026-07-23	media: imx355: Set binning mode registers programmatically
+3386fd28ce	Dave Stevenson	2026-07-23	media: imx355: Remove link_freq_index from each mode as ununsed
+23e12bdd1c	Dave Stevenson	2026-07-23	media: imx355: pixel_rate never changes, so don't recompute
+7df54b5cf3	Dave Stevenson	2026-07-23	media: imx355: Remove redundant fll_min, and implement fixed offset
+c3cfd7892f	Dave Stevenson	2026-07-23	media: imx355: Add support for get_selection
+dfde414a97	Dave Stevenson	2026-07-23	media: imx355: Use pm_runtime autosuspend_delay
+e64d6d1286	Dave Stevenson	2026-07-23	media: imx355: Convert to new CCI register access helpers
+92836e6c29	Dave Stevenson	2026-07-23	media: imx355: Set the colorspace in the format
+3b2b55b134	Dave Stevenson	2026-07-23	media: imx355: Define the exposure offset, and use that define
+861c4b4ac7	Dave Stevenson	2026-07-23	media: imx355: Use NULL ctrl_ops for HBLANK as it is a read-only control
+e545510b35	Dave Stevenson	2026-07-23	media: imx355: Compute link frequency from PLL setup
+59a60236d4	Dave Stevenson	2026-07-23	media: imx355: Support 2 lane readout.
+aa099ad309	Dave Stevenson	2026-07-23	media: imx355: Switch to using the subdev state.
+1b123bf3f9	Dave Stevenson	2026-07-23	media: imx355: Remove storing cur_mode in the state
+7c3c7adfe6	Dave Stevenson	2026-07-23	media: imx355: Make V4L2_CID_HBLANK controllable
+e5acd302f4	Dave Stevenson	2026-07-23	arm: defconfigs: Add IMX355 to Pi defconfigs
+600723604c	Dave Stevenson	2026-07-23	arm64: defconfig: Add IMX355 to Pi configurations
+2b627c624a	Dave Stevenson	2026-07-23	dtoverlays: Add overlay for imx355 image sensor
+c612d36458	zjzhao	2026-07-23	overlays: ed-ipc: Add EDATEC IPC/EXP unified board overlay
+2f5a8436cd	Peter Robinson	2026-07-23	overlays: i2c-fan: add compatible for upstream compatibility
+f61a657f11	Yufeng Gao	2026-07-23	mmc: don't reference requests after issuing them
+eb9dd3db04	Nicolai Buchwitz	2026-07-23	Revert "net: macb: gate TX stall watchdog on netif_carrier_ok, use warn_ratelimited"
+ae62077ba6	Nicolai Buchwitz	2026-07-23	Revert "net: macb: drop destructive ISR read, use IMR barrier in macb_tx_poll"
+a59a161452	Nicolai Buchwitz	2026-07-23	Revert "net: macb: add TX stall watchdog as defence-in-depth safety net"
+0ed4166dd3	Nicolai Buchwitz	2026-07-23	Revert "net: macb: re-check ISR after IER re-enable in macb_tx_poll"
+be2ad81445	Lukasz Raczylo	2026-07-23	net: macb: add TX stall timeout callback to recover from lost TSTART write
+1ab8c671d8	Dom Cobley	2026-07-23	drm/vc4: hdmi: Remove duplicate hotplug helper call
+693693544f	Rachmat Aditiya	2026-07-23	staging: vchiq_arm: use one DMA device to map and unmap bulk pagelists
+3dfafebccd	Phil Elwell	2026-07-23	mailbox: rp1: Don't poll for TX completion
+65e4d703e4	Phil Elwell	2026-07-23	firmware: rp1-fw: Call mbox_client_txdone after TX
+acde838f82	Maíra Canal	2026-07-23	drm/v3d: Reach the GMP through the hub registers on V3D 7.x
+d2a008d9fc	Maíra Canal	2026-07-23	drm/v3d: Idle AXI transactions before disabling the clock on suspend
+b2a188497b	Maíra Canal	2026-07-23	mmc: block: Fix pending_writes underflow on non-CQE hosts
+d483ba90b2	Rex	2026-07-23	Added: ClockworkPi Drivers
+0c3e0efeba	Ruben Paz	2026-07-23	power: supply: axp20x_battery: fix voltage_now cache assignment (#8)
+4ea54f379c	Oleg Proshkin	2026-07-23	mfd: axp20x: preserve CHGLED bit on power-off for AXP221/AXP223 (#9)
+96485a82d2	Oleg Proshkin	2026-07-23	backlight: ocp8178: only re-enter 1-wire mode on cold start (#10)
+9d9ca0b93c	Nicolai Buchwitz	2026-07-24	misc: rp1-pio: release DMA channel outside pio->lock
+abc438fb96	Phil Elwell	2026-07-24	misc: rpi-pio: In-kernel API fixes
+5dcb5ad7d8	Phil Elwell	2026-07-24	misc: rp1-pio: Add sm_get_dmactrl and sm_get_flags
+383d57162c	Phil Elwell	2026-07-24	misc: rp1-pio: Add support for PIO interrupts
+12364aad68	Phil Elwell	2026-07-24	arm64: dts: rp1: Declare the PIO interrupts
+97a71b1053	Phil Elwell	2026-07-24	misc: rp1-pio: Non-blocking blocking operations
+22d48ceee6	Phil Elwell	2026-07-24	serial: Add rp1-pio-uart - a PIO-based UART
+04c171e005	Phil Elwell	2026-07-24	configs: Add SERIAL_RP1_PIO_UART=m
+8a033ce62b	Phil Elwell	2026-07-24	overlays: Add the rp1-pio-uart overlay
+5d816f6a3e	Rex	2026-07-25	Added: OpenVPN to be built as module
+210b58abde	Rex	2026-07-25	Added: M5Stack Cardputer Zero Drivers
+61e3d21031	Phil Elwell	2026-07-27	overlays: Add ramoops-pi5
+79f8b2304b	Phil Elwell	2026-07-27	overlays: apds9960: Add missing pinctrl reference

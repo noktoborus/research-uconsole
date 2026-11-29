@@ -1,0 +1,22 @@
+Merge tag 'perf-urgent-2025-06-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip
+drivers: usb: dwc3: add FS/LS bus instance parkmode disable bit
+usb: dwc3: Add dwc pointer to dwc3_readl/writel
+usb: dwc3: Add trace event for dwc3_set_prtcap
+usb: dwc3: Don't call clk_bulk_disable_unprepare() twice
+usb: dwc3: Fixup downstream for add of dwc pointer to dwc3_readl/writel
+usb: dwc3: Refactor dwc3_mode_show
+usb: dwc3: Remove of dep->regs
+usb: dwc3: Set DMA and coherent masks early
+usb: dwc3: Support USB3340x ULPI PHY high-speed negotiation.
+usb: dwc3: add generic driver to support flattened
+usb: dwc3: core: Introduce glue callbacks for flattened implementations
+usb: dwc3: core: add support for setting NAK enhancement bits for FS/HS
+usb: dwc3: fix dwc3_readl() and dwc3_writel() calls in dwc3_ulpi_setup()
+usb: dwc3: gadget: Fix TRB reclaim logic for short transfers and ZLPs
+usb: dwc3: gadget: Remove duplicate check while setting xfer resource
+usb: dwc3: gadget: Simplify TRB reclaim logic by removing redundant 'chain' argument
+usb: dwc3: qcom: Add shutdown handler
+usb: dwc3: qcom: Implement glue callbacks to facilitate runtime suspend
+usb: dwc3: qcom: Remove extcon functionality from glue layer
+usb: dwc3: xilinx: add shutdown callback
+usb: dwc3: xilinx: set coherency mode for AMD versal adaptive platform

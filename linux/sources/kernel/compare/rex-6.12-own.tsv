@@ -1,0 +1,10 @@
+5633aedcb3	rex	2026-02-03	ClockworkPi Drivers
+4b5b5fe35a	rex	2026-02-04	fix overlays
+f603490ca9	rex	2026-03-21	update clockworkpi drivers
+0272bd66b9	rex	2026-05-03	removed duplicate entries
+e6258855da	Ruben Paz	2026-06-10	power: supply: axp20x_battery: fix voltage_now cache assignment (#8)
+dc1884b028	Oleg Proshkin	2026-06-10	mfd: axp20x: preserve CHGLED bit on power-off for AXP221/AXP223 (#9)
+2407c5e1be	Oleg Proshkin	2026-06-11	backlight: ocp8178: only re-enter 1-wire mode on cold start (#10)
+b3d613154f	Rex	2026-07-04	Added support for RPi CM4S for the uConsole
+0234e320be	Rex	2026-07-05	Added: v4l2loopback driver
+df46936b3a	Rex	2026-07-16	Fixed: CM4S overlay for the uConsole

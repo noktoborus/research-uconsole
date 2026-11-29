@@ -1,0 +1,297 @@
+# taken 2026-10-24T08:57:01Z on Raspberry Pi Compute Module 4 Rev 1.1, 7.1.4-v8+
+## grep . /sys/class/power_supply/*/*
+/sys/class/power_supply/axp20x-battery/calibrate:0
+/sys/class/power_supply/axp20x-battery/capacity:32
+/sys/class/power_supply/axp20x-battery/charge_full_design:6700000
+/sys/class/power_supply/axp20x-battery/constant_charge_current:1950000
+/sys/class/power_supply/axp20x-battery/constant_charge_current_max:2100000
+/sys/class/power_supply/axp20x-battery/current_now:1384000
+/sys/class/power_supply/axp20x-battery/energy_full:24790000
+/sys/class/power_supply/axp20x-battery/energy_full_design:24790000
+/sys/class/power_supply/axp20x-battery/energy_now:7932800
+/sys/class/power_supply/axp20x-battery/health:Good
+/sys/class/power_supply/axp20x-battery/online:1
+/sys/class/power_supply/axp20x-battery/power_now:5660560
+/sys/class/power_supply/axp20x-battery/present:1
+/sys/class/power_supply/axp20x-battery/status:Charging
+/sys/class/power_supply/axp20x-battery/technology:Li-ion
+/sys/class/power_supply/axp20x-battery/type:Battery
+/sys/class/power_supply/axp20x-battery/voltage_max:4200000
+/sys/class/power_supply/axp20x-battery/voltage_max_design:4200000
+/sys/class/power_supply/axp20x-battery/voltage_min:3300000
+/sys/class/power_supply/axp20x-battery/voltage_min_design:3300000
+/sys/class/power_supply/axp20x-battery/voltage_now:4095000
+/sys/class/power_supply/axp20x-battery/waiting_for_supplier:0
+/sys/class/power_supply/axp22x-ac/health:Good
+/sys/class/power_supply/axp22x-ac/online:1
+/sys/class/power_supply/axp22x-ac/present:1
+/sys/class/power_supply/axp22x-ac/type:Mains
+/sys/class/power_supply/axp22x-ac/waiting_for_supplier:0
+## /sys/bus/iio/devices/iio:device1 (axp22x-adc)
+name:axp22x-adc
+in_current1_raw:1384
+in_current2_raw:0
+in_temp_raw:2926
+in_voltage0_raw:986
+in_voltage1_raw:3723
+in_current1_scale:1
+in_current2_scale:1
+in_temp_scale:100
+in_voltage0_scale:0.800000
+in_voltage1_scale:1.100000
+in_temp_offset:-2677
+## /sys/kernel/debug/regmap/0-0034/registers
+00: c4
+01: 60
+02: 00
+03: 06
+04: 00
+05: 00
+06: 00
+07: 00
+08: 00
+09: 00
+0a: 00
+0b: 00
+0c: 00
+0d: 00
+0e: 00
+0f: 00
+10: cb
+11: 00
+12: 70
+13: 01
+14: 00
+15: 1a
+16: 1a
+17: 1a
+18: 1a
+19: 1a
+1a: 00
+1b: 00
+1c: 03
+1d: 00
+1e: 00
+1f: 00
+20: 00
+21: 11
+22: 14
+23: 3c
+24: 2d
+25: 0a
+26: 00
+27: 00
+28: 1a
+29: 1a
+2a: 0b
+2b: 00
+2c: 00
+2d: 00
+2e: 00
+2f: 00
+30: 63
+31: 07
+32: 08
+33: cb
+34: 65
+35: 0e
+36: 5b
+37: 08
+38: a5
+39: 1f
+3a: 00
+3b: 00
+3c: fc
+3d: 16
+3e: 00
+3f: 00
+40: 60
+41: 00
+42: 00
+43: 00
+44: 60
+45: 00
+46: 00
+47: 00
+48: 00
+49: 08
+4a: 00
+4b: 00
+4c: 00
+4d: 00
+4e: 00
+4f: 00
+50: e7
+51: 08
+52: 52
+53: 09
+54: 00
+55: 00
+56: b7
+57: 00
+58: 3d
+59: 0a
+5a: 00
+5b: 00
+5c: 00
+5d: 00
+5e: 00
+5f: 00
+60: 00
+61: 00
+62: 00
+63: 00
+64: 00
+65: 00
+66: 00
+67: 00
+68: 00
+69: 00
+6a: 00
+6b: 00
+6c: 00
+6d: 00
+6e: 00
+6f: 00
+70: 00
+71: 00
+72: 00
+73: 00
+74: 00
+75: 00
+76: 00
+77: 00
+78: e8
+79: 0b
+7a: 56
+7b: 08
+7c: 00
+7d: 00
+7e: 00
+7f: 00
+80: 80
+81: fd
+82: e1
+83: 00
+84: 32
+85: 00
+86: 00
+87: 00
+88: 00
+89: 00
+8a: 00
+8b: 00
+8c: 00
+8d: 00
+8e: 00
+8f: 01
+90: 00
+91: 1f
+92: 07
+93: 1f
+94: 00
+95: 00
+96: 00
+97: 00
+98: 00
+99: 00
+9a: 00
+9b: 00
+9c: 00
+9d: 00
+9e: 00
+9f: 00
+a0: e7
+a1: 09
+a2: 54
+a3: 02
+a4: 00
+a5: 00
+a6: 26
+a7: 0c
+a8: 00
+a9: 00
+aa: 00
+ab: 00
+ac: 00
+ad: 00
+ae: 00
+af: 00
+b0: 00
+b1: 00
+b2: 00
+b3: 00
+b4: 00
+b5: 00
+b6: 00
+b7: 00
+b8: c0
+b9: a0
+ba: c0
+bb: 5a
+bc: e0
+bd: 07
+be: 00
+bf: 00
+c0: 00
+c1: 00
+c2: 00
+c3: 01
+c4: 01
+c5: 02
+c6: 03
+c7: 04
+c8: 05
+c9: 06
+ca: 07
+cb: 0a
+cc: 0d
+cd: 10
+ce: 1a
+cf: 24
+d0: 29
+d1: 2e
+d2: 32
+d3: 35
+d4: 39
+d5: 3d
+d6: 43
+d7: 49
+d8: 4f
+d9: 54
+da: 58
+db: 5c
+dc: 5e
+dd: 60
+de: 62
+df: 64
+e0: 91
+e1: f9
+e2: 85
+e3: 00
+e4: cb
+e5: 9f
+e6: a0
+## /etc/UPower/UPower.conf, lines in effect
+[UPower]
+EnableWattsUpPro=false
+NoPollBatteries=false
+IgnoreLid=false
+UsePercentageForPolicy=true
+PercentageLow=20.0
+PercentageCritical=5.0
+PercentageAction=2.0
+TimeLow=1200
+TimeCritical=300
+TimeAction=120
+AllowRiskyCriticalPowerAction=false
+CriticalPowerAction=HybridSleep
+## systemctl is-enabled upower
+disabled
+## /boot/firmware/config.txt, battery lines
+7:dtoverlay=clockworkpi-uconsole-cm3
+19:#dtoverlay=clockworkpi-devterm-cm4
+20:dtoverlay=clockworkpi-uconsole-cm4
+23:dtoverlay=clockworkpi-uconsole-cm4s
+35:#dtoverlay=clockworkpi-devterm-cm5
+36:dtoverlay=clockworkpi-uconsole-cm5

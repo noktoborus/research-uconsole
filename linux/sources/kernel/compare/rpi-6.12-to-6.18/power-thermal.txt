@@ -1,0 +1,11 @@
+Merge tag 'perf-urgent-2025-06-08' of git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip
+firmware/raspberrypi: Notify firmware of a reboot
+firmware/raspberrypi: raise timeout to 3s
+firmware: bcm2835: Support ARCH_BCM270x
+firmware: raspberrypi: Add support for tryonce reboot flag
+firmware: raspberrypi: Report the fw variant during probe
+mips: Replace __ASSEMBLY__ with __ASSEMBLER__ in the mips headers
+pmdomain: bcm: bcm2835-power: Raise ASB poll timeout to 100us
+soc: bcm: bcm2835-power: Add support for BCM2712
+syscore: Pass context data to callbacks
+thermal: broadcom: Use dev_err_probe to suppress defer errors

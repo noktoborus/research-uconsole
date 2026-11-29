@@ -1,0 +1,18 @@
+# The AXP228 on 2026-11-08 at about 18:00, after the end of a charge, by
+# the user: r1.sh reads B8, B9, E4, E5, E0:E1, E2:E3 by i2cget (bus 3,
+# 0x34), each pair until two reads agree; then t.sh, the write test,
+# stopped by Ctrl-C after one line. In the morning E0:E1 read 0x98 0x53,
+# 9066 mAh (axp228-2026-11-08.txt). As it came:
+
+uconsole ~ # sh r1.sh
+B8 0xe0  B9 0xe4  E4 0xe4  E5 0xe4
+E0:E1 0xa4 0x53 valid=1 13539 mAh
+E2:E3 0xa8 0xa0 valid=1 15142 mAh
+uconsole ~ # sh t.sh
+шина 3
+04: 0xa5 (ждём 0xa5)
+D0: 0x2a (ждём 0x2a)
+04, D0 возвращены: 0x00 0x29
+E2:E3 было 0xa8 0xa0 = 10400, пишем 10390
+17:59:21 E2:E3 0xa8 0x95 = 10389 E5=0xe4
+^C

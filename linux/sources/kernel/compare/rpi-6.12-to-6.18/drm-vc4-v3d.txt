@@ -1,0 +1,115 @@
+Merge drm-next-2025-05-28 into drm-misc-next
+Merge tag 'ubifs-for-linus-6.16-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/rw/ubifs
+Revert "drm/v3d: Increase the autosuspend delay"
+Revert "drm/v3d: Reach the GMP through the hub registers on V3D 7.x"
+Revert "drm/v3d: Wait for pending L2T flush before cleaning caches"
+[BACKPORTED] drm/v3d: Allocate all resources before enabling the clock
+[BACKPORTED] drm/v3d: Introduce Runtime Power Management
+[BACKPORT] drm/v3d: Introduce Runtime Power Management
+[DOWNSTREAM] drm/v3d: Delete downstream CLK management
+change the calling conventions for vfs_parse_fs_string()
+drm/sched: Rename DRM_GPU_SCHED_STAT_NOMINAL to DRM_GPU_SCHED_STAT_RESET
+drm/v3d: Add parameter to retrieve the global number of GPU resets
+drm/v3d: Add parameter to retrieve the number of GPU resets per-fd
+drm/v3d: Clean caches before runtime suspend
+drm/v3d: Clock V3D down when not in use.
+drm/v3d: Don't retrieve the clock twice
+drm/v3d: Fix global performance monitor reference counting
+drm/v3d: Flush MMU TLB and cache during runtime resume
+drm/v3d: Idle AXI transactions before disabling the clock on suspend
+drm/v3d: Increase the autosuspend delay
+drm/v3d: Protect per-fd reset counter against fd release
+drm/v3d: Reach the GMP through the hub registers on V3D 7.x
+drm/v3d: Serialize the scheduler timeout handlers
+drm/v3d: Suppress all but the first MMU error
+drm/v3d: Synchronous operations can't timeout
+drm/v3d: Use DRM_GPU_SCHED_STAT_NO_HANG to skip the reset
+drm/v3d: Use devm_reset_control_get_optional_exclusive()
+drm/v3d: Wait for pending L2T flush before cleaning caches
+drm/vc4: Add a delay after disabling hdmi phy output
+drm/vc4: Add algorithmic handling for SAND
+drm/vc4: Add hvs_dlist_allocs debugfs function.
+drm/vc4: Add option to call from crtc to encoder on vblank
+drm/vc4: Add support for per plane scaling filter selection
+drm/vc4: Add the missing half-destination-pixel term to the PPF phase
+drm/vc4: Add vblank callback to DSI0 to reset FIFO
+drm/vc4: Allow setting the TV norm via module parameter
+drm/vc4: Also power down the PLL core when resetting PHY
+drm/vc4: Assign 32 overlay planes to writeback only
+drm/vc4: Cache LBM allocations to avoid double-buffering
+drm/vc4: Correct arithmetic for shifting between columns of SAND images
+drm/vc4: Correct one logging message that got promoted from dbg to err
+drm/vc4: Default vertical chroma siting to interstitial
+drm/vc4: Derive scanout rate and frame size from the CRTC timings
+drm/vc4: Disable overrun interrupts
+drm/vc4: Disable the 2pixel/clock odd timings workaround for interlaced
+drm/vc4: Do not include writeback conn load in load tracker
+drm/vc4: Don't assume 4:2:0 subsampling in the scaler phase calculation
+drm/vc4: Drop panic priority for writeback connector
+drm/vc4: Ensure DSI is enabled for FIFO resets
+drm/vc4: Fix firmware reference leak in vc4_drm_bind()
+drm/vc4: Fixup mode for 7inch panel on DSI0
+drm/vc4: Ignore chroma siting on a non-subsampled axis
+drm/vc4: Implement vc6_hdmi_phy_disable
+drm/vc4: Increase number of overlay planes from 16 to 48
+drm/vc4: Initialise the tv_mode property default from cmdline_mode.
+drm/vc4: PV1 can be driven via any HVS channel, so adapt to allow it
+drm/vc4: Remove duplicated defines for GEN_6D registers
+drm/vc4: Remove request for min clocks when hdmi output is disabled
+drm/vc4: Shut down BO cache timer before teardown
+drm/vc4: Skip input lines when doing a large downscale
+drm/vc4: Support frame packed stereo modes
+drm/vc4: Tabulate the PPF filter kernel at the phases the hardware uses
+drm/vc4: Use phys addresses for slave DMA config
+drm/vc4: Use the TPZ scaling filter for 1x1 source images
+drm/vc4: Wire up the panic scanout buffer on the primary plane
+drm/vc4: backport 27e0a194a256 and b3bf19552ea3
+drm/vc4: crtc: Add support for a custom background color
+drm/vc4: dpi: Add override for RGB order
+drm/vc4: dsi: Don't reset the host until post_disable
+drm/vc4: fix infinite EPROBE_DEFER loop
+drm/vc4: fkms: Add firmware-kms mode
+drm/vc4: hdmi: Add a clear_infoframe hook
+drm/vc4: hdmi: Don't write past the end of a packet RAM slot
+drm/vc4: hdmi: Move packet RAM enable to pm_runtime
+drm/vc4: hdmi: Only offer even channel counts
+drm/vc4: hdmi: Remove duplicate hotplug helper call
+drm/vc4: hdmi: Remove unused packet_ram_enabled flag
+drm/vc4: hdmi: switch to generic CEC helpers
+drm/vc4: hvs: Defer dlist slots deallocation
+drm/vc4: hvs: Defer updating the enable_bg_fill until vblank
+drm/vc4: kms: Reduce firmware clock requests during atomic commits
+drm/vc4: plane: Correct SAND30 word sizing for cropping on BCM2712
+drm/vc4: plane: Enable scaler for YUV444 on GEN6
+drm/vc4: plane: Ensure fetch_count is sufficient for hw in SAND mode
+drm/vc4: plane: Fix incorrect handling of GEN_6_D in vc4_plane_async_set_fb
+drm/vc4: plane: Increase UPM allocation size for YUV444
+drm/vc4: plane: Use nearest neighbour filter with YUV444 workaround
+drm/vc4: tests: Add BCM2712 mock driver
+drm/vc4: tests: Add function to lookup a plane for a CRTC
+drm/vc4: tests: Add helper to add a new plane to a state
+drm/vc4: tests: Add tests for BCM2712 PixelValve Muxing
+drm/vc4: tests: Fix up vc4_test_lbm_size
+drm/vc4: tests: Introduce a test for LBM buffer size
+drm/vc4: tests: Return the allocated output
+drm/vc4: tests: Support a few more plane formats
+drm/vc4: tests: Switch generation mockup to a switch
+drm/vc4: tests: Update pv muxing tests now DSI1 is more flexible
+drm/vc4: tests: Use custom plane state for mock
+drm/vc4: txp: Add a rotation property to the writeback connector
+drm/vc4_hdmi: Allow hotplug detect to be forced
+drm: Add RP1 VEC driver
+drm: Pass the format info to .fb_create()
+drm: vc4: Block swiotlb bounce buffers being imported as dmabuf
+drm: vc4: Reset DSI AFE on disable
+drm: vc4: dsi: Clocks should be running before reset
+drm: vc4: dsi: Handle the different command FIFO widths
+drm: vc4: dsi: enable video and then retry failed transfers
+drm: vc4: hvs: Fix vc6_hvs_debugfs_dlist state lookup
+drm: vc4: plane: Avoid using pitch in calculating UBM for SAND
+mm: remove callers of pfn_t functionality
+sanitize handling of long-term internal mounts
+treewide, timers: Rename from_timer() to timer_container_of()
+vc4/drm:plane: Make use of chroma siting parameter
+vc4/hdmi: Ignore hotplug interrupt with force_hotplug
+vc4: Add jack detection to HDMI audio driver

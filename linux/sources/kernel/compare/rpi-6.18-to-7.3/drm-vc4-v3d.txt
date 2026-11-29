@@ -1,0 +1,57 @@
+Convert 'alloc_flex' family to use the new default GFP_KERNEL argument
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+Convert more 'alloc_obj' cases to default GFP_KERNEL arguments
+Convert remaining multi-line kmalloc_obj/flex GFP_KERNEL uses
+Replace <linux/mod_devicetable.h> by more specific <linux/device-id/*.h> (c files)
+Revert "drm/v3d: Remove drm_sched_init_args->num_rqs usage"
+drm/atomic: Remove state argument to drm_atomic_private_obj_init
+drm/display: hdmi: Use drm_output_color_format instead of hdmi_colorspace
+drm/display: hdmi_state_helper: split InfoFrame functions per type
+drm/gem: Get rid of *_with_mnt helpers
+drm/hdmi: Rename __drm_atomic_helper_connector_hdmi_reset()
+drm/v3d: Allocate all resources before enabling the clock
+drm/v3d: Associate BOs with every job that accesses them
+drm/v3d: Attach per-fd reset counters to v3d_stats
+drm/v3d: Consolidate CPU job validation in a function
+drm/v3d: Convert submit helpers to operate on struct v3d_submit
+drm/v3d: Convert v3d logging to device-based DRM helpers
+drm/v3d: Deprecate V3D 3.3 and 4.1 support
+drm/v3d: Drop unused drm_encoder.h include from v3d_drv.h
+drm/v3d: Ensure atomic submissions in v3d_submit_jobs()
+drm/v3d: Extract v3d_job_add_syncobjs() helper
+drm/v3d: Hold v3d_stats references in each job
+drm/v3d: Introduce Runtime Power Management
+drm/v3d: Introduce struct v3d_submit and convert CL/TFU/CSD ioctls
+drm/v3d: Make v3d_get_cpu_indirect_csd_params() a pure parser
+drm/v3d: Migrate BO reservation locking to DRM exec
+drm/v3d: Reduce PM runtime autosuspend delay
+drm/v3d: Refactor CPU ioctl into unified submission chain
+drm/v3d: Refactor perfmon locking
+drm/v3d: Refcount v3d_stats
+drm/v3d: Reject invalid out_sync handles in submit ioctls
+drm/v3d: Reject invalid syncobj handles in submit ioctls
+drm/v3d: Remove dedicated fence_lock
+drm/v3d: Remove drm_sched_init_args->num_rqs usage
+drm/v3d: Replace IDR with XArray for perfmon tracking
+drm/v3d: Serialize jobs across queues when a perfmon is attached
+drm/v3d: Split BO fence attach from syncobj output handling
+drm/v3d: Use huge tmpfs mountpoint helpers
+drm/v3d: Use raw seqcount helpers instead of fighting with lockdep
+drm/v3d: Use write_to_buffer() helper in performance query copy
+drm/v3d: bound CPU-job query writes to their destination BO
+drm/vc4: Clean-up UAPI header inclusion
+drm/vc4: Disable the V3D interrupt across runtime suspend
+drm/vc4: Replace IDR with XArray for perfmon tracking
+drm/vc4: Switch private_obj initialization to atomic_create_state
+drm/vc4: Switch to drm_atomic_get_new_crtc_state()
+drm/vc4: Test for imported buffers with drm_gem_is_imported()
+drm/vc4: Use devm_request_irq() for automatic cleanup
+drm/vc4: Use kvmalloc_objs() for the BO cache size list
+drm/vc4: dsi: Switch to atomic_create_state
+drm/vc4: hdmi: implement clear_infoframe
+drm/vc4: hdmi: replace use of system_wq with system_percpu_wq
+drm/vc4: hdmi: take i2c adapter module reference
+drm: Discard pm_runtime_put() return value
+drm: Rename struct drm_atomic_state to drm_atomic_commit
+drm: include drm_print.h where needed
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types

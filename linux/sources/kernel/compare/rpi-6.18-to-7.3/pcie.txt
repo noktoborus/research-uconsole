@@ -1,0 +1,5 @@
+PCI: brcmstb: Add a way to indicate if PCIe bridge is active
+PCI: brcmstb: Add panic/die handler to driver
+PCI: brcmstb: Assign pcie->gen from of_pci_get_max_link_speed()
+PCI: brcmstb: Protect root bus removal with rescan lock
+PCI: controller: Validate max-link-speed

@@ -1,0 +1,48 @@
+Convert 'alloc_obj' family to use the new default GFP_KERNEL argument
+Revert "usb: dwc3: gadget: fix IRQ storm on invalid event buffer count"
+dwc3: google: Fix PM domain leak in dwc3_google_probe()
+treewide: Replace kmalloc with kmalloc_obj for non-scalar types
+usb: Remove redundant pm_runtime_mark_last_busy() calls
+usb: dwc3: Add Apple Silicon DWC3 glue layer driver
+usb: dwc3: Add Google Tensor SoC DWC3 glue driver
+usb: dwc3: Add optional VBUS regulator support to SpacemiT K1
+usb: dwc3: Add software-managed properties for flattened model
+usb: dwc3: Allow usb role swich control from userspace
+usb: dwc3: Always deassert xilinx resets
+usb: dwc3: Log dwc3 address in traces
+usb: dwc3: Use FIELD_MODIFY()
+usb: dwc3: add needs_full_reinit flag
+usb: dwc3: am62: Propagate USB2 refclk enable failures
+usb: dwc3: apple: Ignore USB role switches to the active role
+usb: dwc3: apple: Only support a single reset controller
+usb: dwc3: apple: Set USB2 PHY mode before dwc3 init
+usb: dwc3: avoid probe deferral when USB power supply is not available
+usb: dwc3: core: Fix incorrect kernel-doc comment for dwc3_alloc_event_buffers
+usb: dwc3: core: Remove redundant comment in core init
+usb: dwc3: drd: extend dwc3_pre_set_role() to extcon and otg usecase
+usb: dwc3: dwc3-generic-plat: Add layerscape dwc3 support
+usb: dwc3: dwc3-generic-plat: spacemit: add support for K3 SoC
+usb: dwc3: dwc3-octeon: Use FIELD_MODIFY()
+usb: dwc3: eic7700: Add EIC7700 USB driver
+usb: dwc3: fix a kernel-doc issue
+usb: dwc3: fix a typo 'HishSpeed'
+usb: dwc3: fix kernel-doc string in struct dwc3_ep
+usb: dwc3: gadget: use explicit 0 for success in __dwc3_gadget_kick_transfer()
+usb: dwc3: glue: Add documentation
+usb: dwc3: glue: Allow more fine grained control over mode switches
+usb: dwc3: google: Initialise probe properties with DWC3_DEFAULT_PROPERTIES
+usb: dwc3: google: Remove redundant dev_err()
+usb: dwc3: google: Use FIELD_MODIFY()
+usb: dwc3: imx8mp: Set out of band wakeup for i.MX95
+usb: dwc3: imx8mp: disable auto suspend for host role
+usb: dwc3: imx8mp: fix memory leak on probe failure path
+usb: dwc3: imx8mp: rename dwc3 to dwc3_pdev in struct dwc3_imx8mp
+usb: dwc3: imx: avoid calling imx suspend/resume callbacks twice
+usb: dwc3: introduce flatten model driver of i.MX Soc
+usb: dwc3: qcom: make dwc3_qcom_glue_ops static
+usb: dwc3: qcom: simplify error check in dwc3_qcom_find_num_ports()
+usb: dwc3: replace use of system_wq with system_percpu_wq
+usb: dwc3: starfive: Add JHB100 USB 2.0 DRD controller
+usb: dwc3: xilinx: fix missing space before closing comment delimiter
+usb: dwc3: xilinx: use reset_control_reset() in versal init
+usb: xhci: standardize multi bit-field macros
