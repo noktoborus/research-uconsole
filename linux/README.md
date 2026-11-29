@@ -1,13 +1,28 @@
-# clockwork-uconsole-linux
+# uConsole Linux research
 
-Findings on Linux for a ClockworkPi uConsole. The packages, the Gentoo image and the containers that
-build them are of the builder; the hardware, its notes and its tools are
-of the repository of the hardware.
+Linux findings for the ClockworkPi uConsole. See the [hardware overview](../hardware/README.md) for board and battery findings.
 
 ## Contents
 
+- [Evidence](#evidence)
 - [Notes](#notes)
 - [Reference material](#reference-material)
+
+## Evidence
+
+### HDMI hotplug on the CM5
+
+The journal records a fresh probe for each new display. Reconnecting
+the same Rokid Max kept the existing profiles.
+
+| Time | Display | Journal message |
+|---|---|---|
+| 00:07:21 | XG27ACS | `made again: b true` |
+| 00:08:10 | Rokid Max | `made again: b true` |
+| 00:08:30 | Rokid Max | `the profiles fit` |
+
+[Hotplug finding](notes/hdmi-audio-hotplug.md#decision) ·
+[Device journal](sources/device/hdmi-audio-2026-11-13.txt)
 
 ## Notes
 

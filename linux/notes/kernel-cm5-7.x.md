@@ -10,7 +10,7 @@ uConsole, against 6.18?
 kernel.org on 2026-10-19: 7.3 mainline, 7.2.11 stable, 6.18.57 and
 6.12.113 longterm. No 7.x is LTS. Raspberry Pi: rpi-7.1.y stopped at
 7.1.13; rpi-7.3.y is 7.3.0, the newest. Compared: rpi-6.18.y and
-rpi-7.3.y, which holds all of 7.0-7.3 (`kernel/linux.git`,
+rpi-7.3.y, which holds all of 7.0-7.3 (the Linux source clone,
 `sources/kernel/compare/rpi-6.18-to-7.3/`).
 
 ## What changes for the CM5
@@ -18,7 +18,7 @@ rpi-7.3.y, which holds all of 7.0-7.3 (`kernel/linux.git`,
 The device tree of the CM5 is the same: `bcm2712-rpi.dtsi`,
 `bcm2712-rpi-cm5.dtsi`, `rp1.dtsi` are equal in both. RP1, its pins,
 clocks and DSI get clean-ups only. Strict pinmux of RP1 is in both
-(`notes/kernel-cm5-6.18.md`).
+([kernel-cm5-6.18.md](kernel-cm5-6.18.md)).
 
 | area | change | for the uConsole |
 |---|---|---|

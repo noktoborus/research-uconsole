@@ -9,12 +9,12 @@ cut off of the PMIC, because the protection of the cells cuts first.
 ## The PMIC
 
 - The PMIC is an AXP228, not an AXP209. The overlay names it
-  `x-powers,axp228` (`clockwork-uconsole-linux/sources/kernel/dts/clockworkpi-uconsole-cm5-overlay.dts`);
+  `x-powers,axp228` (`clockworkpi-uconsole-cm5-overlay.dts`);
   the driver is `axp20x-i2c` at 0x34 on bus 0
-  (`sources/device/axp228-2026-10-24.txt`).
+  ([axp228-2026-10-24.txt](../sources/device/axp228-2026-10-24.txt)).
 - The device on 2026-10-24: a CM4 Rev 1.1, kernel 7.1.4-v8+, Debian 13,
   overlay `clockworkpi-uconsole-cm4`, no `clockworkpi-custom-battery`
-  (`sources/device/axp228-2026-10-24.txt`).
+  ([axp228-2026-10-24.txt](../sources/device/axp228-2026-10-24.txt)).
 
 ## The datasheets
 
@@ -50,10 +50,10 @@ starts it earlier. Not tried.
 
 ## What the device shows
 
-From `sources/device/axp228-2026-10-24.txt`, on charge at 31 %. The dump
+From [axp228-2026-10-24.txt](../sources/device/axp228-2026-10-24.txt), on charge at 31 %. The dump
 is the regmap of the driver in debugfs. The driver marks as volatile only
 00-01, the IRQ registers, the GPIO state, 56-7F and B9
-(`axp22x_volatile_ranges`, `clockwork-uconsole-linux/sources/yota9-uconsole-cm5/dkms/axp20x.c`);
+(`axp22x_volatile_ranges`, `axp20x.c`);
 every other gauge register there is the value the cache got at boot, not
 the one of the PMIC. So BC:BD, E2:E3, E4, E5 below are old; B9 is live.
 `tools/axp-log` reads the bus, not the regmap.
@@ -87,16 +87,16 @@ the one of the PMIC. So BC:BD, E2:E3, E4, E5 below are old; B9 is live.
   wrong percent, and a cut off at 3.3-3.4 V
   ([notes/battery-21700.md](battery-21700.md)).
 - A calibration under load works better than one at idle
-  (`sources/forum/t22410.md`, posts 5, 8, 9).
+  (`t22410.md`, posts 5, 8, 9).
 - `clockworkpi-custom-battery` sets `charge_full_design_uah` and
-  `energy_full_design_uwh` (`sources/forum/t22410.md`, post 10 and 15).
+  `energy_full_design_uwh` (`t22410.md`, post 10 and 15).
   The driver writes the capacity into E0:E1 on each boot; how to work
-  the values out: `clockwork-uconsole-linux/notes/custom-battery.md`.
+  the values out: [custom-battery.md](../../linux/notes/custom-battery.md).
 
 ## Writes
 
 A test on 2026-11-08, on the charger at about 1 A
-(`sources/device/axp228-write-test-2026-11-08.txt`):
+([axp228-write-test-2026-11-08.txt](../sources/device/axp228-write-test-2026-11-08.txt)):
 
 - 04, the data buffer, takes a write and reads it back.
 - D0, a point of the OCV table, takes a write and reads it back; set back.
@@ -112,9 +112,9 @@ A test on 2026-11-08, on the charger at about 1 A
 
 On 2026-11-08 B8 = e0: the learning (bit 5) on. In the morning E0:E1 was
 `98 53`, 9066 mAh, the value the driver writes from `config.txt`
-(`sources/device/axp228-2026-11-08.txt`). After the end of a charge, with
+([axp228-2026-11-08.txt](../sources/device/axp228-2026-11-08.txt)). After the end of a charge, with
 no boot and no write of E0:E1 between, it was `a4 53`, 13539 mAh; E2:E3
-then `a8 a0`, 15142 mAh (`sources/device/axp228-learning-2026-11-08.txt`).
+then `a8 a0`, 15142 mAh ([axp228-learning-2026-11-08.txt](../sources/device/axp228-learning-2026-11-08.txt)).
 The cells gave 9067 mAh down to the silence of the PMIC
 ([discharge-cm5.md](discharge-cm5.md)). So the PMIC itself set E0:E1, by
 the learning, near the coulomb meter at the end of the charge (13.8 Ah in

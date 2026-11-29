@@ -12,12 +12,12 @@ Linux programs for x86 (ELF) by binfmt_misc on the CM5 (arm64).
 - `app-emulation/FEX` is not in the main tree and not in GURU (searched
   2026-11-03: the tree of gentoo-mirror/guru, gpo.zugaina.org).
 - It is in the overlay `asahi`, versions 2605, 2607, 2608, 2610
-  (`sources/github/asahi-FEX-2610.ebuild`), `KEYWORDS="-* ~arm64"`
+  (`asahi-FEX-2610.ebuild`), `KEYWORDS="-* ~arm64"`
   (line 37).
 - The overlay has its own mesa, kernel and other packages for the Mac.
   Only the packages of FEX are taken from it; the rest is masked.
 - `app-emulation/fex-xtajit` of the main tree is not this package: it is
-  the DLLs of FEX for Wine (`notes/wine-fex.md`).
+  the DLLs of FEX for Wine ([wine-fex.md](wine-fex.md)).
 
 ### What the ebuild needs
 

@@ -73,7 +73,7 @@ mask  \xff\xff\xff\xff\xff\xff\xff\x00\xff\xff\xff\xff\xff\xff\xff\xff\xfe\xff\x
   to qemu, and its exit code says nothing.
 - Taken: a service of compose with `--install all`, the image pinned by
   its digest; the service of build checks by a run of a program of
-  aarch64. `notes/unidev-builder.md`, decisions 2 and 3.
+  aarch64. [unidev-builder.md](unidev-builder.md), decisions 2 and 3.
 - Ways that others use against an entry for the native architecture:
   `qemu-binfmt-conf.sh` of qemu skips the family of `uname -m` (lines
   314-348); BuildKit (`util/archutil`) runs a small program of each

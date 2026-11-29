@@ -10,11 +10,11 @@ How to run Windows programs for x86 on the CM5 (arm64), and what
 - `app-emulation/fex-xtajit` is only a set of Windows DLLs for Wine. It
   builds FEX as the emulator of Wine: `libwow64fex.dll` (USE `wow64`, x86
   32 bit) and `libarm64ecfex.dll` (USE `arm64ec`, x86_64), in
-  `/usr/lib/fex-xtajit` (`sources/github/gentoo-fex-xtajit-2608.ebuild`,
+  `/usr/lib/fex-xtajit` (`gentoo-fex-xtajit-2608.ebuild`,
   lines 37, 107, 123). It has no `FEXInterpreter` and no binfmt.
 - It is in the main tree of Gentoo, `KEYWORDS="-* ~arm64"` (line 36).
   USE `arm64ec` needs `dev-util/llvm-mingw64[arm64ec-pe]` (line 41).
-- Wine on arm64 pulls it by itself (`sources/github/gentoo-wine.eclass`,
+- Wine on arm64 pulls it by itself (`gentoo-wine.eclass`,
   lines 60-61):
   - `arm64? ( wow64? ( fex-xtajit[wow64] ) )`;
   - `arm64ec? ( fex-xtajit[arm64ec] )`.
@@ -41,7 +41,7 @@ How to run Windows programs for x86 on the CM5 (arm64), and what
   root file system: the emulation is inside the process of Wine.
 
 - Linux programs for x86 (ELF) by binfmt_misc need `FEXInterpreter` of
-  `app-emulation/FEX`, not fex-xtajit: `notes/fex.md`.
+  `app-emulation/FEX`, not fex-xtajit: [fex.md](fex.md).
 
 ## Open questions
 

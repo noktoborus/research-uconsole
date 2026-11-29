@@ -22,7 +22,7 @@ Two drivers of the kernel work together (rpi-7.3.y):
    - it adds one entry every 100 MHz (`RASPBERRYPI_FREQ_INTERVAL`) from
      the lowest to the highest. With 1500 and 2400: 1500, 1600, ... 2400;
    - the voltage of each entry is 0. The firmware sets the voltage itself
-     (AVS, `docs/raspberrypi/overclocking.adoc` of the hardware);
+     (AVS, `overclocking.adoc` of the hardware);
    - then it registers the device `cpufreq-dt`.
 2. `cpufreq-dt` uses that table and sets the rate through the clock, so
    through the firmware (`cpufreq-dt.c`). No table in the device tree
@@ -72,7 +72,7 @@ echo 1800000 > $P/scaling_max_freq       # a ceiling of 1800 MHz
 ```
 
 The lowest rate is a separate question:
-`notes/arm-freq-min-cm5.md` of the hardware.
+[arm-freq-min-cm5.md](../../hardware/notes/arm-freq-min-cm5.md) of the hardware.
 
 ## Open questions
 

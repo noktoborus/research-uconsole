@@ -34,21 +34,23 @@ The CM5 has two 4-lane MIPI ports. Each one is DSI or CSI
 
 The pins are in the pin table of `cm5-datasheet.pdf`. The I2C of MIPI0 is
 SDA0/SCL0, RP1 GPIO38/39 (section 2.6.1): the bus of the BMP580 and the
-DS3231 (`notes/sensors-cm5.md`).
+DS3231 ([sensors-cm5.md](sensors-cm5.md)).
 
 Where MIPI0 goes:
 
 - ClockworkPi adapter: to the SO-DIMM, then to J4 of the mainboard, pins
   23-49, as camera lanes for an expansion card
-  (`notes/img/mainboard-v5-j4-expansion.png`).
+  ([mainboard-v5-j4-expansion.png](img/mainboard-v5-j4-expansion.png)).
 - HackerGadgets adapter: J4 pins 23-49 carry Ethernet
-  (`sources/forum/t20019_1.md`, `adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg`).
+  (`t20019_1.md`, `adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg`).
   MIPI0 goes to a 22-pin FPC connector with the pinout of the Raspberry
   Pi 5. On the board it is the vertical connector marked "CSI1", in the
   top right corner of the front side, above "RPITX"
   (`adapter-cm4-cm5-photo.jpeg`).
 
 ## Fix
+
+The original Sway and Waybar files from this test are missing from the current workspace. The settings below record what they did.
 
 Name both outputs.
 

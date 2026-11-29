@@ -4,7 +4,7 @@
 
 Can a short press of the power key of the uConsole be a lid, and a long
 press the power key, so that logind, UPower and sway see a lid? Worked
-on 2026-11-16; the patches 0013-0016 of the series (`kernel/README.md`).
+on 2026-11-16; the patches 0013-0016 of the series ([Kernel guide](../kernel.md)).
 
 ## How the system finds a lid
 
@@ -35,7 +35,7 @@ on 2026-11-16; the patches 0013-0016 of the series (`kernel/README.md`).
   (`startup`, `shutdown`); no property of the device tree.
 - The AXP22x tells a short and a long press apart itself: IRQ18 and
   IRQ19 (REG 4AH bits 1, 0), enabled by REG 42H bits 1, 0; REG 36H bits
-  5-4 the long press, 1, 1.5, 2 or 2.5 s (`docs/x-powers/text/axp228-v1.1.txt`
+  5-4 the long press, 1, 1.5, 2 or 2.5 s ([axp228-v1.1.txt](../../hardware/docs/x-powers/text/axp228-v1.1.txt)
   of the hardware). `AXP22X_IRQ_PEK_SHORT` and `AXP22X_IRQ_PEK_LONG` are
   in the kernel (`include/linux/mfd/axp20x.h:763`, `drivers/mfd/axp20x.c:602`),
   but the cell of the key did not have them.

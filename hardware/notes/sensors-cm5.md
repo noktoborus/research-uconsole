@@ -30,7 +30,7 @@ Read on 2026-10-19 over ssh, nothing changed:
 SDA0 and SCL0 of the header come from pins 82 and 80 of the module:
 module, adapter (SO-DIMM GPIO44, GPIO45), mainboard J4 pins 50 and 52,
 expansion card (`aio-v2-expansion-connector.png`,
-`notes/img/mainboard-v5-j4-expansion.png`).
+[mainboard-v5-j4-expansion.png](img/mainboard-v5-j4-expansion.png)).
 
 | | CM4 | CM5 |
 |---|---|---|
@@ -43,6 +43,8 @@ GPIO2 and GPIO3, which go to J3 of the mainboard, not to the expansion
 slot. The bus of the header is `i2c6`, and nothing enables it.
 
 ## Fix
+
+The paths and install commands below are from the original test notes. The old boot configuration and overlay source are missing from the current workspace.
 
 Not applied on the device by me; the result on the device is not
 reported yet.
@@ -77,7 +79,7 @@ ls /dev/rtc*                      # rtc1 is the DS3231
 ```
 
 Both overlays set the bus to `okay`, so no `dtparam` is needed. The same
-fix made a PCF85063A work on a CM5 (`sources/forum/t17875_286.md`).
+fix made a PCF85063A work on a CM5 (`t17875_286.md`).
 
 ### Without a new overlay
 
@@ -125,7 +127,7 @@ line is in `clockwork-uconsole-linux/files/boot/config.txt`, commented out.
   CM5 overlay makes no SPI device. `/dev/spidev10.0` on the CM5 is the SPI
   of the bootloader EEPROM (`bcm2712-rpi-cm5.dtsi`, `&spi10`).
 - `dtparam=spi=on` breaks the panel on the CM5: SPI0 takes GPIO8, the
-  panel reset (`sources/forum/t18421_10.md`).
+  panel reset (`t18421_10.md`).
 - SPI1 has the same copper path on the CM4 and the CM5: module GPIO18-21,
   17, 16; SO-DIMM GPIO28-31, 41, 40; J4 pins 18-24, 44, 42; header IO18-21,
   IO17, IO16 (`clockwork_Adapter_CM4_Schematic.pdf`,

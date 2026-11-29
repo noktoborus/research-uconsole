@@ -47,7 +47,7 @@ Commits: 7.1 = branch rpi-7.1.y, 84258d9b0b918966b495f84389959abfdcec77e4;
 | drm_sysfs.c | rpi 7.3 (f2b04c0857b73f4014513f0a89cb392fca0b2305, 2026-11-13) | `drivers/gpu/drm/drm_sysfs.c`: the uevent of a hotplug (`HOTPLUG=1`, `CONNECTOR=` id, `PROPERTY=`), the files of a connector: `status`, `connector_id` |
 
 rpi 7.3 = https://github.com/raspberrypi/linux, branch rpi-7.3.y, commit
-6634f17dc1348df5d3c98023c24ad9891318a600, from `kernel/linux.git`, taken
+6634f17dc1348df5d3c98023c24ad9891318a600, from the Linux source clone, taken
 on 2026-10-24.
 
 ## compare/
@@ -61,7 +61,7 @@ the commits and files of Rex that are not in Raspberry Pi.
 | rex-vs-rpi-6.12.y.json | rpi-6.12.y |
 | rex-vs-rpi-7.1.y.json | rpi-7.1.y; the API returns at most 300 files |
 
-Made with git from `kernel/linux.git` (`notes/kernel-rex.md`):
+Made with git from the Linux source clone ([kernel-rex.md](../../notes/kernel-rex.md)):
 
 | file | what |
 |---|---|

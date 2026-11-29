@@ -9,7 +9,7 @@ start. Why, and how is it fixed?
 
 - The crash does not depend on the renderer of GTK: it is the same with
   `GSK_RENDERER=cairo` and `GSK_RENDERER=gl`
-  (`sources/device/pwvucontrol-crash-2026-11-13.txt`).
+  ([pwvucontrol-crash-2026-11-13.txt](../sources/device/pwvucontrol-crash-2026-11-13.txt)).
 - The versions agree: WirePlumber 0.5.18 and PipeWire 1.6.9 are built
   with and run on the same libraries; pwvucontrol is linked with
   `libwireplumber-0.5.so.0`; pipewire, wireplumber and pipewire-pulse
@@ -27,9 +27,9 @@ start. Why, and how is it fixed?
 - `pw_stream_set_control(stream, id, n_values, values, ...)` is variadic.
   It reads `values[0]` for each control, then the next
   `id, n_values, values` from the list, until `id == 0`
-  (`sources/pipewire/stream.c`, lines 2347, 2366, 2393-2396).
+  (`stream.c`, lines 2347, 2366, 2393-2396).
 - `Stream::set_control` of the crate `pipewire` 0.9.2 passes the first
-  control and no 0 after it (`sources/pipewire-rs/stream-mod.rs`, line
+  control and no 0 after it (`stream-mod.rs`, line
   215). The C side reads the next registers as more controls. On
   aarch64 they hold garbage; `values[0]` of a pointer of garbage
   crashes. On x86_64 a 0 may be there by chance.
@@ -37,7 +37,7 @@ start. Why, and how is it fixed?
   `71022422eebd1bb2cb5a3259362819639fd29b58`, 2026-08-26) and in the
   crate 0.10.1, the last one (read on 2026-11-13).
 - pwvucontrol calls it once: the stream of the level meter, in
-  `param_changed` (`sources/pwvucontrol/levelprovider.rs`, line 91).
+  `param_changed` (`levelprovider.rs`, line 91).
   `main` of pwvucontrol has the same call, with `pipewire = "0.10"`.
 - No report of it, searched on 2026-11-13: the issues of pipewire-rs and
   of pwvucontrol (by `set_control`, `variadic`, `aarch64`, `arm64`,

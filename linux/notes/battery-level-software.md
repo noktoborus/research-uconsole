@@ -3,7 +3,7 @@
 ## Question
 
 The gauge of the AXP228 shows a wrong percent; the uConsole dies above
-0 % (`notes/battery-gauge.md` of the hardware). Is there a solution
+0 % ([battery-gauge.md](../../hardware/notes/battery-gauge.md) of the hardware). Is there a solution
 already: a driver, a patch, a program? A search of 2026-11-12.
 
 ## The forum of ClockworkPi
@@ -69,8 +69,8 @@ Nobody there reads the level by the voltage or learns a curve.
   level by the voltage ([LKML](https://lkml.rescloud.iu.edu/1710.2/04240.html)).
   It stayed a proposal.
 - yatli, [t9318](https://forum.clockworkpi.com/t/axp228-properly-report-energy-power-readings/9318)
-  (`sources/forum/t9318.md`), 2022, for the A06: a patch of
-  `axp20x_battery` (`sources/web/yatli-axp228-f171b5e.patch`):
+  (`t9318.md`), 2022, for the A06: a patch of
+  `axp20x_battery` (`yatli-axp228-f171b5e.patch`):
   - `energy_full` and `energy_full_design` from
     `energy-full-design-microwatt-hours` of the device tree, not 8 Wh;
   - `energy_now` = the percent of the gauge (`AXP20X_FG_RES`) ×
@@ -84,7 +84,7 @@ Nobody there reads the level by the voltage or learns a curve.
     bit 7 set ("tell pmic about our battery").
   yatli ported it to the images of Debian and Arch for the CM4 in 2024
   (post 9). The same code is in `axp20x_battery.c` of `uconsole-7.3`
-  (lines 86, 517, 886, 1342-1345; `kernel/linux.git`). So it gives the
+  (lines 86, 517, 886, 1342-1345; the Linux source clone). So it gives the
   energy and the calibration; the percent still comes from the gauge.
   Post 11 (2025-12-30) asks for the percent by the voltage between min
   and max; no answer.
@@ -94,7 +94,7 @@ Nobody there reads the level by the voltage or learns a curve.
 ## adc-battery-helper of the kernel
 
 `drivers/power/supply/adc-battery-helper.c`, Hans de Goede, 2021-2025;
-in `uconsole-7.3` of `kernel/linux.git`. Used by `ug3105_battery` and
+in `uconsole-7.3` of the Linux source clone. Used by `ug3105_battery` and
 `intel_dc_ti_battery`.
 
 - V and I come from one callback of the driver.
@@ -116,7 +116,7 @@ in `uconsole-7.3` of `kernel/linux.git`. Used by `ug3105_battery` and
   init fails with `-ENODEV`.
 - `ADC_BATTERY_HELPER` is a symbol with no prompt: built only when a
   driver selects it. `bcm2711_defconfig` and `bcm2712_defconfig` select
-  none (`kernel/linux.git`, branch `uconsole-7.3`).
+  none (the Linux source clone, branch `uconsole-7.3`).
 
 The way it learns R, tried on the three logs of
 `tools/axp-log/dump/` of the hardware, one read each 10 s

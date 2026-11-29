@@ -7,7 +7,7 @@ the two LTS branches of Raspberry Pi?
 
 ## Method
 
-`kernel/linux.git`, tips of 2026-10-19: rpi-6.12.y is 6.12.113, rpi-6.18.y
+the Linux source clone, tips of 2026-10-19: rpi-6.12.y is 6.12.113, rpi-6.18.y
 is 6.18.57. Files of the CM5 compared tree to tree; commit subjects per
 area in `sources/kernel/compare/rpi-6.12-to-6.18/`. Raspberry Pi rebuilds
 its branch for each kernel, so a subject list alone overstates: most of
@@ -49,4 +49,4 @@ group of GPIO0 and GPIO1 with `function = "gpio"`, or no `pinctrl-0`.
 ## Open questions
 
 - Does the overlay with GPIO0/1 muxed as GPIO work on 6.18?
-- Do the 7.1 patches of Rex build on 6.18 (`notes/kernel-rex.md`)?
+- Do the 7.1 patches of Rex build on 6.18 ([kernel-rex.md](kernel-rex.md))?

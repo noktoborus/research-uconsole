@@ -24,7 +24,7 @@ uConsole with a CM5.
    makes it with the steps of `steps/2-image/` of the builder, with no
    privileges. GPT; the root grows to the card on the first boot
    (systemd-repart, x-systemd.growfs). Decided 2026-10-24. The image is
-   written on Linux: Windows corrupts the GPT (`notes/gpt-windows.md`).
+   written on Linux: Windows corrupts the GPT ([gpt-windows.md](gpt-windows.md)).
    Changed by decision 13: NetworkManager is not in the image.
 
 5. The set `@uconsole-full` (`etc/portage/sets/uconsole-full` of the builder) holds
@@ -32,7 +32,7 @@ uConsole with a CM5.
    NetworkManager and the Wi-Fi firmware: the image gets a desktop.
    waybar and tuned have no stable arm64 keyword; they take `~arm64` by
    name in `package.accept_keywords/uconsole` (decision 10 of
-   `notes/unidev-builder.md`). Decided 2026-10-24.
+   [unidev-builder.md](unidev-builder.md)). Decided 2026-10-24.
 
 6. A kernel per module: `cm5` (bcm2712_defconfig with 4K pages,
    `kernel_2712.img`) and `cm4` (bcm2711_defconfig, `kernel8.img`). 4K
@@ -59,7 +59,7 @@ uConsole with a CM5.
    2026-10-24.
 9. The ebuild of the kernel takes the tarball of the base commit from
    GitHub (a few hundred MB, kept in `gentoo-distfiles`), not
-   `kernel/linux.git`. That clone is partial (`blob:none`): of the base
+   the Linux source clone. That clone is partial (`blob:none`): of the base
    commit it held 6508 of about 102000 objects on 2026-10-24, and a
    walk of the commit on 9p took 5.5 minutes. The ebuild needs nothing
    but its directory. Changed 2026-10-27: before, a tree made by
@@ -149,7 +149,7 @@ uConsole with a CM5.
 
 ## Where the work stands
 
-- The series is `repo-uconsole/sys-kernel/uconsole-pi-kernel/patches/uconsole-7.3/` of the builder (`kernel/README.md`). It
+- The series is `repo-uconsole/sys-kernel/uconsole-pi-kernel/patches/uconsole-7.3/` of the builder ([Kernel guide](../kernel.md)). It
   applies to rpi-7.3.y `e4d5c8fdad5e`, Linux 7.3.1 (2026-11-08). Patch 0006 moves the panels to
   the panel API of 7.3. Its C files build with clang
   (a check with clang). The package built with the cross gcc in
@@ -169,7 +169,7 @@ uConsole with a CM5.
 
 ## Next
 
-1. The builder and `@uconsole-full`: `notes/unidev-builder.md`, "Next".
+1. The builder and `@uconsole-full`: [unidev-builder.md](unidev-builder.md), "Next".
 2. Boot it on the uConsole with the current Debian, before any image:
    copy `/boot/` of the package (in the builder, or unpacked
    from its binary package) to `/boot/firmware/uconsole/` of the
@@ -189,9 +189,9 @@ uConsole with a CM5.
   module), `portage/binrepos/cm4.conf`, a builder of its own with its
   own volume of packages, `/cm4` on the binhost
   (`README.md` of the builder, "Files of Portage"). The kernel has its
-  fragment already (`kernel/uconsole-cm4.config`).
+  fragment already (`uconsole-cm4.config`).
 
-- One service of build on the host architecture: `notes/unidev-builder.md`.
+- One service of build on the host architecture: [unidev-builder.md](unidev-builder.md).
 - `BINHOST` is `HOST` in the image unless `.env` sets it.
 - `en_US.UTF-8`; `savedconfig` of `linux-firmware`; `jemalloc` for 16K
   pages; the modules with two kernels; the turned panel; a check on the

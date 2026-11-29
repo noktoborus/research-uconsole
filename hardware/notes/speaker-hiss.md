@@ -7,7 +7,7 @@ Why do the speakers hiss when the battery is low, and how to stop it?
 ## What is reported
 
 - Owners of the HackerGadgets 21700 board hear noise from the speakers
-  below 50 % (`sources/forum/t23216.md`, post 21). vileer of
+  below 50 % (`t23216.md`, post 21). vileer of
   HackerGadgets: "That's the issue with the CM5" (post 22).
 - One owner heard it at 80-90 %; a weak spring of the cell holder was
   named as a cause (same file, posts 59, 61).
@@ -25,7 +25,7 @@ Why do the speakers hiss when the battery is low, and how to stop it?
 Not checked on the device.
 
 The sound path, from
-`docs/clockworkpi/clockwork_Mainboard_V3.14_V5_Schematic.pdf`:
+`clockwork_Mainboard_V3.14_V5_Schematic.pdf`:
 
 - The module gives the sound as PWM, AUD_PWM0 and AUD_PWM1.
 - U401, NC7WZ16, buffers the PWM. Its supply, pin 5, is AUD_3V3.
@@ -35,7 +35,7 @@ The sound path, from
   same sheet). ALDO1 is a linear regulator; its input ALDOIN is IPS,
   the battery behind the power path.
 - The overlay sets ALDO1 to 3.3 V, name `audio-vdd`
-  (`clockwork-uconsole-linux/sources/kernel/dts/clockworkpi-uconsole-cm5-overlay.dts`).
+  (`clockworkpi-uconsole-cm5-overlay.dts`).
 
 The swing of the PWM out of U401 is its supply. Noise on AUD_3V3 goes
 into the sound as it is.
@@ -61,7 +61,7 @@ What fits it:
 ## How to check it
 
 1. **Lower ALDO1 while it hisses.** Register 28H sets ALDO1: 0.7 V +
-   0.1 V a step, bits 4-0 (`docs/x-powers/axp228-v1.1.pdf`, REG 28H).
+   0.1 V a step, bits 4-0 (`axp228-v1.1.pdf`, REG 28H).
    `-f` is needed: the driver holds the address.
 
    ```sh

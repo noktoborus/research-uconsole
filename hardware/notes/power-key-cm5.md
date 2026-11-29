@@ -9,10 +9,10 @@ green LED goes dim; the console stays on (seen by the user). Why?
 ## The power key
 
 - The power key is the key PEK of the AXP228. It is not the power key
-  of the CM5 (`linux/notes/suspend-cm5.md` of clockwork-uconsole-linux).
+  of the CM5 ([suspend-cm5.md](../../linux/notes/suspend-cm5.md) of clockwork-uconsole-linux).
 - A press longer than OFFLEVEL turns off every output of the AXP228 but
   LDO1. Linux takes no part in it. OFFLEVEL is 6 s by default
-  (`docs/x-powers/text/axp228-v1.1.txt`, part "Power Off").
+  ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.txt), part "Power Off").
 - REG 36H, default 5DH: bit 3 turns on this power off; bits 1-0 set
   the time (01: 6 s); bit 2 starts the AXP228 again after it (1: yes)
   (the same file, "REG 36H:PEK Parameter Set").
@@ -48,7 +48,7 @@ green LED goes dim; the console stays on (seen by the user). Why?
 
 ## The press kinds of the PEK
 
-From the AXP228 datasheet (`docs/x-powers/text/axp228-v1.1.txt`):
+From the AXP228 datasheet ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.txt)):
 
 - "AXP228 can automatically identify the four status (Long-press,
   Short-press, Key Down, Key Up)" (part "Power Enable Key (PEK)").
@@ -63,11 +63,11 @@ From the AXP228 datasheet (`docs/x-powers/text/axp228-v1.1.txt`):
   enabled by REG 44H bits 6, 5. The driver `axp20x-pek` takes these
   two (`PEK_DBR`, `PEK_DBF`).
 - Read on 2026-10-24, a CM4 with the kernel 7.1.4 of Rex
-  (`sources/device/axp228-2026-10-24.txt`): REG 42H `00` (the short and
+  ([axp228-2026-10-24.txt](../sources/device/axp228-2026-10-24.txt)): REG 42H `00` (the short and
   long press interrupts masked: no driver asks for them), REG 44H `60`
   (the edges on).
 - The patches 0013-0016 of the kernel of the image take the short and
-  long press interrupts (`linux/notes/power-key-lid.md` of
+  long press interrupts ([power-key-lid.md](../../linux/notes/power-key-lid.md) of
   clockwork-uconsole-linux).
 
 ## The supply of the CM5
@@ -80,15 +80,15 @@ From the AXP228 datasheet (`docs/x-powers/text/axp228-v1.1.txt`):
 - The power off of the AXP228 does not take the battery off IPSOUT.
 - The battery board has a power switch of its own. "Desolder R14 and
   connect a push-lock switch to J6. The battery will be turned on when
-  the switch is locked" (`sources/forum/t20019_1.md`, item 3;
+  the switch is locked" (`t20019_1.md`, item 3;
   [battery-21700.md](battery-21700.md)). So R14 keeps the battery on;
   the AXP228 does not drive that switch.
-- HackerGadgets publishes no schematic (`docs/hackergadgets/README.md`).
+- HackerGadgets publishes no schematic ([README.md](../docs/hackergadgets/README.md)).
 
 ## What owners report
 
 - After the crash at 3 %: "The hardware is not totally shut down
-  though. I need to remove the batteries" (`sources/forum/t23476.md`,
+  though. I need to remove the batteries" (`t23476.md`,
   post 12).
 - Owners wait for the cells to run out, or add a switch on J6, or "remove
   R120 and bridge CM5 test pins" (the same file, posts 26-30). Which
@@ -126,7 +126,7 @@ the AXP22x keeps the board on.
 REG 36H read on 2026-10-24, on a CM4 with the kernel 7.1.4 of Rex:
 `5b`: power on 1 s, long press 1.5 s, the hardware power off on, no
 start again after it, OFFLEVEL 10 s
-(`sources/device/axp228-2026-10-24.txt`). Not read on the CM5.
+([axp228-2026-10-24.txt](../sources/device/axp228-2026-10-24.txt)). Not read on the CM5.
 
 ## Ways out
 
@@ -137,7 +137,7 @@ start again after it, OFFLEVEL 10 s
 - `poweroff`, with the long press kept for a hang. Whether `poweroff`
   turns the console fully off with this board is not known.
   `POWER_OFF_ON_HALT=1` in the EEPROM of the CM5 is given on the forum
-  (`sources/forum/t23216.md`, line 723).
+  (`t23216.md`, line 723).
 
 ## Open questions
 

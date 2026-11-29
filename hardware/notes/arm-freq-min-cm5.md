@@ -41,7 +41,7 @@ Reports for the CM5 in a uConsole:
 | TobiasLeininger, 2025-01-13 | above 600; above about 1000 | boots only with more than 600; the screen works only with more than about 1000 | `t13235_646.md` |
 | Wander_Menezes, 2026-07-18 | `arm_freq=1200`, `arm_freq_min=600` | his conservative profile | `t22300_49.md` |
 | paragonnov, 2025-03-25 | default | cpufreq gives 1500000 to 2400000 kHz | `t15612_29.md` |
-| this uConsole, 2026-10-19 | `arm_freq_min=500` in `[pi5]` | boots | `clockwork-uconsole-linux/files/boot/config.txt` |
+| this uConsole, 2026-10-19 | `arm_freq_min=500` in `[pi5]` | boots | October 2026 boot configuration (file missing) |
 
 On a CM4 the range is other: Bill_P runs `arm_freq_min=200` with
 `over_voltage_min=-5`, stable, with little gain for the battery

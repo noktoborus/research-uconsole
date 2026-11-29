@@ -4,9 +4,9 @@
 
 What timeout has the watchdog of the CM5, what does it do when it fires,
 and can the bootloader in the EEPROM start it or make it power off?
-Read on 2026-11-16 in the kernel 7.3.1 (rpi-7.3.y, `kernel/linux.git`)
+Read on 2026-11-16 in the kernel 7.3.1 (rpi-7.3.y, the Linux source clone)
 and in the release notes of the bootloader of the 2712
-(`docs/raspberrypi/rpi-eeprom-2712-release-notes.md` of the hardware).
+(`rpi-eeprom-2712-release-notes.md` of the hardware).
 
 ## The device and the driver
 
@@ -45,7 +45,7 @@ and in the release notes of the bootloader of the 2712
 - With `POWER_OFF_ON_HALT=1` (the default on the CM5, release notes "Set
   POWER_OFF_ON_HALT defaults"), the bootloader turns the PMIC of the CM5
   off on a halt. The AXP228 of the uConsole keeps the board on
-  (`notes/power-key-cm5.md` of the hardware).
+  ([power-key-cm5.md](../../hardware/notes/power-key-cm5.md) of the hardware).
 
 ## The bootloader
 

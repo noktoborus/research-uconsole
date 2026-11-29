@@ -1,4 +1,4 @@
-# clockwork-uconsole
+# uConsole hardware research
 
 Notes on the hardware of a ClockworkPi uConsole. The device: mainboard
 v3.14 rev 5, a Raspberry Pi CM5 Lite (a CM4 before) on the HackerGadgets
@@ -7,16 +7,38 @@ kernel 6.12.
 
 ## Contents
 
+- [Evidence](#evidence)
 - [Problems](#problems)
 - [Tools](#tools)
 - [Reference material](#reference-material)
+
+## Evidence
+
+### MIPI0 on the ClockworkPi adapter
+
+![Crop of the J4 expansion connector on the uConsole mainboard](notes/img/mainboard-v5-j4-expansion.png)
+
+The J4 crop shows the camera lanes on the ClockworkPi path. The
+HackerGadgets adapter routes MIPI0 to the connector marked CSI1.
+[Display routing](notes/display-cm5.md#the-second-dsi)
+
+### End of the CM5 discharge
+
+| Sample | Time (UTC) | Battery voltage |
+|---|---|---|
+| Last sample with battery data | 16:41:58 | 3.100 V at 1.94 A |
+| AXP228 stops responding | 16:41:59 | No reading |
+
+The run delivered 9067 mAh and 33.3 Wh. The CM5 kept running for about
+three minutes after the battery readings stopped.
+[Discharge measurements](notes/discharge-cm5.md)
 
 ## Problems
 
 | problem | state | note |
 |---|---|---|
-| BMP580 and DS3231 do not work on the CM5 | cause found, fix in clockwork-uconsole-linux; result on the device not reported | [notes/sensors-cm5.md](notes/sensors-cm5.md) |
-| The panel is DSI-2 on the CM5, not DSI-1 | explained, outputs set in clockwork-uconsole-linux | [notes/display-cm5.md](notes/display-cm5.md) |
+| BMP580 and DS3231 do not work on the CM5 | bus identified; result of the fix on the device unreported | [notes/sensors-cm5.md](notes/sensors-cm5.md) |
+| The panel is DSI-2 on the CM5, not DSI-1 | device tree alias identified | [notes/display-cm5.md](notes/display-cm5.md) |
 | Where the second DSI goes | answered | [notes/display-cm5.md](notes/display-cm5.md#the-second-dsi) |
 | `rp1_adc` shows 56 °C | normal | [notes/temperature-cm5.md](notes/temperature-cm5.md) |
 | The gauge of the AXP228 shows a wrong charge; calibrate mode fails | full discharge logged; calibration runs on the charge | [notes/battery-gauge.md](notes/battery-gauge.md) |

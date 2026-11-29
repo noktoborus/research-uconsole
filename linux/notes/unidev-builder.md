@@ -18,7 +18,7 @@ aarch64 under qemu only when a build needs it. It replaces
    Decided 2026-10-30.
 2. A service of compose `binfmt` registers qemu, once per start:
    `docker.io/tonistiigi/binfmt` pinned by its digest, `privileged`,
-   `--install all` (`notes/binfmt.md`). `all` skips what the host runs
+   `--install all` ([binfmt.md](binfmt.md)). `all` skips what the host runs
    natively, so it does no harm on a host arm64. `unidev-builder-cm5`
    has `depends_on: binfmt` with `service_completed_successfully`; that
    gives the order only, since `binfmt` always exits with 0. Changed
@@ -367,7 +367,7 @@ On 2026-10-31, on the tree `20261031T0045` (`out/logs/20261031T0045/`):
   yet: the full image has no sources, and the root of each image has no
   free space (`resize2fs -M`); the card grows it.
 - The image boots on the uConsole; `poweroff` turns the board off with
-  the patches `0007`, `0008` of the kernel (`notes/axp-poweroff.md`).
+  the patches `0007`, `0008` of the kernel ([axp-poweroff.md](axp-poweroff.md)).
 - Written since, not run in a container: the tree of `gentoo/portage`
   (decision 28), ccache and sccache from the first build of the host,
   the packages of the host on the volume, the tools of the image in the
@@ -437,7 +437,7 @@ on the host amd64 (the container `fdf282c6eee1`, telnet
 
 1. `make image`: the full image (`130-full-img`). Then `make builder`
    (the Dockerfile changed), `make build` and `make image` again.
-2. The poweroff of the AXP228 is fixed (`notes/axp-poweroff.md`, patches
+2. The poweroff of the AXP228 is fixed ([axp-poweroff.md](axp-poweroff.md), patches
    `0007`, `0008`). The kernel keeps its version (one device, no
    release); its ebuild has the new sum of `files/`.
 3. The packages of the host in the image of the builder (BDEPEND,

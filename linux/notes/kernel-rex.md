@@ -7,7 +7,7 @@ rpi-6.12.y and rpi-7.1.y, and what would porting them take?
 
 ## Branches
 
-Read on 2026-10-19 (`kernel/linux.git`, `sources/kernel/compare/`).
+Read on 2026-10-19 (the Linux source clone, `sources/kernel/compare/`).
 
 | branch | tip | version | state of Raspberry Pi |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Raspberry Pi rebuilt its rpi-7.1.y after Rex took it: the merge base is
 the upstream tag "Linux 7.1.4". 708 of the 714 have the subject of a
 commit of Raspberry Pi; they are its own patches in older copies. Rex's
 own work is 6 commits on 7.1 and 10 on 6.12
-(`sources/kernel/compare/rex-7.1-own.tsv`, `rex-6.12-own.tsv`; patches in
+([rex-7.1-own.tsv](../sources/kernel/compare/rex-7.1-own.tsv), `rex-6.12-own.tsv`; patches in
 `repo-uconsole/sys-kernel/uconsole-pi-kernel/patches/` of the builder).
 
 | change | 6.12 | 7.1 |

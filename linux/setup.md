@@ -17,10 +17,10 @@ what boots, `@uconsole-full` it and the rest.
 | `dev-util/sccache-portage-sandbox` | the directories of sccache and its rule of the sandbox |
 | `sys-power/axp22x-soft-battery` | the module `axp22x_soft_battery` (the battery by a model of the device tree), `/etc/modprobe.d/axp22x-soft-battery.conf` (blacklist of `axp20x_battery`), `/boot/overlays/axp22x-soft-battery.dtbo`; not yet tried on the device; its source is axp22x-soft-battery |
 | `sys-power/axp22x-soft-battery-daemon` | `/usr/bin/axp22x-soft-battery` (the learning of the cells, `gen-dts`, `import`), its service and preset; not yet tried on the device |
-| `media-video/raspberry-pi-wireplumber-hdmi` | the rule of udev `90-raspberry-pi-wireplumber-hdmi.rules`: on a hotplug of DRM, `/usr/libexec/raspberry-pi-wireplumber-hdmi-udev` starts the oneshot user unit `raspberry-pi-wireplumber-hdmi.service` in the manager of each user; it asks WirePlumber (`ReserveDevice1`) to make again each `vc4hdmi` card whose profiles do not fit the display in (no HDMI profile, or another ELD), so the HDMI output comes (`notes/hdmi-audio-hotplug.md`); tried on the CM5 |
+| `media-video/raspberry-pi-wireplumber-hdmi` | the rule of udev `90-raspberry-pi-wireplumber-hdmi.rules`: on a hotplug of DRM, `/usr/libexec/raspberry-pi-wireplumber-hdmi-udev` starts the oneshot user unit `raspberry-pi-wireplumber-hdmi.service` in the manager of each user; it asks WirePlumber (`ReserveDevice1`) to make again each `vc4hdmi` card whose profiles do not fit the display in (no HDMI profile, or another ELD), so the HDMI output comes ([hdmi-audio-hotplug.md](notes/hdmi-audio-hotplug.md)); tried on the CM5 |
 
-The panel and its output, the battery: `notes/display-cm5.md` of the hardware,
-`notes/custom-battery.md`.
+The panel and its output, the battery: [display-cm5.md](../hardware/notes/display-cm5.md) of the hardware,
+[custom-battery.md](notes/custom-battery.md).
 
 ## Restore after a new install
 

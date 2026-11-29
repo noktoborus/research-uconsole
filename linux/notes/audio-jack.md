@@ -24,7 +24,7 @@ From the Raspberry Pi OS of Rex on the NVMe of the uConsole, read on
 - `config.txt` of both images sets `gpio=10=ip,np`; GPIO11 is not set
   there.
 - GPIO10 and GPIO11 are known from these scripts only: the notes of the
-  hardware (`notes/speaker-hiss.md` of the hardware) name the
+  hardware ([speaker-hiss.md](../../hardware/notes/speaker-hiss.md) of the hardware) name the
   amplifiers U403, U404 (AW8110) but not their pins.
 
 On the Gentoo image GPIO11 is driven by nothing: the headphones do not

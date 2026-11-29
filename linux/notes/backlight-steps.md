@@ -27,11 +27,11 @@ have more, and what does `ocp8178_bl_table` do?
 - With 32 steps, step and code are the same, and the table is not
   needed.
 - The same table is in the driver of yota9
-  (`sources/yota9-uconsole-cm5/dkms/ocp8178_bl.c`, line 125).
+  (`ocp8178_bl.c`, line 125).
 - More than 32 steps needs PWM on the pin CTRL instead of EasyScale.
   The pin is GPIO9 of the RP1 (`backlight-control-gpios = <&rp1_gpio 9 0>`,
-  `sources/kernel/dts/clockworkpi-uconsole-cm5-overlay.dts`). GPIO9 has
-  no PWM block, only PIO (`docs/raspberrypi/text/rp1-peripherals.txt` of the hardware,
+  `clockworkpi-uconsole-cm5-overlay.dts`). GPIO9 has
+  no PWM block, only PIO ([rp1-peripherals.txt](../../hardware/docs/raspberrypi/text/rp1-peripherals.txt) of the hardware,
   line 766).
 - The step of the device tree is a step, not a code:
   `default-brightness = <5>` (`clockworkpi-uconsole-cm5-overlay.dts`).

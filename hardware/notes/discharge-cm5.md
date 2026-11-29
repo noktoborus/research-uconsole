@@ -90,7 +90,7 @@ dtparam=energy_full_design_uwh=33309000
   with E0:E1 9066 mAh from `config.txt` (9067000 µAh), near the end of
   a charge at 529 mA: E2:E3 12984 mAh, 143 % of E0:E1; E5 100 %, E4
   97 %, B9 99 %; B8 = e0, the learning of capacity on, not running
-  (`sources/device/axp228-2026-11-08.txt`). E5 stops at 100 %; E2:E3
+  ([axp228-2026-11-08.txt](../sources/device/axp228-2026-11-08.txt)). E5 stops at 100 %; E2:E3
   does not.
 
 ## How it died
@@ -101,7 +101,7 @@ dtparam=energy_full_design_uwh=33309000
 - The CM5 ran on: samples went on for 3 min 12 s, until the recording
   was stopped, with the CPU busy, EXT5V at 4.92 V, and its own rails
   normal (`pmic_rails`). The network worked.
-- By `docs/clockworkpi/clockwork_Mainboard_V3.14_V5_Schematic.pdf`:
+- By `clockwork_Mainboard_V3.14_V5_Schematic.pdf`:
   - the panel takes DISP_3V3 from ALDO2 and DISP_1V8 from DCDC3;
   - the USB power switch U502 (TPS2553) is enabled by `3V3`, from
     DLDO2..4;

@@ -16,7 +16,7 @@ forums advise?
 - `/battery@0` is made by the overlay of the device:
   `clockworkpi-uconsole-cm4`, `-cm5`, and the others. Their default is
   6700000 µAh, 24790000 µWh, "2x3350mAh * 3.7v"
-  (`sources/kernel/dts/clockworkpi-uconsole-cm5-overlay.dts`).
+  (`clockworkpi-uconsole-cm5-overlay.dts`).
   So the line of `clockworkpi-custom-battery` comes after the line of the
   overlay of the device, in the same section.
 - It does not change `voltage-min-design-microvolt`: 3.3 V in the overlay
@@ -29,12 +29,12 @@ dtoverlay=clockworkpi-custom-battery,charge_full_design_uah=11200000,energy_full
 
 ## What the driver does with them
 
-From `sources/yota9-uconsole-cm5/dkms/axp20x_battery.c`:
+From `axp20x_battery.c`:
 
 - `charge_full_design_uah` / 1456 goes into E0:E1 of the PMIC, with bit 7
   of E0, "valid", set. It happens on each probe of the driver, that is,
   on each boot. On the device of 2026-10-24 E0:E1 is 0x11f9 = 6700000 /
-  1456 (`sources/device/axp228-2026-10-24.txt` of the hardware).
+  1456 ([axp228-2026-10-24.txt](../../hardware/sources/device/axp228-2026-10-24.txt) of the hardware).
 - `energy_full_design_uwh` does not reach the PMIC. The driver reports it
   as `energy_full_design` and `energy_full`, and works out `energy_now`
   from it and the percent; upower shows that.
@@ -44,7 +44,7 @@ So:
 - The value is the capacity the gauge counts in. The percent by the
   coulomb meter (E5) is worked out from it.
 - A boot writes it over what the calibrate mode learned in E0:E1
-  (`notes/battery-gauge.md` of the hardware).
+  ([battery-gauge.md](../../hardware/notes/battery-gauge.md) of the hardware).
 
 ## How to work them out
 
@@ -95,10 +95,10 @@ Posts in `sources/forum/` of the hardware unless named here.
 
 - Rex: the capacity is set in the overlay of the device; change it with
   `clockworkpi-custom-battery`, one line in config.txt
-  (`sources/forum/t19796_4.md`).
+  (`t19796_4.md`).
 - The same formula as above: cells × mAh × 1000, then × the nominal
   voltage (Wander_Menezes, `t23476.md` post 23; jing.io,
-  `sources/web/jing-uconsole-battery-overlay.html`, with 3.6 V and a
+  `jing-uconsole-battery-overlay.html`, with 3.6 V and a
   note to check 3.6 against 3.7 in the datasheet).
 - Values given on the forum, with their basis:
 

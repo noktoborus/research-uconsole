@@ -8,7 +8,7 @@ boots from NVMe. Why?
 
 ## What the bootloader sees
 
-From `sources/device/vclog-sd-gpt-2026-10-26.txt`:
+From [vclog-sd-gpt-2026-10-26.txt](../sources/device/vclog-sd-gpt-2026-10-26.txt):
 
 - The card answers: 4 bit, 50 MHz.
 - The protective MBR (`type: 0xee`) and the GPT header are read. The
@@ -20,7 +20,7 @@ From `sources/device/vclog-sd-gpt-2026-10-26.txt`:
 
 ## What is on the card
 
-From `sources/device/sfdisk-sd-gpt-2026-10-26.txt`, the primary GPT
+From [sfdisk-sd-gpt-2026-10-26.txt](../sources/device/sfdisk-sd-gpt-2026-10-26.txt), the primary GPT
 header (LBA 1) against the header of the image file:
 
 | field | offset | card | image |
@@ -42,9 +42,9 @@ header (LBA 1) against the header of the image file:
 - rpi-imager writes no GPT. Before the write it zeroes the first and the
   last MB of the card, on Windows after `diskpart clean`; it holds the
   first block of the image and writes it last
-  (`sources/github/rpi-imager-downloadthread.cpp`). It reads the GPT
+  (`rpi-imager-downloadthread.cpp`). It reads the GPT
   only to find the FAT partition for its customisation
-  (`sources/github/rpi-imager-devicewrapper.cpp`).
+  (`rpi-imager-devicewrapper.cpp`).
 - So Windows, most likely, rewrites the GPT after the write: the image is
   smaller than the card, the backup header is not at the end of the
   disk. Not proven: a write from Linux was not tried.

@@ -9,7 +9,7 @@ Why does the gauge count 1120 mAh when `config.txt` says
 
 - Line 35 of `config.txt` is 100 characters long:
   `dtoverlay=clockworkpi-custom-battery,energy_full_design_uwh=40320000,charge_full_design_uah=11200000`
-  (`sources/device/config-line-2026-10-24.txt`).
+  ([config-line-2026-10-24.txt](../sources/device/config-line-2026-10-24.txt)).
 - The firmware reads only the first 99 of them. `vclog -m` shows
   `dtparam: charge_full_design_uah=1120000`: the last `0` is gone. No
   warning is given (same file).
@@ -21,7 +21,7 @@ Why does the gauge count 1120 mAh when `config.txt` says
   percent then grows ten times too fast.
 - The firmware: bootloader `1accd665`, built 2026-09-25, in the EEPROM
   since 2026-09-29; the running firmware is the one embedded in it
-  (`sources/device/config-line-2026-10-24.txt`). On a CM5 the parser of
+  ([config-line-2026-10-24.txt](../sources/device/config-line-2026-10-24.txt)). On a CM5 the parser of
   `config.txt` is in the EEPROM, not in `/boot/firmware`.
 
 ## The limit

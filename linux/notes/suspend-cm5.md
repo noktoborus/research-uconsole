@@ -84,7 +84,7 @@ The user ran these tests on 2026-11-28 on CM5 Lite, kernel
   says RP1 Ethernet cannot be armed for system wake. The Pi 5
   power button uses a BCM2712 GPIO.
 - The CM5 native button input is `TP42` (`PWR_BUT`), with ground
-  at `TP46`. See `notes/power-key-cm5.md` of the hardware for the
+  at `TP46`. See [power-key-cm5.md](../../hardware/notes/power-key-cm5.md) of the hardware for the
   board routes and the proposed test. The uConsole under test has
   no button on that input.
 

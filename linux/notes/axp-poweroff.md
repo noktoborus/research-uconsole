@@ -13,7 +13,7 @@ goes off (seen by the user, 2026-10-31).
   `axp20x`); the CM5 has a PMIC of its own. The LED goes off only when
   the AXP228 turns its outputs off: its power-off bit, bit 7 of the
   register `0x32` (`axp20x_power_off`, `drivers/mfd/axp20x.c` of the
-  branch `uconsole-7.3` of `kernel/linux.git`).
+  branch `uconsole-7.3` of the Linux source clone).
 - How the kernel powers off (`kernel/reboot.c` of `uconsole-7.3`, the
   same in `rex/rpi-6.12.y`):
   - `axp20x_device_probe` registers `axp20x_power_off` with
@@ -39,7 +39,7 @@ goes off (seen by the user, 2026-10-31).
   loaded`, the PMIC at `rp1:i2c@70000/i2c-3`. It has no script in
   `/usr/lib/systemd/system-shutdown/`; `rpi-eeprom-config` sets no
   `POWER_OFF_ON_HALT` (the default of the CM5 is 1,
-  `sources/github/rpi-eeprom-firmware-2712-release-notes.md`).
+  `rpi-eeprom-firmware-2712-release-notes.md`).
 - Rex has no code of his own for the power-off. His patch
   `rex-6.12/0006` (`rex-7.1/0003`) sets only bit 7 of `0x32` and keeps
   the bit of CHGLED; 7.3 has the same change
@@ -54,9 +54,9 @@ goes off (seen by the user, 2026-10-31).
   has `CONFIG_MFD_AXP20X=y`, `CONFIG_MFD_AXP20X_I2C=y`; `rex/rpi-7.1.y`
   and `uconsole-7.3` have `=m`. `CONFIG_I2C_GPIO=m` in all three.
 - Our overlay `clockworkpi-uconsole-cm5` makes the bus of the AXP228 an
-  `i2c-gpio` on GPIO0/1 (`sources/kernel/dts/clockworkpi-uconsole-cm5-overlay.dts`,
+  `i2c-gpio` on GPIO0/1 (`clockworkpi-uconsole-cm5-overlay.dts`,
   the patch `uconsole-7.3/0004` muxes them as GPIO for the strict pinmux
-  of 7.3, `notes/kernel-cm5-6.18.md`).
+  of 7.3, [kernel-cm5-6.18.md](kernel-cm5-6.18.md)).
 - The drivers are modules in `uconsole-7.3` (`CONFIG_MFD_AXP20X=m`,
   `CONFIG_MFD_AXP20X_I2C=m`, `CONFIG_I2C_GPIO=m`, `bcm2712_defconfig`):
   udev loads them at the boot, on the base and on the full image alike.

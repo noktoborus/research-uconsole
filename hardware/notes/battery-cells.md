@@ -11,12 +11,12 @@ come from the forum: Rex (the maker of the images), vileer (HackerGadgets)
 and owners. The table says who.
 
 Datasheets of the cells: `hardware/cells/<vendor>/`, index in
-[hardware/cells/README.md](../docs/cells/README.md).
+[Cell datasheet index](../docs/cells/README.md).
 
 ## Stock ClockworkPi board, two 18650 cells
 
 Limits: holder for Φ18 ± 0.5 mm, 65-69 mm long, from the ClockworkPi page
-as quoted in `sources/forum/t9157.md` post 9 and `t14288.md` post 2. Cells
+as quoted in `t9157.md` post 9 and `t14288.md` post 2. Cells
 in parallel (`t14526.md` post 22).
 
 | cell | who | file |
@@ -39,11 +39,11 @@ over 69 mm (`t9157.md` post 18).
 ## HackerGadgets NVMe board, dual 18650 holder
 
 The same 18650 cells as the stock board. The shop page names no cell
-(`sources/hackergadgets/nvme.json`).
+(`nvme.json`).
 
 ## HackerGadgets NVMe board, dual 21700 holder
 
-Limits from the shop page (`sources/hackergadgets/nvme.json`): button top
+Limits from the shop page (`nvme.json`): button top
 or flat top, no protection board, at most 73.5 mm; Nitecore NL2155HP
 (75.3 mm) does not fit. Cells in parallel (`t23476.md` post 7). The board
 has no temperature sensor (vileer, `t23216_page2.md` post 109).
@@ -79,11 +79,11 @@ An owner names a PH 2.0 plug (`t21374.md` post 7).
 | Lishen 9858102 10000 mAh, 3.8 V | owners; 3.8 V cells give about 7000 mAh before the cut off; one copy gave 34.5 Wh | `t21374.md` posts 16, 44, 46, 73 |
 | 805082 4500 mAh, one pack | owner: fails within a minute | `t21374.md` post 74 |
 
-HackerGadgets itself now advises 21700 over LiPo (`sources/hackergadgets/nvme.json`).
+HackerGadgets itself now advises 21700 over LiPo (`nvme.json`).
 
 ## Values from the datasheets
 
-From the files of `hardware/cells/` (index: `hardware/cells/README.md`). A
+From the files of `hardware/cells/` (index: [README.md](../docs/cells/README.md)). A
 dash: the source does not say. "Used" means an owner runs the cell;
 "plan" means an owner only meant to buy it.
 
@@ -131,7 +131,7 @@ source), the Lishen 9858102 pack (no datasheet).
 
 What matters for the uConsole:
 
-- Current. HackerGadgets asks for 5 A (`sources/hackergadgets/nvme.json`);
+- Current. HackerGadgets asks for 5 A (`nvme.json`);
   two cells in parallel share it. Every cell here gives that alone.
 - Size. 18650: 65-69 mm (stock holder); 21700: at most 73.5 mm, no
   protection board (HackerGadgets). Every 21700 here fits.

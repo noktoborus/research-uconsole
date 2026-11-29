@@ -4,7 +4,7 @@
 
 Is the power save of the Wi-Fi of the CM5 on, who sets it, and what
 turns it off? Why does `iw reg set` not change the region? Read on
-2026-11-16 in the kernel 7.3.1 (rpi-7.3.y, `kernel/linux.git`), with what
+2026-11-16 in the kernel 7.3.1 (rpi-7.3.y, the Linux source clone), with what
 the user read on the uConsole the same day.
 
 ## The chip and the tools

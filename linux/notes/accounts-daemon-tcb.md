@@ -8,7 +8,7 @@ accounts-daemon[850]: Unable to open /etc/tcb: No such file or directory
 
 Read from the sources of AccountsService, commit `88e3de5` of master
 (`sources/accountsservice/`), and the ebuild of Gentoo
-(`sources/github/gentoo-accountsservice-26.27.3.ebuild`). Not tried on
+(`gentoo-accountsservice-26.27.3.ebuild`). Not tried on
 the device.
 
 ## Cause

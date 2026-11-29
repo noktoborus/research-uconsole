@@ -1,6 +1,6 @@
 # rpi-6.18.y to rpi-7.3.y, the parts of the CM5
 
-Made on 2026-10-19 from `kernel/linux.git` (`notes/kernel-cm5-7.x.md`),
+Made on 2026-10-19 from the Linux source clone ([kernel-cm5-7.x.md](../../../../notes/kernel-cm5-7.x.md)),
 as `../rpi-6.12-to-6.18/`: subjects of the commits in `rpi/rpi-7.3.y` and
 not in `rpi/rpi-6.18.y` that touch the paths, minus subjects of
 `rpi/rpi-6.18.y` since 2025-06-01. The paths are those of

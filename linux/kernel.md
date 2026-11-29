@@ -1,8 +1,8 @@
 # Kernel
 
 The kernel of the uConsole: Raspberry Pi rpi-7.3.y with the patches it
-needs (`notes/gentoo-image.md`, `notes/kernel-rex.md`,
-`notes/kernel-cm5-6.18.md`, `notes/kernel-cm5-7.x.md`).
+needs ([gentoo-image.md](notes/gentoo-image.md), [kernel-rex.md](notes/kernel-rex.md),
+[kernel-cm5-6.18.md](notes/kernel-cm5-6.18.md), [kernel-cm5-7.x.md](notes/kernel-cm5-7.x.md)).
 
 ## Files
 
@@ -16,9 +16,9 @@ needs (`notes/gentoo-image.md`, `notes/kernel-rex.md`,
 | `files/<release>/modules-load-ntsync.conf` | `/usr/lib/modules-load.d/ntsync.conf`: loads `ntsync` at boot; `/dev/ntsync` has no alias that would load it |
 | `files/7.3.1/patches/` | the 7.3.1 series, on rpi-7.3.y `e4d5c8fdad5e` (7.3.1, 2026-11-06); see below |
 | `files/7.3.6/patches/` | the 7.3.6 series on rpi-7.3.y `85ff281d5380`, with AXP228 wake setup logging |
-| `files/patches/rex-7.1/` | the 6 own commits of Rex on rpi-7.1.y, `git format-patch -1` each, in the order of `sources/kernel/compare/rex-7.1-own.tsv`. 0001-0004 are the uConsole; 0005 OpenVPN; 0006 M5Stack Cardputer Zero |
+| `files/patches/rex-7.1/` | the 6 own commits of Rex on rpi-7.1.y, `git format-patch -1` each, in the order of [rex-7.1-own.tsv](sources/kernel/compare/rex-7.1-own.tsv). 0001-0004 are the uConsole; 0005 OpenVPN; 0006 M5Stack Cardputer Zero |
 | `files/patches/rex-6.12/` | the 10 own commits of Rex on rpi-6.12.y, `git format-patch rpi/rpi-6.12.y..rex/rpi-6.12.y --no-merges` |
-| [linux.git](../../../archive/linux.git) | bare partial clone; branch `uconsole-7.3` holds the series. See "The clone" |
+| the Linux source clone | bare partial clone; branch `uconsole-7.3` holds the series. See "The clone" |
 
 ## The series `files/7.3.1/patches/`
 
@@ -32,10 +32,10 @@ needs (`notes/gentoo-image.md`, `notes/kernel-rex.md`,
 | 0004 | new | overlay `clockworkpi-uconsole-cm5`: GPIO0/1 muxed as GPIO, for strict pinmux of RP1 |
 | 0005 | new | defconfigs: no `CONFIG_VIDEO_V4L2_LOOPBACK` (Gentoo has `media-video/v4l2loopback`) |
 | 0006 | new | panels `cwd686`, `cwu50`: the panel API of 7.3. `drm_panel_init()` is gone, `devm_drm_panel_alloc()` sets the panel up; `of_drm_get_panel_orientation()` is `drm_of_get_panel_orientation()` of `<drm/drm_of.h>` |
-| 0007 | new | `axp20x`: a PMIC with `system-power-controller` takes its power-off handler at `SYS_OFF_PRIO_DEFAULT + 1`; the watchdog of the BCM2712 takes `SYS_OFF_PRIO_DEFAULT` first on 7.3 (`notes/axp-poweroff.md`) |
+| 0007 | new | `axp20x`: a PMIC with `system-power-controller` takes its power-off handler at `SYS_OFF_PRIO_DEFAULT + 1`; the watchdog of the BCM2712 takes `SYS_OFF_PRIO_DEFAULT` first on 7.3 ([axp-poweroff.md](notes/axp-poweroff.md)) |
 | 0008 | new | overlay `clockworkpi-uconsole-cm5`: `system-power-controller` on the AXP228 |
-| 0009 | new | overlay `clockworkpi-uconsole-cm5`: the sound card `uConsole`, the amplifier on GPIO11 and the headphone jack on GPIO10 (`notes/audio-jack.md`) |
-| 0010 | new | `axp20x_battery`: the watchdog of the silence of the AXP22x. It polls register 0x00 every `axp_wd_ms` (10 s), and every `axp_wd_retry_ms` (1 s) after a fail; `axp_wd_fails` (6) fails in a row call `hw_protection_trigger()`. It logs each fail; `axp20x_battery.axp_wd_log_fails=0` logs only the power off; `axp_wd_ms=0` turns it off. Built in `7.3.1-uconsole-cm5`. Seen on the device on 2026-11-08: the AXP went silent at the end of a discharge; the kernel logged `AXP silence watchdog: no answer, 1 of 6: -6` about 6.5 s after the first failed read of axp-log, then 2 and 3 of 6, 1 s apart; axp-log itself powered the system off at its 10th failed read, before the 6th of the kernel, so the power off by `hw_protection_trigger()` is not seen yet (`tools/axp-log/dump/20261108T162835Z-d0f849ba.jsonl.gz` of the hardware, records `kmsg` and `event`). To go when the module `uconsole_soft_battery` takes its place (`/workspace/uconsole-soft-battery`, decision D4) |
+| 0009 | new | overlay `clockworkpi-uconsole-cm5`: the sound card `uConsole`, the amplifier on GPIO11 and the headphone jack on GPIO10 ([audio-jack.md](notes/audio-jack.md)) |
+| 0010 | new | `axp20x_battery`: the watchdog of the silence of the AXP22x. It polls register 0x00 every `axp_wd_ms` (10 s), and every `axp_wd_retry_ms` (1 s) after a fail; `axp_wd_fails` (6) fails in a row call `hw_protection_trigger()`. It logs each fail; `axp20x_battery.axp_wd_log_fails=0` logs only the power off; `axp_wd_ms=0` turns it off. Built in `7.3.1-uconsole-cm5`. Seen on the device on 2026-11-08: the AXP went silent at the end of a discharge; the kernel logged `AXP silence watchdog: no answer, 1 of 6: -6` about 6.5 s after the first failed read of axp-log, then 2 and 3 of 6, 1 s apart; axp-log itself powered the system off at its 10th failed read, before the 6th of the kernel, so the power off by `hw_protection_trigger()` is not seen yet ([20261108T162835Z-d0f849ba.jsonl.gz](../hardware/tools/axp-log/dump/20261108T162835Z-d0f849ba.jsonl.gz) of the hardware, records `kmsg` and `event`). To go when the module `uconsole_soft_battery` takes its place (`uconsole-soft-battery`, decision D4) |
 | 0011 | new | overlay `clockworkpi-uconsole-cm5`: a node `iio-hwmon` for the five channels of the ADC of the AXP228, hwmon `axp_hwmon`: `temp1` the PMIC, `in1` the battery, `curr1` charge, `curr2` discharge, `in2` TS. In this overlay: it exports no `axp_adc`, and the firmware does not resolve the label from another overlay. Checked on the device on 2026-11-08 as an overlay of its own in place of this one, the same `.dtbo` |
 | 0012 | new | `axp20x_adc`: the IIO device takes the name of its MFD cell (`axp22x-adc`). The name came from `platform_get_device_id()`, NULL when the device tree matched the device (the node `adc` of the overlay): the IIO device had no file `name`. Not built yet |
 | 0013 | new | `axp20x`: the cell of the key of the AXP22x has its short and long press interrupts, `PEK_SHORT` and `PEK_LONG` (IRQ18, IRQ19; AXP228 datasheet, 9.1 and REG 42H) |

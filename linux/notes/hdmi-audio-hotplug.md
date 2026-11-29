@@ -12,18 +12,18 @@ why, and what fixes it?
 1. vc4-hdmi does not open its PCM while the display is not HDMI. With no
    display there is no EDID, so `display->is_hdmi` is false, and
    `vc4_hdmi_audio_startup()` returns `-ENOTSUPP`
-   (`sources/kernel/code/vc4_hdmi.c`, `vc4_hdmi_audio_can_stream()`).
+   (`vc4_hdmi.c`, `vc4_hdmi_audio_can_stream()`).
    The cards `vc4hdmi0` and `vc4hdmi1` are there all the time; only the
    open fails.
 2. PipeWire (ACP, the code of PulseAudio) probes the profiles of a card
    once, when the card is added. The open of `hdmi-stereo` fails, so the
-   profile is dropped (`sources/github/alsa-ucm-conf-issue442-comments.json`,
+   profile is dropped (`alsa-ucm-conf-issue442-comments.json`,
    perexg: "PW tries to enumerate all devices when started";
-   `sources/web/pipewire-issue5347.json`).
+   `pipewire-issue5347.json`).
 3. On a plug the kernel sets the control `HDMI Jack` and sends an event.
-   It does so after it reads the EDID (`sources/kernel/code/vc4_hdmi.c`,
+   It does so after it reads the EDID (`vc4_hdmi.c`,
    `snd_soc_card_jack_new(... "HDMI Jack" ...)`;
-   `sources/github/firmware-issue2037-comments.json`, 6by9). PipeWire
+   `firmware-issue2037-comments.json`, 6by9). PipeWire
    does not act on it: the profile and its path, with the jack, were
    dropped at the probe, so no code watches the jack and no node comes
    (see below).
@@ -36,10 +36,10 @@ PipeWire hears udev, but a plug gives it nothing to act on:
 
 - the card `vc4hdmiN` is there from the boot; a plug adds no card;
 - the event of a plug is of `drm`, on the card of the GPU
-  (`sources/device/hdmi-audio-2026-11-13.txt`); the monitor of PipeWire
+  ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)); the monitor of PipeWire
   listens to the subsystem `sound` only
   (`udev_monitor_filter_add_match_subsystem_devtype(..., "sound", NULL)`,
-  `sources/pipewire/alsa-udev.c`); a plug sends no event of `sound`;
+  `alsa-udev.c`); a plug sends no event of `sound`;
 - even a `change` of `sound` does not probe a card that is already there:
   `process_card()` adds a card only if it is not yet emitted; it is
   probed again only after `remove`;
@@ -51,20 +51,20 @@ restart. The probe runs only when the card is added; the profiles it
 finds are not dropped after it. So `hdmi-stereo`, its path and its jack
 stay. Then a plug or an unplug only changes the state of the port:
 `report_jack_state()` sets the port available or not, and the profile
-with it (`sources/pipewire/acp.c`); the device sends `EnumProfile`
-again (`sources/pipewire/alsa-acp-device.c`, `card_profile_available()`);
+with it (`acp.c`); the device sends `EnumProfile`
+again (`alsa-acp-device.c`, `card_profile_available()`);
 WirePlumber chooses the profile again
-(`sources/wireplumber/select-profile.lua`). The PCM is opened only when
+(`select-profile.lua`). The PCM is opened only when
 the node runs, with the display in. This lasts until the card is added
 again with no display: a boot, a restart of WirePlumber, or a
 `RequestRelease` with no display. Seen on the CM5
-(`sources/device/hdmi-audio-2026-11-13.txt`) and in PipeWire issue 5347
+([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)) and in PipeWire issue 5347
 ("subsequent hotplug/unplug events work perfectly",
-`sources/web/pipewire-issue5347.json`).
+`pipewire-issue5347.json`).
 
 ## On the uConsole
 
-From `sources/device/hdmi-audio-2026-11-13.txt` (the CM5):
+From [hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt) (the CM5):
 
 - the control `HDMI Jack` is there: the kernel has the jack;
 - `alsactl monitor` shows an event of `HDMI Jack` on `hw:1` at a plug and
@@ -81,18 +81,18 @@ From `sources/device/hdmi-audio-2026-11-13.txt` (the CM5):
 - PipeWire is the daemon of the graph: nodes, ports, links, and the
   buffers that run on them. On its start it loads modules with
   factories of objects and does nothing more
-  (`sources/wireplumber/understanding_session_management.rst`).
+  (`understanding_session_management.rst`).
 - WirePlumber is the session manager, a client of PipeWire. It loads the
   monitors, finds the devices, chooses the profile, the route and the
   default output, links the streams to the outputs, and keeps the state
   in `~/.local/state/wireplumber` (the same file).
 - The monitor of ALSA runs in WirePlumber: `SpaDevice("api.alsa.enum.udev")`;
   a card is a `SpaDevice()` there; its nodes are made in PipeWire by
-  `Node("adapter")` (`sources/wireplumber/alsa.lua`). ACP, and so the
+  `Node("adapter")` (`alsa.lua`). ACP, and so the
   probe of the profiles, runs in the process of WirePlumber.
 - `wireplumber.service` and `pipewire-pulse.service` have
-  `BindsTo=pipewire.service` (`sources/wireplumber/wireplumber.service.in`,
-  `sources/pipewire/pipewire-pulse.service.in`): a restart of PipeWire
+  `BindsTo=pipewire.service` (`wireplumber.service.in`,
+  `pipewire-pulse.service.in`): a restart of PipeWire
   restarts them too.
 
 A restart of WirePlumber while sound plays, by the design (not tried
@@ -102,7 +102,7 @@ linked to nothing, so a pause. The new WirePlumber finds the cards again,
 probes them again, makes the nodes, sets the default output and the
 volume from its state, and links the streams again. Bluetooth takes
 longer: the transport is taken again. Tried on the CM5: the HDMI node
-comes back after it (`sources/device/hdmi-audio-2026-11-13.txt`).
+comes back after it ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)).
 
 A restart of PipeWire, by the design (not tried): each client loses its
 socket, `pipewire-pulse` and WirePlumber restart too, each stream is
@@ -121,10 +121,10 @@ it up and takes it again on request:
 
 - for each card WirePlumber owns `org.freedesktop.ReserveDevice1.AudioN`
   on the bus of the user, with the priority -20
-  (`sources/wireplumber/alsa.lua`, `applyDefaultDeviceProperties()`,
+  (`alsa.lua`, `applyDefaultDeviceProperties()`,
   `prepareDevice()`; only with the feature `monitor.alsa.reserve-device`);
 - `RequestRelease(i priority)` on it: below -20 it is refused; else the
-  signal `release-requested` (`sources/wireplumber/reserve-device.c`);
+  signal `release-requested` (`reserve-device.c`);
 - `release-requested`: `store_managed_object(id, nil)` drops the device of
   the card with its nodes, then `release` gives up the name
   (`alsa.lua`);
@@ -143,7 +143,7 @@ busctl --user call org.freedesktop.ReserveDevice1.Audio1 \
 
 This is the way JACK takes a card from PulseAudio or PipeWire.
 
-Tried on the CM5 (`sources/device/hdmi-audio-2026-11-13.txt`):
+Tried on the CM5 ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)):
 
 - WirePlumber holds `Audio0` to `Audio3`;
 - on a boot with a USB sound card the cards were renumbered: card 0 the
@@ -161,15 +161,15 @@ The number of the card is never fixed: take it from the event of
 The call on the HDMI card, after a plug that follows a boot with no
 display, brings `Built-in Audio Digital Stereo (HDMI)`, and the music
 on the speakers goes on with no pause
-(`sources/device/hdmi-audio-2026-11-13.txt`). The package that does it
+([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)). The package that does it
 on each plug is in "Decision".
 
 `busctl --user list | grep ReserveDevice1` shows the names.
 
 Which users: each WirePlumber holds `AudioN` only for a card it may open:
 `check_access()` wants read and write on `/dev/snd/controlCN` and
-`pcmCN*` (`sources/pipewire/alsa-udev.c`). The user of the active seat
-has them by the ACL of `uaccess` (`sources/udev/73-seat-late.rules.in`);
+`pcmCN*` (`alsa-udev.c`). The user of the active seat
+has them by the ACL of `uaccess` (`73-seat-late.rules.in`);
 a member of the group `audio` has them always, so his WirePlumber holds
 the card even when his seat is not active (the group of `/dev/snd` is
 not checked on the device). So the call goes to the bus of each user;
@@ -182,11 +182,11 @@ display in, the output comes; with none, the next plug calls again.
 
 | where | what | state |
 |---|---|---|
-| PipeWire issue 5347 (`sources/web/pipewire-issue5347.json`) | the same on a CM5 and a Pi 4/5, kernel 6.18.34, PipeWire 1.4.2; the cause as above; asks PipeWire to probe again on a jack event | open, no fix (2026-11-13) |
+| PipeWire issue 5347 (`pipewire-issue5347.json`) | the same on a CM5 and a Pi 4/5, kernel 6.18.34, PipeWire 1.4.2; the cause as above; asks PipeWire to probe again on a jack event | open, no fix (2026-11-13) |
 | raspberrypi/firmware issue 2037 (`sources/github/firmware-issue2037*.json`) | the same in GNOME on Ubuntu and on Raspberry Pi OS; 6by9 shows the kernel reports the jack; a patch of vc4 lets the PCM open and prepare with no display, its author says it works well | open; the patch is not in any kernel |
 | alsa-ucm-conf issue 442 (`sources/github/alsa-ucm-conf-issue442*.json`) | the same on a Qualcomm SoC; perexg: some drivers return an error instead of a dummy device, the probe of PipeWire is static | closed with no fix |
 | forum.raspberrypi.com t=343523 | a Pi 4: picture but no sound after a plug; a restart of PulseAudio helps | |
-| forum.clockworkpi.com t/11158 (`sources/forum/t11158.md`) | uConsole: HDMI sound only when booted with the display; `hdmi_force_hotplug=1` does not help | |
+| forum.clockworkpi.com t/11158 (`t11158.md`) | uConsole: HDMI sound only when booted with the display; `hdmi_force_hotplug=1` does not help | |
 | forum.raspberrypi.com t=368491, t=370301 | a Pi 5 with a projector; `vc4.force_hotplug=1`, `video=HDMI-A-1:D` | for the picture; not for the sound |
 
 The thread of forum.clockworkpi.com is kept. The pages of
@@ -196,21 +196,21 @@ forums.raspberrypi.com are not: the site sends 403 to a script
 ## What is done upstream
 
 - The kernel: the jack of vc4 HDMI, by David Turner, was merged to
-  drm-misc-next on 2025-03-25 (`sources/web/lkml-vc4-hdmi-jack-v4-merged.html`).
+  drm-misc-next on 2025-03-25 (`lkml-vc4-hdmi-jack-v4-merged.html`).
   In mainline it is commit `2f9d51740cc3`, first in 6.16. The rpi-6.12.y
   branch has it too. The kernel 7.3 of the uConsole has it.
-- PipeWire 1.1 (commit `0cfe57f3`, 2024-03, `sources/pipewire/0cfe57f3.diff`,
-  `sources/pipewire/hdmi-output-0.conf`) knows the jack named `HDMI`
+- PipeWire 1.1 (commit `0cfe57f3`, 2024-03, `0cfe57f3.diff`,
+  `hdmi-output-0.conf`) knows the jack named `HDMI`
   without `,pcm=N` in the paths of HDMI, so it sees `HDMI Jack` of vc4.
 - PipeWire master, merge requests 2922, 2924, 3039, 3072 (July to
   October 2026): a profile that fails the probe is hidden, not dropped,
   and the HDMI profiles are checked again when the ELD changes
-  (`sources/web/pipewire-mr2922.json`, `sources/web/pipewire-2a7bd1ae.diff`).
+  (`pipewire-mr2922.json`, `pipewire-2a7bd1ae.diff`).
   Not in a release up to 1.6.11. For vc4 it does not help, by a reading
   of the code: the check runs on a change event of the ELD control and
   reads `/proc/asound/cardN/eld#*`; those files are of HDA only, and
   `hdmi-codec` of ASoC sends no change event of its ELD
-  (`sources/kernel/code/hdmi-codec.c`). Not tried.
+  (`hdmi-codec.c`). Not tried.
 
 ## Why PipeWire has no fix
 
@@ -225,7 +225,7 @@ What the developers said:
   major refactor", as the code takes the profiles as made before the card
   is linked and never removed. Nothing was done after 2019. ACP of
   PipeWire is this code.
-- PipeWire merge request 2922 (`sources/web/pipewire-mr2922-discussions.json`,
+- PipeWire merge request 2922 (`pipewire-mr2922-discussions.json`,
   July 2026). wtaymans asked if the PCM must be opened to read the ELD.
   arun: the first probe opens the PCM; "Once that is done, we don't want
   to reprobe". julian took the ELD from `/proc`, then (merge request
@@ -260,15 +260,15 @@ supported by its channels.
 |---|---|---|
 | `systemctl --user restart wireplumber` by hand | works (tried) | by hand; the streams stop for a moment |
 | a service of the user: on `HDMI Jack` on, with no node of its card, restart WirePlumber | works with no root; no udev rule to reach the session of the user | a workaround; a restart breaks the streams for a moment; put off to `plans` |
-| a rule of udev on `drm` `change`, a script restarts WirePlumber of the user | the advice of the forums | runs as root; a restart breaks all the streams. The forums say the event may come before the state of the connector; on vc4 the jack and the EDID are set before DRM sends it (`sources/kernel/code/vc4_hdmi.c`) |
-| a process of each user that waits for events: `alsactl monitor` (the control `HDMI Jack`) or `udevadm monitor --udev --subsystem-match=drm` | no root; both seen on the device (`sources/device/hdmi-audio-2026-11-13.txt`) | a process for each user all the time; replaced by the rule of udev of the package |
+| a rule of udev on `drm` `change`, a script restarts WirePlumber of the user | the advice of the forums | runs as root; a restart breaks all the streams. The forums say the event may come before the state of the connector; on vc4 the jack and the EDID are set before DRM sends it (`vc4_hdmi.c`) |
+| a process of each user that waits for events: `alsactl monitor` (the control `HDMI Jack`) or `udevadm monitor --udev --subsystem-match=drm` | no root; both seen on the device ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)) | a process for each user all the time; replaced by the rule of udev of the package |
 | a rule of udev whose `RUN` calls `busctl` on the bus of each user as that user (`setpriv --reuid`) | no unit | a change of the user in the sandbox of udevd, not tried; replaced by `systemctl --user --machine=USER@` |
-| `ENV{SYSTEMD_USER_WANTS}` in the rule | the way of systemd to start a unit from udev | does not act on a `change`, only when a device first becomes active (`sources/systemd/systemd.device.xml`) |
+| `ENV{SYSTEMD_USER_WANTS}` in the rule | the way of systemd to start a unit from udev | does not act on a `change`, only when a device first becomes active (`systemd.device.xml`) |
 | the patch of vc4 of firmware issue 2037: open the PCM with no display (see below) | the cause at the kernel; then the jack does the rest | not taken upstream; gaps in it; not in the series, by the word of the user |
 | `vc4.force_hotplug=1`, `video=HDMI-A-1:D`, `hdmi_force_hotplug=1` | | dropped: the events of a plug of the display are lost (the word of the user, 2026-11-13); no EDID at the boot, `is_hdmi` stays false; it breaks the modes |
 | a patch of ACP: on a jack event, probe the hidden profiles of the card again (as merge request 2922 does on the ELD) | the right fix; a user patch of Gentoo | to be written; the request of PipeWire issue 5347 |
 | `RequestRelease` of `org.freedesktop.ReserveDevice1.AudioN` on the bus of the user: WirePlumber drops the card and makes it again | no root; one card only; tried: the HDMI node comes, the speakers play on | a workaround; the number of the card must be found each time; used: `media-video/raspberry-pi-wireplumber-hdmi` |
-| udev events `remove` then `change` for the card of HDMI only (`udevadm trigger`, a service of root) | PipeWire adds the card again and probes it (`alsa-udev.c` of 1.6.11, `process_card()`); the other cards go on | not tried; `change`, not `add`: `SOUND_INITIALIZED` comes only on `change` (`sources/udev/78-sound-card.rules`); systemd, alsa-restore, `uaccess` do not act on `card*` (`sources/udev/`); put off to `plans` |
+| udev events `remove` then `change` for the card of HDMI only (`udevadm trigger`, a service of root) | PipeWire adds the card again and probes it (`alsa-udev.c` of 1.6.11, `process_card()`); the other cards go on | not tried; `change`, not `add`: `SOUND_INITIALIZED` comes only on `change` (`78-sound-card.rules`); systemd, alsa-restore, `uaccess` do not act on `card*` (`sources/udev/`); put off to `plans` |
 | a static ALSA node (`api.alsa.pcm.sink`, `hw:vc4hdmi0`) in the configuration, past ACP | no probe to fail | not tried; no jack, no ELD; an output with nowhere to play |
 | PulseAudio in place of PipeWire | | dropped: only PipeWire is used (the word of the user, 2026-11-13); its probe is the same, once |
 
@@ -282,28 +282,28 @@ What was found for it:
   for `controlC*` or `pcmC*`. The driver, the card and `/dev/snd/*` stay.
 - PipeWire takes `add` and `change` the same (`process_card()`,
   `ACTION_CHANGE`), and `remove` drops the card
-  (`sources/pipewire/alsa-udev.c`). It drops an event with no
+  (`alsa-udev.c`). It drops an event with no
   `SOUND_INITIALIZED` (`get_card_nr()`).
 - `SOUND_INITIALIZED` is set only on `change` of `card*`; at a real plug
   the `add` of `controlCN` writes that `change`
-  (`sources/udev/78-sound-card.rules`). So `remove` then `add` leaves the
+  (`78-sound-card.rules`). So `remove` then `add` leaves the
   card with no `SOUND_INITIALIZED`: PipeWire drops the `add`, and the
   card is gone from PipeWire up to the next `change`. Only `remove`
   then `change` works.
 - On `remove` udevd reads the database first, so the event has
   `SOUND_INITIALIZED`; then it deletes the database and the tags of the
   card. The card has no node in `/dev`
-  (`sources/udev/udev-event.c`, `event_execute_rules_on_remove()`).
+  (`udev-event.c`, `event_execute_rules_on_remove()`).
   Between `remove` and `change` the card has no database.
 - Others do not act on `card*`: systemd tags `controlC*` only
-  (`sources/udev/99-systemd.rules.in`); alsa-restore runs on `add` of
-  `controlC*` only (`sources/udev/90-alsa-restore.rules.in`); `uaccess`
-  is for a device with a node (`sources/udev/73-seat-late.rules.in`).
-  `sources/pipewire/90-pipewire-alsa.rules` sets the same properties
+  (`99-systemd.rules.in`); alsa-restore runs on `add` of
+  `controlC*` only (`90-alsa-restore.rules.in`); `uaccess`
+  is for a device with a node (`73-seat-late.rules.in`).
+  `90-pipewire-alsa.rules` sets the same properties
   again on `change`.
 - Each WirePlumber that runs (of each user) makes the card again.
 - PipeWire also watches `/dev/snd` by inotify: `IN_ATTRIB` on
-  `controlCN` runs `check_access()` (`sources/pipewire/alsa-udev.c`). An
+  `controlCN` runs `check_access()` (`alsa-udev.c`). An
   ACL taken from the user and given back drops the card and adds it
   again, with no udev. Not tried.
 
@@ -312,9 +312,9 @@ WirePlumber, of the same name, not yet gone; a pause is safer.
 
 ## The patch of vc4 of firmware issue 2037
 
-The file is `sources/github/firmware-issue2037-vc4-audio-without-sink.patch`.
+The file is `firmware-issue2037-vc4-audio-without-sink.patch`.
 It has a subject but no author and no date. It applies to the
-`vc4_hdmi.c` of rpi 7.3 (`sources/kernel/code/vc4_hdmi.c`): each place it
+`vc4_hdmi.c` of rpi 7.3 (`vc4_hdmi.c`): each place it
 changes is there once. It is not in the series of the kernel (the word of
 the user, 2026-11-13).
 
@@ -382,15 +382,15 @@ channels, rates, bits. With no audio block of CEA-861 in the EDID (DVI,
 or a display with no sound) the ELD is empty.
 
 On vc4 the ELD is the ALSA control `ELD`, iface PCM, 128 bytes
-(`sources/kernel/code/hdmi-codec.c`). It sends no event when it changes:
+(`hdmi-codec.c`). It sends no event when it changes:
 `hdmi-codec.c` has no `snd_ctl_notify()`. Read it by
 `amixer -c N cget iface=PCM,name=ELD`, N the card of `vc4hdmi0`. On the
 CM5 it is full when the unit of the package runs after a plug: the
 script reads the names `XG27ACS` and `Rokid Max` from it
-(`sources/device/hdmi-audio-2026-11-13.txt`).
+([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)).
 
 The ELD of a Dell U2718Q on a Pi, from 6by9
-(`sources/github/firmware-issue2037-comments.json`), read by hand:
+(`firmware-issue2037-comments.json`), read by hand:
 
 ```
 10 00 08 00   ELD version 2, the base block 32 bytes
@@ -441,7 +441,7 @@ The builder takes `arm64` only (`etc/portage/make.conf/cm5.conf`), and
 
 ### What ACP of 1.6.11 does with HDMI
 
-From `sources/pipewire/alsa-mixer.c` and `sources/pipewire/acp.c` (1.6.11):
+From `alsa-mixer.c` and `acp.c` (1.6.11):
 
 - `pa_alsa_profile_set_probe()` opens the PCM of each mapping
   (`mapping_open_pcm()`); a failure sets `p->supported = false`;
@@ -455,12 +455,12 @@ From `sources/pipewire/alsa-mixer.c` and `sources/pipewire/acp.c` (1.6.11):
 So with no display ACP does not watch `HDMI Jack` at all: the event of a
 plug reaches no code.
 
-`sources/pipewire/acp.h` has `ACP_PROFILE_HIDDEN`, and
-`sources/pipewire/alsa-acp-device.c` skips a hidden profile in
+`acp.h` has `ACP_PROFILE_HIDDEN`, and
+`alsa-acp-device.c` skips a hidden profile in
 `EnumProfile`. The event `profile_available` makes the device send
 `EnumProfile` again (`card_profile_available()`). WirePlumber 0.5 chooses
 a profile again on `device-params-changed` of `EnumProfile`
-(`sources/wireplumber/select-profile.lua`).
+(`select-profile.lua`).
 
 ### The change
 
@@ -495,7 +495,7 @@ form for PipeWire issue 5347.
 What can break:
 
 - the ELD may not be ready at the jack event: the kernel reports the
-  jack after it reads the EDID (`sources/kernel/code/vc4_hdmi.c`), so it
+  jack after it reads the EDID (`vc4_hdmi.c`), so it
   should be; if not, a retry by a timer;
 - the profile is marked supported with no open of the PCM: the formats
   and rates are learned only when the node opens it;
@@ -533,22 +533,22 @@ How the package works:
 
 - a rule of udev on `change` of `drm` with `HOTPLUG=1` runs
   `/usr/libexec/raspberry-pi-wireplumber-hdmi-udev` as root. A user gets
-  the event with no root too (`sources/device/hdmi-audio-2026-11-13.txt`),
+  the event with no root too ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)),
   but a rule needs no process that waits. There are no rules of udev of
   a user: udevd reads the directories of the system only
-  (`sources/systemd/udev.xml`, "Rules Files");
+  (`udev.xml`, "Rules Files");
 - `SYSTEMD_USER_WANTS` is not used: systemd acts on it only when a
   device first becomes active, not on a `change`
-  (`sources/systemd/systemd.device.xml`);
+  (`systemd.device.xml`);
 - the script of root, for each user whose manager runs
   (`/run/user/UID/systemd/private`), runs
   `systemctl --user --machine=USER@ --no-block start
   raspberry-pi-wireplumber-hdmi.service`. A connection to the manager of
   a user from root is the way of systemd (`--machine=user@.host`,
-  `sources/systemd/user-system-options.xml`); no change of the user by
+  `user-system-options.xml`); no change of the user by
   `setpriv`, and `--no-block` keeps the work out of `RUN`, which may run
   only short tasks and has its processes killed after the event
-  (`sources/systemd/udev.xml`);
+  (`udev.xml`);
 - the user unit is a oneshot with no `[Install]` and no preset; its
   script, in Python, looks at each `vc4hdmi` card with `HDMI Jack` on,
   reads its ELD (`amixer ... cget iface=PCM,name=ELD`) and the profiles
@@ -568,24 +568,24 @@ How the package works:
 - why the ELD: the profiles fit the display of the probe. A card probed
   with a receiver of 7.1 keeps `output:hdmi-surround71`; with a display
   of two channels the ELD limits `hw_params` to 2 channels
-  (`sources/kernel/code/pcm_drm_eld.c`), and the profile WirePlumber
+  (`pcm_drm_eld.c`), and the profile WirePlumber
   takes does not open. A card probed with a display with sound keeps
   `output:hdmi-stereo` for a DVI display, whose PCM does not open
-  (`is_hdmi`, `sources/kernel/code/vc4_hdmi.c`). ACP of 1.6 does not see
+  (`is_hdmi`, `vc4_hdmi.c`). ACP of 1.6 does not see
   a change of the ELD of vc4: its control sends no event
-  (`sources/kernel/code/hdmi-codec.c`). Not seen on the device;
+  (`hdmi-codec.c`). Not seen on the device;
 - the profile is checked, not the node: after an unplug WirePlumber may
   set the profile `off`, so there is no node while the HDMI profile is
   still there, and WirePlumber turns it on by the jack. On the CM5 the
   card made again with a display has `output:hdmi-stereo`, a card with
   no display has `off` and `pro-audio` only, and `api.alsa.card` is a
-  number (`sources/device/hdmi-audio-2026-11-13.txt`); the script
+  number ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)); the script
   compares it as text, should it become a string;
 - a card with no display is not made again: it keeps its profile, so
   after the first plug the next plugs of the same display need no call;
 - no wait after the event: vc4 sets the jack and the EDID before DRM
-  sends the event (`sources/kernel/code/vc4_hdmi.c`);
-- tried on the CM5 on 2026-11-14 (`sources/device/hdmi-audio-2026-11-13.txt`):
+  sends the event (`vc4_hdmi.c`);
+- tried on the CM5 on 2026-11-14 ([hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)):
   the unit runs on each plug and unplug, so the rule and
   `systemctl --user --machine=USER@` work from udevd; the ELD is full
   when it runs (`XG27ACS`, `Rokid Max`); a new display makes the card
@@ -595,7 +595,7 @@ How the package works:
 - on an unplug of the display the player (the browser) pauses, and on
   resume the sound comes from the speakers; the same on an unplug of
   the headphones, a card the package does not touch (the user,
-  2026-11-14, `sources/device/hdmi-audio-2026-11-13.txt`). So
+  2026-11-14, [hdmi-audio-2026-11-13.txt](../sources/device/hdmi-audio-2026-11-13.txt)). So
   WirePlumber moves the stream to the speakers, and the pause is of the
   player, as when the card of the speakers was made again; the package
   does nothing on an unplug ("no display");

@@ -17,7 +17,7 @@ org.sigxcpu.Feedback: Process org.sigxcpu.Feedback received signal 6`.
 - The ebuild of GURU does not compile it. It does not inherit
   `gnome2-utils` and has no `gnome2_schemas_update`; `pkg_postinst` and
   `pkg_postrm` only call `udev_reload`
-  (`sources/github/guru-feedbackd-0.8.9.ebuild`, lines 7, 81-91).
+  (`guru-feedbackd-0.8.9.ebuild`, lines 7, 81-91).
 - So the schema is missing after any install of feedbackd, until some
   other package compiles the schemas.
 - The image of the builder compiles all the schemas at step 5

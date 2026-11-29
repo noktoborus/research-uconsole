@@ -15,7 +15,7 @@ battery is not low. Why does the PMIC go silent?
 
 ## The event of 2026-11-18
 
-From `sources/device/journal-2026-11-18.txt`, local time (UTC+3: the run
+From [journal-2026-11-18.txt](../sources/device/journal-2026-11-18.txt), local time (UTC+3: the run
 started at 1794978353, 05:05:53 UTC, and lasted 4623 s, to 09:22:56):
 
 | time | what |
@@ -45,7 +45,7 @@ started at 1794978353, 05:05:53 UTC, and lasted 4623 s, to 09:22:56):
 - The flag of the firmware is on the 5 V input of the module, the
   `CM_VBAT` of the mainboard. This is how Raspberry Pi describes it; the
   CM5 datasheet here does not name the flag or its level
-  (`docs/raspberrypi/text/cm5-datasheet.txt`). `CM_VBAT` comes from
+  ([cm5-datasheet.txt](../docs/raspberrypi/text/cm5-datasheet.txt)). `CM_VBAT` comes from
   `SYS_5V`, made by the boost
   U102 (TPS61178) from IPSOUT; its EN is SYS_3V3, from DCDC1
   ([discharge-cm5.md](discharge-cm5.md), part "How it died").

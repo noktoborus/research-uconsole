@@ -15,8 +15,8 @@ The patch 0010 is not needed then. (D1, D2, D3)
 
 Read for it: the patch 0010, `axp20x_battery.c` of the branch
 `uconsole-7.3`, `uconsole/linux/notes/custom-battery.md`,
-`notes/axp-poweroff.md`, `uconsole/hardware/notes/battery-gauge.md`,
-`notes/discharge-cm5.md`.
+[axp-poweroff.md](../../linux/notes/axp-poweroff.md), `uconsole/hardware/notes/battery-gauge.md`,
+[discharge-cm5.md](discharge-cm5.md).
 
 Why it can work: the cells gave 9067 mAh down to the silence of the AXP
 (3.10 V at 1.9 A); the gauge of the AXP is wrong (5 % for 2.5 h; its
@@ -93,7 +93,7 @@ ends.
 - By D12 the proposal to hold the level at 1 % or more during the
   learning goes: it is a workaround of upower in the module. The program
   that starts the learning turns off the action of upower instead.
-- The user: make the repository `/workspace/uconsole-battery` and keep
+- The user: make the repository `uconsole-battery` and keep
   the decisions, the plan and the discussion there.
 
 ### The model at boot and a module built in
@@ -165,7 +165,7 @@ The user asked for this question in more detail. The answer:
   3.10 V at 1.9 A in the run of 2026-11-08. So the charge out at the end
   depends on the load: more current, more sag (I × R), an earlier end.
 - R from that run: the AXP gives OCV 4133 mV at 4028 mV and 1436 mA, and
-  3287 mV at 3147 mV and 1907 mA (`hardware/notes/discharge-cm5.md`):
+  3287 mV at 3147 mV and 1907 mA ([discharge-cm5.md](discharge-cm5.md)):
   about 73 mOhm both times. It is the estimate of the AXP (its RDC), not a
   measure of ours.
 - At the end of that run OCV was about 3.10 + 1.907 × 0.073 = 3.24 V.
@@ -190,7 +190,7 @@ The user asked for this question in more detail. The answer:
   measures the error of A at the load of use. B or C later, if those
   numbers ask for it.
 - The cause of the silence at 3.10 V is a guess (IPSOUT too low for the
-  LDOs, `hardware/notes/discharge-cm5.md`); at another load the voltage
+  LDOs, [discharge-cm5.md](discharge-cm5.md)); at another load the voltage
   of the silence may differ too.
 
 ### How to get OCV
@@ -224,7 +224,7 @@ The user asked for this question in more detail. The answer:
 - Answered: yes.
   - In the run of 2026-11-08 the cells reached 3.2 V under load at 8577
     mAh out, 490 mAh (5 %) before the silence at 3.10 V
-    (`hardware/notes/discharge-cm5.md`). So 3.2 V is a margin: with no
+    ([discharge-cm5.md](discharge-cm5.md)). So 3.2 V is a margin: with no
     model 0 % comes before the silence, not after it.
   - If the silence comes when the voltage of the cells falls under a
     level (a guess: IPSOUT too low for the LDOs), an end by the voltage
@@ -403,7 +403,7 @@ Ways:
   characters, a line of `config.txt` up to 98).
 - The user: rename the repository too; the package of the program is
   `-tools`, not `-save`. (D26) The repository moved from
-  `/workspace/uconsole-battery` to `/workspace/uconsole-soft-battery`.
+  `uconsole-battery` to `uconsole-soft-battery`.
   The entries above keep the old names as they were said.
 
 ### Why a service
@@ -472,7 +472,7 @@ What binds it:
   change with no new version is seen. `uconsole-pi-desktop` takes all
   from `files/`.
 - The builder builds from repo-uconsole as mounted in its container; it
-  does not see `/workspace/uconsole-soft-battery`.
+  does not see `uconsole-soft-battery`.
 - This repository has no remote: it is not published.
 
 Ways:
@@ -575,7 +575,7 @@ makes the mean model (D29).
 - The name of a run: `runs/<seq>-<date>.env`. The order is by `seq`, a
   number the program counts up, not by the date: the RTC of the CM5 keeps
   the time only with a battery of its own, found and bought apart
-  (`hardware/notes/rtc-battery-cm5.md`); with none, the clock is wrong at
+  ([rtc-battery-cm5.md](rtc-battery-cm5.md)); with none, the clock is wrong at
   a boot with no network.
 - Which runs make the mean:
   - the last N. Two runs differ by about 3 % with the load ("What 0 %
@@ -610,7 +610,7 @@ makes the mean model (D29).
   the run is kept and before the forced power off. The work is reading
   some files of 500 B and writing two; milliseconds. In the run of
   2026-11-08 the CM5 ran 3 min past the silence
-  (`hardware/notes/discharge-cm5.md`).
+  ([discharge-cm5.md](discharge-cm5.md)).
 - Another way: at boot. The rule of D13 runs the program by
   `IMPORT{program}="/usr/bin/uconsole-soft-battery model"`, which prints
   the mean of `runs/` as `KEY=value`; no `model.env`.
@@ -675,7 +675,7 @@ https://www.raspberrypi.com/documentation/computers/config_txt.html, on
   filter behind it.
 
 A test on the device, before the way is taken. `vclog -m` shows what
-the firmware read (`hardware/notes/config-line-length.md` used it);
+the firmware read ([config-line-length.md](config-line-length.md) used it);
 `vcgencmd get_config` shows a value the firmware took. `disable_splash`
 only hides the rainbow square at the start, so it is safe to test with.
 
@@ -729,12 +729,12 @@ Read: two logs of `axp-log`, both to the silence of the AXP, one sample
 a second:
 
 - [cm5-discarge.jsonl.gz](../tools/axp-log/dump/cm5-discarge.jsonl.gz), 2026-10-24, the run of
-  `hardware/notes/discharge-cm5.md`: mean 1602 mA;
+  [discharge-cm5.md](discharge-cm5.md): mean 1602 mA;
 - [cm5-performance-discharge.log.gz](../tools/axp-log/dump/cm5-performance-discharge.log.gz),
   2026-10-25, a heavier load: mean 2354 mA. No note tells of this run
   yet; what was run is not written down.
 
-Made by `tools/log-r-noise-slope.py` and `tools/log-r-table.py` of this
+Made by `log-r-noise-slope.py` and `log-r-table.py` of this
 repository. The voltage and the current are those of the battery in
 sysfs (`bat_voltage_uv`, `bat_current_ua`).
 
@@ -795,7 +795,7 @@ What follows:
 The user put a third log into this repository:
 `20261108T162835Z-d0f849ba.jsonl` (UTF-8). It is moved to the other logs:
 [20261108T162835Z-d0f849ba.jsonl.gz](../tools/axp-log/dump/20261108T162835Z-d0f849ba.jsonl.gz), with a line
-in the index `hardware/tools/axp-log/dump/README.md`. What it is, from its records:
+in the index [README.md](../tools/axp-log/dump/README.md). What it is, from its records:
 
 - 2026-11-08, 16:28 to 20:43 UTC; the CM5, our kernel
   `7.3.1-uconsole-cm5`; `charge_full_design` 9067000 in the device tree.
@@ -862,7 +862,7 @@ What it adds:
 - Answered: neither, as planned.
   - Not from the AXP: its RDC (BA:BB) is a value of its gauge
     (`module.axp`); its unit is not known
-    (`hardware/notes/battery-gauge.md`); the regmap gives it from the
+    ([battery-gauge.md](battery-gauge.md)); the regmap gives it from the
     cache.
   - Learned by the module in each run, from what the AXP measures: the
     voltage and the current of the ADC at steps of the current. The run
@@ -1092,7 +1092,7 @@ desk `uconsole-soft-battery-work` of showcase.
   place of the whole curve: near the top, 92-98 % left. But the voltage
   weighs only below 50 % (proposed); above it the table is used for one
   thing, the start level at a boot in the middle of a discharge.
-- By part of the discharge (`tools/log-table-zones.py`, the three logs;
+- By part of the discharge (`log-table-zones.py`, the three logs;
   the miss in mV, and in % of level by the slope there):
 
   | log | points | 100-50 % | 50-20 % | 20-0 % |
@@ -1121,7 +1121,7 @@ desk `uconsole-soft-battery-work` of showcase.
 The user asked to go on by the points; point 2: the weight of the
 voltage, 50 → 20 % against 30 → 10 % of D23.
 
-Made: `tools/sim-level.py`. A model is made of one log as the module
+Made: `sim-level.py`. A model is made of one log as the module
 would make it (21 points, R 87 mOhm, `Q_full` of that run); the level of
 D23 is played over another log, sample by sample; the true level is the
 charge left of the played run itself. The nine pairs of the three logs
@@ -1168,7 +1168,7 @@ What "best" means here. The two errors do not cost the same:
 - 0 % before the silence: the device runs on at 0 % for some minutes;
   the user has time to save and plug in. This one is to be small.
 
-Played on the logs (`tools/sim-end.py`, `tools/sim-end-mean.py`; R 87
+Played on the logs (`sim-end.py`, `sim-end-mean.py`; R 87
 mOhm, C' of D23). The end by a voltage `V_thr`: the module finds on the
 table, moved to the current of now, the point where the voltage reaches
 `V_thr`; C' steers the level to 0 % there; and the level is 0 % at once
@@ -1249,11 +1249,11 @@ What it shows:
   current of now.
 - Played on the logs, R = 0 against R = 87 mOhm, the mean model of two
   logs over the third:
-  - the end (`tools/sim-end-mean.py`, `V_thr` 3161 mV): the same or
+  - the end (`sim-end-mean.py`, `V_thr` 3161 mV): the same or
     better with R = 0. The silence comes at a voltage as measured, under
     load; the voltage of now, not moved, already carries the sag of the
     load. So the end does not need R.
-  - the start level by the voltage alone (`tools/sim-start.py`), at each
+  - the start level by the voltage alone (`sim-start.py`), at each
     60 s of the run:
 
     | run | R | mean | largest | at I < 1.5 A | at I ≥ 2.2 A |
@@ -1284,7 +1284,7 @@ What it shows:
 - The user: how can R be had? Can the AXP give it?
 - The AXP has its own R: RDC, registers BA:BB. Bit 7 of BA turns its
   calculation on, bit 6 says it was found right; the value is 13 bits; the
-  datasheets give no unit (`hardware/notes/battery-gauge.md`). E9 and EB
+  datasheets give no unit ([battery-gauge.md](battery-gauge.md)). E9 and EB
   set when it is worked out: after 180 s of a charge or a discharge, at a
   step of 300 mA or more (the start records of the logs: `rdc_wait_*_s`
   180, `rdc_current_ma` 300).
@@ -1294,7 +1294,7 @@ What it shows:
   |---|---|---|---|
   | 24.10, 25.10, the charge of 24.10 (6.12) | c0 44 | 68 | the same from start to end |
   | 08.11 (7.3.1) | c0 4b | 75 | the same from start to end |
-  | the device on 2026-10-24, a CM4 (`hardware/notes/battery-gauge.md`) | c0 5a | 90 | one read |
+  | the device on 2026-10-24, a CM4 ([battery-gauge.md](battery-gauge.md)) | c0 5a | 90 | one read |
 
   Some single samples read another BB (0, 2, 3, 8, 13, 14, 15), with the
   sample before and after it the usual value: a read in the middle of an
@@ -1403,7 +1403,7 @@ the points still to choose:
 ### The mean of V_end against the highest
 
 - The user: if only the mean is taken, what are the problems?
-- Played (`tools/sim-end-mean.py`): each run with the mean model of the
+- Played (`sim-end-mean.py`): each run with the mean model of the
   two others, and `V_thr` the mean or the highest of their `V_end`:
 
   | run played | the other `V_end` | `V_thr` | at the silence | 0 % early |
@@ -1503,7 +1503,7 @@ behaviour above follows from the registers, not from a log.
   regmap of `axp20x` (the MFD), with its lock; but the poll and the
   registers are its own, and it finds the AXP by its compatible from a
   node of its own (an overlay of its own, D5).
-- What the drivers of 7.3 give (`kernel/linux.git`, branch `uconsole-7.3`;
+- What the drivers of 7.3 give (the Linux source clone, branch `uconsole-7.3`;
   `bcm2712_defconfig` has all of them `=m`: `MFD_AXP20X`,
   `MFD_AXP20X_I2C`, `AXP20X_ADC`, `CHARGER_AXP20X`, `BATTERY_AXP20X`,
   `AXP20X_POWER`, `IIO`, `SENSORS_IIO_HWMON`):
@@ -1645,8 +1645,7 @@ behaviour above follows from the registers, not from a log.
 
 - The user: put off the module as a module of the kernel (not a package
   of its own), and what goes with it. Written into
-  `/workspace/plans/uconsole-soft-battery-in-tree.md` (`plans` of
-  `/workspace/AGENTS.md`); a line in `plan.md`, "Open questions".
+  `uconsole-soft-battery-in-tree.md`; a line in `plan.md`, "Open questions".
 
 ### dmesg, the list after D33-D36
 
@@ -1675,7 +1674,7 @@ new charge on the charger (one of them `debug`).
 ### Why 50 mV under the full voltage
 
 - The user: why is the marker of the full charge 50 mV under?
-- From the datasheet of the AXP228 (`hardware/docs/x-powers/text/axp228-v1.1.txt`):
+- From the datasheet of the AXP228 ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.txt)):
   - the target voltage of the charge, VTRGT: 4.2 V, −0.5 % .. +0.5 %
     (line 449): 4.179-4.221 V on another chip;
   - it can be set to 4.1, 4.2, 4.22, 4.24 V (REG33[6:5], line 1867);
@@ -1703,7 +1702,7 @@ new charge on the charger (one of them `debug`).
   that happens at a voltage over the threshold, the learning takes "full"
   for cells that are not quite full. Near the top the voltage at rest moves
   about 13 mV per 1 % of charge (4204 mV at 100 %, about 4074 mV at 90 %
-  by the gauge of the AXP, `hardware/notes/discharge-cm5.md`): 50 mV under
+  by the gauge of the AXP, [discharge-cm5.md](discharge-cm5.md)): 50 mV under
   is about 4 % of charge at most; 100 mV, 8 %; 20 mV, 1.5 %.
 - 50 mV is a round value, not a measure. 30 mV would bound a false
   marker to about 2 % and still clear the −0.5 % of VTRGT by 9 mV; 50 mV
@@ -2213,7 +2212,7 @@ The user asked for Q7 in detail. Read in the source of UPower (commit
 
 ### The writes of Rex
 
-- The user: step 1, find out. Read: `hardware/docs/x-powers/text/axp228-v1.1.txt`,
+- The user: step 1, find out. Read: [axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.txt),
   REG 30H (line 1789), 32H (1839), 34H (1886), 36H (1919), 90H (2152). The
   writes are `regmap_update_bits(reg, mask, value)` at the end of
   `axp20x_power_probe` (patch 0001, `axp20x_battery.c`):
@@ -2238,7 +2237,7 @@ The user asked for Q7 in detail. Read in the source of UPower (commit
     at 0, under another kernel). D39 takes "under 100 mA", so both fit.
     Bit 4: the pattern of the LED, type A.
   - 0x36: the power key: held 10 s, the AXP cuts the power and does not
-    start again by itself (`hardware/notes/power-key-cm5.md` has the long
+    start again by itself ([power-key-cm5.md](power-key-cm5.md) has the long
     press on the device).
   - 0x90: GPIO0 of the AXP driven low. Where it goes on the board is not
     read: the text of the schematic names a net `AGPIO0`, its other end is
@@ -2401,7 +2400,7 @@ The user asked for Q7 in detail. Read in the source of UPower (commit
     in `battery@0` of the overlay `clockworkpi-uconsole-cm5`;
   - parameters of `clockworkpi-custom-battery`, so that `config.txt` sets
     them per set of cells: a table of 21 values is past the length of a
-    line of `config.txt` (98 characters, `hardware/notes/config-line-length.md`);
+    line of `config.txt` (98 characters, [config-line-length.md](config-line-length.md));
   - with no table in the device tree: the default table in the module (the
     run of 24.10), the capacity from the device tree.
 - What changes against A: the learning and all its parts leave the module
@@ -2535,8 +2534,8 @@ D61). Proposed as QB1-QB6 in `plan.md`, "Two variants". The points:
   `charge_counter` of the module is needed (QB2 drops it).
 - The user: the project is named `axp22x-soft-battery`, the daemon
   `axp22x-soft-battery` (D62); the repository moved to
-  `/workspace/axp22x-soft-battery`, the plan put off to
-  `/workspace/plans/axp22x-soft-battery-in-tree.md`. The rest of the names
+  `axp22x-soft-battery`, the plan put off to
+  `axp22x-soft-battery-in-tree.md`. The rest of the names
   of D26: asked (Q9).
 - The user: ok, the daemon reads the device through the module. (D63;
   QB2)
@@ -2550,7 +2549,7 @@ D61). Proposed as QB1-QB6 in `plan.md`, "Two variants". The points:
     (`AXP20X_CHRG_CC_31_24` .. `AXP20X_DISCHRG_CC_7_0`,
     `include/linux/mfd/axp20x.h` line 381): of the AXP209. On the AXP228
     they read 00 in all the samples of the log of 24.10, through the
-    discharge; `hardware/notes/battery-gauge.md` has the same. Not there on
+    discharge; [battery-gauge.md](battery-gauge.md) has the same. Not there on
     this chip.
   - E2:E3, the coulomb meter of the gauge (1.456 mAh): no driver of the
     AXP22x gives it (`axp288_fuel_gauge` gives the like of the AXP288 as
@@ -2571,10 +2570,10 @@ D61). Proposed as QB1-QB6 in `plan.md`, "Two variants". The points:
   1.456 mAh = 11115 mAh. The user asked: what is E2:E3?
 - Answered, from what is known:
   - the datasheet of the AXP228 does not name E2:E3; its table of the
-    gauge has B8, B9, E0, E1, E6 only (`hardware/docs/x-powers/text/axp228-v1.1.txt`,
+    gauge has B8, B9, E0, E1, E6 only ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.txt),
     line 1421). The AXP288C datasheet (table 9-45) names E2:E3 the
     coulomb meter, unit 1.456 mAh, bit 7 of E2 "valid"
-    (`hardware/notes/battery-gauge.md`);
+    ([battery-gauge.md](battery-gauge.md));
   - so it is the charge the gauge of the AXP holds as left in the cells,
     worked by the gauge (B8 bit 6, "Coulomb counter Enable", line 2416);
   - it is no plain counter: it stops at 0 on a discharge (24.10, at 8504 s,
@@ -2779,7 +2778,7 @@ a measure or a choice:
 - The memory of the daemon is not bounded as that of the module: each read
   is kept (V, I, the charge out), some tens of KiB a run; the table of 21
   points is made at the end by the means about each 5 %, as
-  `tools/make-curve.py` does.
+  `make-curve.py` does.
 - The user: what can be read not from the module? Answered: all but bit 6
   of 0x01 (IIO, hwmon, `axp20x-ac`, `/proc/device-tree`), each by one more
   read of the bus; the temperature of the PMIC only from IIO or hwmon.
@@ -3030,7 +3029,7 @@ What follows:
   the same case as the module removed.
 - The user: where to take a thermistor of the cells? Read: the AXP228
   sends 20-80 µA (REG84, 80 µA by default) through its TS pin into an NTC
-  and reads the voltage (`hardware/docs/x-powers/text/axp228-v1.1.txt`,
+  and reads the voltage ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.txt),
   "battery temperature", line 984; a 10 kOhm NTC is advised). In the log of
   08.11 the TS pin stood at 777-782 mV while the PMIC went from 19.7 to
   28.1 °C; 780 mV / 80 µA ≈ 9.75 kOhm; an NTC of 10 kOhm moves about 4 % a
@@ -3089,7 +3088,7 @@ What did not agree, 2026-11-12, and how it stands now:
 - R "from dV/dI at steps" in "The model": D34 takes it from the step at
   the start.
 - The run of 3.10 V at 1.9 A was named the run of 2026-11-08; it is the
-  run of 2026-10-24 (`hardware/notes/discharge-cm5.md`). D21 says the same
+  run of 2026-10-24 ([discharge-cm5.md](discharge-cm5.md)). D21 says the same
   and is fixed.
 - "The values of C' and the step of R are parameters": the step of R is
   gone (D34); the parameters are listed in "The interface".
@@ -3477,7 +3476,7 @@ What did not agree, 2026-11-12, and how it stands now:
   properties writable by udev. Put off for a check first.
 - The user: first a short shell script with `i2cget`: the value of
   `/proc/device-tree` against the register and against the module.
-  Made: `tools/check-regs.sh`. The bus is found by the driver
+  Made: `check-regs.sh`. The bus is found by the driver
   `axp20x-i2c`, or given. Tried here on a fake tree, sysfs and
   `i2cget`, with bash and busybox sh; not yet on the device.
 - On the device (CM5, bus 3): each value OK; V_OFF 2.7 V by the
@@ -3531,13 +3530,13 @@ What did not agree, 2026-11-12, and how it stands now:
 - The user: do all that is left. Taken: the mean of the curve of the
   charge on each step by the runs that have it (D128). The others need
   the device, a value of the user or a choice of the user.
-- The plan of the module in the tree moved from `/workspace/plans/` to
+- The plan of the module in the tree moved from the workspace plans to
   `in-tree.md` of the branch `plans` of this repository.
 - The user: the current of the charge by udev is dropped. (D129)
 - The user: upower is ignored. (D130)
 - The user: `uconsole/linux` is not touched for now, but the patch 0010
   is deleted from `files/patches/uconsole-7.3/`. Its commit stays in
-  `kernel/linux.git`, branch `uconsole-7.3-rc7`. `bump.sh --sum` and the
+  the Linux source clone, branch `uconsole-7.3-rc7`. `bump.sh --sum` and the
   commit there are left to the user.
 - The user sets `energy_full_design_uwh` in `config.txt` of the device.
 
