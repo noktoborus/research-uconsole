@@ -36,7 +36,7 @@ Samsung SDI publishes no datasheet.
 |---|---|
 | inr21700-58e-rev-b.pdf | https://www.rcscomponents.kiev.ua/datasheets/INR21700-58E-D06.pdf: spec PBRI-INR21700/58E-D06-01, version B |
 | inr21700-58e-rev-a.pdf | https://huskberry.com/datasheets/EVE_58E-datasheet.pdf: the same spec, version A. Another copy of version A, `cdn.shopify.com/s/files/1/0940/4629/0284/files/EVE-58E-DATASHEET.pdf`, was not kept |
-| inr21700-40pl.pdf | https://www.nkon.nl/pt/amfile/file/download/file/278/product/5594 (the link of `t23216.md` post 16): spec PBRI-INR21700/40PL-D06-01 |
+| inr21700-40pl.pdf | https://www.nkon.nl/pt/amfile/file/download/file/278/product/5594 (the link of [t23216.md](../../sources/forum/t23216.md) post 16): spec PBRI-INR21700/40PL-D06-01 |
 
 ## panasonic/
 

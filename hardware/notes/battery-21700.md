@@ -7,7 +7,7 @@ owners report?
 
 ## The product
 
-From the shop page, taken on 2026-10-24 (`nvme.json`):
+From the shop page, taken on 2026-10-24 ([nvme.json](../sources/hackergadgets/nvme.json)):
 
 - One NVMe battery board, three variants: with a dual 21700 holder
   (USD 37, SKU `ucuk-bat-21700`), with a dual 18650 holder (USD 23,
@@ -29,10 +29,10 @@ From the shop page, taken on 2026-10-24 (`nvme.json`):
   can touch a capacitor of the battery rail and short it. Cover it with
   tape. Boards burned this way and ordered before 2026-10-15 are replaced
   by shop@hackergadgets.com. Photos:
-  `nvme-21700-ac1200-short.jpg`,
-  `nvme-21700-ac1200-tape.jpg`. The taped part
+  [nvme-21700-ac1200-short.jpg](../sources/hackergadgets/images/nvme-21700-ac1200-short.jpg),
+  [nvme-21700-ac1200-tape.jpg](../sources/hackergadgets/images/nvme-21700-ac1200-tape.jpg). The taped part
   of the second photo carries the marking `PS63020 TI`.
-- Layout: `nvme-21700-top.png` shows BAT1 at the
+- Layout: [nvme-21700-top.png](../sources/hackergadgets/images/nvme-21700-top.png) shows BAT1 at the
   bottom, BAT2 at the top, J6 and R14 above the holder, the text "Battery
   Reverse Warning" with LEDs BAT1 and BAT2.
 
@@ -40,7 +40,7 @@ Cells: [notes/battery-cells.md](battery-cells.md).
 
 ## What owners report
 
-From `t23216.md` (topic 23216) and `t23476.md`
+From [t23216.md](../sources/forum/t23216.md) (topic 23216) and [t23476.md](../sources/forum/t23476.md)
 (topic 23476):
 
 - It fits the stock back cover (t23216 posts 7, 11).
@@ -68,8 +68,8 @@ From `t23216.md` (topic 23216) and `t23476.md`
 
 ## The switch on J6
 
-How owners use J6 (`t21553.md`, `t21645.md`, `t21039.md`,
-`jing-io-battery-board-switch.html`):
+How owners use J6 ([t21553.md](../sources/forum/t21553.md), [t21645.md](../sources/forum/t21645.md), [t21039.md](../sources/forum/t21039.md),
+[jing-io-battery-board-switch.html](../sources/web/jing-io-battery-board-switch.html)):
 
 - R14 is taken off, two wires go to the two holes of J6 from the back
   of the board. The jing.io guide names them J16 and takes off R14; the

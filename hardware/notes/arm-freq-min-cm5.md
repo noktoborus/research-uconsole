@@ -30,22 +30,22 @@ gain over the default of 1500 MHz is small.
   less with `arm_freq_min=600` on a Pi 5. He calls it "not safe": network
   I/O fails first, as packet loss in idle. He sets `sdram_freq_min=4267`
   with it, or "if you lower the arm cores minimum clock below 1500 MHz,
-  it'll become unstable" (`t19283_1.md`).
+  it'll become unstable" ([t19283_1.md](../sources/dietpi/t19283_1.md)).
 
 Reports for the CM5 in a uConsole:
 
 | who, date | value | result | file |
 |---|---|---|---|
-| Rex, 2025-05-10 | `arm_freq=1000`, `arm_freq_min=500` | proposed as an underclock of the CM5 | `t15847_433.md` |
-| DigitalDreams, 2026-02-26 | `arm_freq_min=500` | "below 500Mhz can cause boot issues", "possibly safer at 600"; idle is usually 1500 | `t21664_2.md` |
-| TobiasLeininger, 2025-01-13 | above 600; above about 1000 | boots only with more than 600; the screen works only with more than about 1000 | `t13235_646.md` |
-| Wander_Menezes, 2026-07-18 | `arm_freq=1200`, `arm_freq_min=600` | his conservative profile | `t22300_49.md` |
-| paragonnov, 2025-03-25 | default | cpufreq gives 1500000 to 2400000 kHz | `t15612_29.md` |
+| Rex, 2025-05-10 | `arm_freq=1000`, `arm_freq_min=500` | proposed as an underclock of the CM5 | [t15847_433.md](../sources/forum/t15847_433.md) |
+| DigitalDreams, 2026-02-26 | `arm_freq_min=500` | "below 500Mhz can cause boot issues", "possibly safer at 600"; idle is usually 1500 | [t21664_2.md](../sources/forum/t21664_2.md) |
+| TobiasLeininger, 2025-01-13 | above 600; above about 1000 | boots only with more than 600; the screen works only with more than about 1000 | [t13235_646.md](../sources/forum/t13235_646.md) |
+| Wander_Menezes, 2026-07-18 | `arm_freq=1200`, `arm_freq_min=600` | his conservative profile | [t22300_49.md](../sources/forum/t22300_49.md) |
+| paragonnov, 2025-03-25 | default | cpufreq gives 1500000 to 2400000 kHz | [t15612_29.md](../sources/forum/t15612_29.md) |
 | this uConsole, 2026-10-19 | `arm_freq_min=500` in `[pi5]` | boots | October 2026 boot configuration (file missing) |
 
 On a CM4 the range is other: Bill_P runs `arm_freq_min=200` with
 `over_voltage_min=-5`, stable, with little gain for the battery
-(`t14797_56.md`).
+([t14797_56.md](../sources/forum/t14797_56.md)).
 
 So: 600 MHz is the safe low value; 500 MHz works on this device. Do not go
 below 500. If the screen fails after a change, raise the value to 1000 or

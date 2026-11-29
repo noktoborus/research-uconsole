@@ -186,7 +186,7 @@ display in, the output comes; with none, the next plug calls again.
 | raspberrypi/firmware issue 2037 (`sources/github/firmware-issue2037*.json`) | the same in GNOME on Ubuntu and on Raspberry Pi OS; 6by9 shows the kernel reports the jack; a patch of vc4 lets the PCM open and prepare with no display, its author says it works well | open; the patch is not in any kernel |
 | alsa-ucm-conf issue 442 (`sources/github/alsa-ucm-conf-issue442*.json`) | the same on a Qualcomm SoC; perexg: some drivers return an error instead of a dummy device, the probe of PipeWire is static | closed with no fix |
 | forum.raspberrypi.com t=343523 | a Pi 4: picture but no sound after a plug; a restart of PulseAudio helps | |
-| forum.clockworkpi.com t/11158 (`t11158.md`) | uConsole: HDMI sound only when booted with the display; `hdmi_force_hotplug=1` does not help | |
+| forum.clockworkpi.com t/11158 ([t11158.md](../sources/forum/t11158.md)) | uConsole: HDMI sound only when booted with the display; `hdmi_force_hotplug=1` does not help | |
 | forum.raspberrypi.com t=368491, t=370301 | a Pi 5 with a projector; `vc4.force_hotplug=1`, `video=HDMI-A-1:D` | for the picture; not for the sound |
 
 The thread of forum.clockworkpi.com is kept. The pages of

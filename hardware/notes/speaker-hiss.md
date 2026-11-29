@@ -7,7 +7,7 @@ Why do the speakers hiss when the battery is low, and how to stop it?
 ## What is reported
 
 - Owners of the HackerGadgets 21700 board hear noise from the speakers
-  below 50 % (`t23216.md`, post 21). vileer of
+  below 50 % ([t23216.md](../sources/forum/t23216.md), post 21). vileer of
   HackerGadgets: "That's the issue with the CM5" (post 22).
 - One owner heard it at 80-90 %; a weak spring of the cell holder was
   named as a cause (same file, posts 59, 61).

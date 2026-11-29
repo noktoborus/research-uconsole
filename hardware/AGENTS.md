@@ -30,14 +30,15 @@ RULE layout.notes = notes/<question>.md, one file per question
 THEN put images made for a note in notes/img
 RULE layout.dumps : device dumps are in sources/device; battery logs
      are in tools/axp-log/dump
-
+RULE layout.sources : keep forum posts, board images and saved pages
+     in sources/ with an index and origin
 
 ## Sources
 
 RULE files.index : each group of results has an index with the origin
      of each file or how it was made
 THEN add the file and its index entry together
-RULE sources.raw : keep device dumps as they were recorded
+RULE sources.raw : keep saved sources and device dumps as received
 
 ## Notes
 

@@ -83,7 +83,7 @@ Values for two cells in parallel, from the datasheets in
 | EVE INR21700/40PL | 4000 | 3.6 | 8000000 | 28800000 | `eve/inr21700-40pl.pdf` |
 | Samsung INR21700-50E | 4900 | 3.63 | 9800000 | 35574000 | `samsung/inr21700-50e.pdf` |
 | Reliance INR21700-RS50 | 4950 | 3.6 | 9900000 | 35640000 | `reliance/inr21700-rs50.pdf` |
-| Linkdata INR21700S-65P | 6370 | 3.6 | 12740000 | 45864000 | `linkdata/inr21700s-65p-flashlightgo.html`, a shop page |
+| Linkdata INR21700S-65P | 6370 | 3.6 | 12740000 | 45864000 | [inr21700s-65p-flashlightgo.html](../../hardware/sources/web/inr21700s-65p-flashlightgo.html), a shop page |
 | BAK N21700CX-65E | 6350 | 3.5 | 12700000 | 44450000 | `bak/n21700cx-65e.pdf` |
 
 The EVE 58E is sold as "5800 mAh"; its datasheet gives 5600 minimum,
@@ -95,35 +95,35 @@ Posts in `sources/forum/` of the hardware unless named here.
 
 - Rex: the capacity is set in the overlay of the device; change it with
   `clockworkpi-custom-battery`, one line in config.txt
-  (`t19796_4.md`).
+  ([t19796_4.md](../sources/forum/t19796_4.md)).
 - The same formula as above: cells × mAh × 1000, then × the nominal
-  voltage (Wander_Menezes, `t23476.md` post 23; jing.io,
+  voltage (Wander_Menezes, [t23476.md](../../hardware/sources/forum/t23476.md) post 23; jing.io,
   `jing-uconsole-battery-overlay.html`, with 3.6 V and a
   note to check 3.6 against 3.7 in the datasheet).
 - Values given on the forum, with their basis:
 
   | cells | values | basis | post |
   |---|---|---|---|
-  | 2 × Molicel M35A | 7000000 / 25900000 | 3500 typical, 3.7 V | `t22410.md` post 10 |
-  | 2 × Molicel P30B | 6000000 / 22200000 | 3000 typical, 3.7 V | `t22410.md` post 10 |
-  | 2 × 26650 of 5000 mAh | 4500 per cell, 3.7 V | 10 % below the rated value, on purpose | `t22410.md` post 15 |
-  | 2 × EVE 40PL | 8000000 / 29200000 | 4000, 3.65 V | `t23216.md` posts 55, 65 |
-  | 2 × Molicel P50B | 10000000 / 36000000 | 5000 typical, 3.6 V | `t23216.md` post 58 |
-  | 2 × Molicel P42A | 8400000 / 31080000 | 4200 typical, 3.7 V | `t23476.md` post 23 |
-  | 2 × EVE 58E | 11400000 / 41040000 | 5700 nominal, 3.6 V | `t23216_page2.md` post 115 |
-  | 2 × EVE 58E | 11600000 / 41760000 | 5800 of the wrap, 3.6 V | `t23216_page2.md` post 118 |
-  | 2 × Samsung 58E | 10660000 / 38802400 | 5330 minimum, 3.64 V: the datasheet | `t23216_page2.md` post 125 |
+  | 2 × Molicel M35A | 7000000 / 25900000 | 3500 typical, 3.7 V | [t22410.md](../../hardware/sources/forum/t22410.md) post 10 |
+  | 2 × Molicel P30B | 6000000 / 22200000 | 3000 typical, 3.7 V | [t22410.md](../../hardware/sources/forum/t22410.md) post 10 |
+  | 2 × 26650 of 5000 mAh | 4500 per cell, 3.7 V | 10 % below the rated value, on purpose | [t22410.md](../../hardware/sources/forum/t22410.md) post 15 |
+  | 2 × EVE 40PL | 8000000 / 29200000 | 4000, 3.65 V | [t23216.md](../../hardware/sources/forum/t23216.md) posts 55, 65 |
+  | 2 × Molicel P50B | 10000000 / 36000000 | 5000 typical, 3.6 V | [t23216.md](../../hardware/sources/forum/t23216.md) post 58 |
+  | 2 × Molicel P42A | 8400000 / 31080000 | 4200 typical, 3.7 V | [t23476.md](../../hardware/sources/forum/t23476.md) post 23 |
+  | 2 × EVE 58E | 11400000 / 41040000 | 5700 nominal, 3.6 V | [t23216_page2.md](../../hardware/sources/forum/t23216_page2.md) post 115 |
+  | 2 × EVE 58E | 11600000 / 41760000 | 5800 of the wrap, 3.6 V | [t23216_page2.md](../../hardware/sources/forum/t23216_page2.md) post 118 |
+  | 2 × Samsung 58E | 10660000 / 38802400 | 5330 minimum, 3.64 V: the datasheet | [t23216_page2.md](../../hardware/sources/forum/t23216_page2.md) post 125 |
 
   Most take the typical value or the number on the wrap, some 3.7 V.
   Those values are above the datasheet minimum.
-- A wrong line: `energy_full_design_uah` for `_uwh` (`t22410.md` post
+- A wrong line: `energy_full_design_uah` for `_uwh` ([t22410.md](../../hardware/sources/forum/t22410.md) post
   14); post 15 corrects it.
-- The order of work of Wander_Menezes (`t23216.md` post 60,
-  `t23216_page2.md` post 118): set the line, power off; take the cells
+- The order of work of Wander_Menezes ([t23216.md](../../hardware/sources/forum/t23216.md) post 60,
+  [t23216_page2.md](../../hardware/sources/forum/t23216_page2.md) post 118): set the line, power off; take the cells
   out for 15-30 minutes so that the counters reset; charge 4-5 hours;
   check with `upower -d`; then `echo 1 > .../calibrate` and two full
   cycles of charge and discharge.
-- Calibrate under load, not at idle (`t22410.md` posts 5, 8, 9).
+- Calibrate under load, not at idle ([t22410.md](../../hardware/sources/forum/t22410.md) posts 5, 8, 9).
 
 ## The charge current
 

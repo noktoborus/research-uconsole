@@ -6,4 +6,4 @@ Raw markdown of posts of the DietPi forum, from
 
 | file | topic |
 |---|---|
-| t19283_1.md | mannix, 2024-02-12: guide to Pi 5 under/overclocking; `arm_freq_min=600`, its gain and risk |
+| [t19283_1.md](t19283_1.md) | mannix, 2024-02-12: guide to Pi 5 under/overclocking; `arm_freq_min=600`, its gain and risk |

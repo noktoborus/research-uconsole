@@ -87,9 +87,9 @@ the one of the PMIC. So BC:BD, E2:E3, E4, E5 below are old; B9 is live.
   wrong percent, and a cut off at 3.3-3.4 V
   ([notes/battery-21700.md](battery-21700.md)).
 - A calibration under load works better than one at idle
-  (`t22410.md`, posts 5, 8, 9).
+  ([t22410.md](../sources/forum/t22410.md), posts 5, 8, 9).
 - `clockworkpi-custom-battery` sets `charge_full_design_uah` and
-  `energy_full_design_uwh` (`t22410.md`, post 10 and 15).
+  `energy_full_design_uwh` ([t22410.md](../sources/forum/t22410.md), post 10 and 15).
   The driver writes the capacity into E0:E1 on each boot; how to work
   the values out: [custom-battery.md](../../linux/notes/custom-battery.md).
 

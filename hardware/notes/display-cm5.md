@@ -42,11 +42,11 @@ Where MIPI0 goes:
   23-49, as camera lanes for an expansion card
   ([mainboard-v5-j4-expansion.png](img/mainboard-v5-j4-expansion.png)).
 - HackerGadgets adapter: J4 pins 23-49 carry Ethernet
-  (`t20019_1.md`, `adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg`).
+  ([t20019_1.md](../sources/forum/t20019_1.md), [adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg](../sources/hackergadgets/images/adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg)).
   MIPI0 goes to a 22-pin FPC connector with the pinout of the Raspberry
   Pi 5. On the board it is the vertical connector marked "CSI1", in the
   top right corner of the front side, above "RPITX"
-  (`adapter-cm4-cm5-photo.jpeg`).
+  ([adapter-cm4-cm5-photo.jpeg](../sources/hackergadgets/images/adapter-cm4-cm5-photo.jpeg)).
 
 ## Fix
 

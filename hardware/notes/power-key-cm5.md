@@ -39,10 +39,10 @@ green LED goes dim; the console stays on (seen by the user). Why?
   `RUN_PG` on CM4, through 0 Ω `R1` to SO-DIMM 177
   (`clockwork_Adapter_CM4_Schematic.pdf`). The published HackerGadgets
   Radxa CM5 v1.2 sheet shows contact 92 through 0 Ω `R8` to SO-DIMM
-  177 (`adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg`).
+  177 ([adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg](../sources/hackergadgets/images/adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg)).
 - The Raspberry Pi CM4/5 Adapter Pro has no published schematic in
   the hardware sources. Its photo has no labeled `PWR_BUT` pad
-  (`adapter-cm4-cm5-photo.jpeg`). To check the route, remove the
+  ([adapter-cm4-cm5-photo.jpeg](../sources/hackergadgets/images/adapter-cm4-cm5-photo.jpeg)). To check the route, remove the
   module and all power, then measure continuity between its contact
   92 socket pad and edge contact 177 on the adapter.
 
@@ -80,15 +80,15 @@ From the AXP228 datasheet ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.t
 - The power off of the AXP228 does not take the battery off IPSOUT.
 - The battery board has a power switch of its own. "Desolder R14 and
   connect a push-lock switch to J6. The battery will be turned on when
-  the switch is locked" (`t20019_1.md`, item 3;
+  the switch is locked" ([t20019_1.md](../sources/forum/t20019_1.md), item 3;
   [battery-21700.md](battery-21700.md)). So R14 keeps the battery on;
   the AXP228 does not drive that switch.
-- HackerGadgets publishes no schematic ([README.md](../docs/hackergadgets/README.md)).
+- HackerGadgets publishes no schematic ([Board image index](../sources/hackergadgets/images/README.md)).
 
 ## What owners report
 
 - After the crash at 3 %: "The hardware is not totally shut down
-  though. I need to remove the batteries" (`t23476.md`,
+  though. I need to remove the batteries" ([t23476.md](../sources/forum/t23476.md),
   post 12).
 - Owners wait for the cells to run out, or add a switch on J6, or "remove
   R120 and bridge CM5 test pins" (the same file, posts 26-30). Which
@@ -137,7 +137,7 @@ start again after it, OFFLEVEL 10 s
 - `poweroff`, with the long press kept for a hang. Whether `poweroff`
   turns the console fully off with this board is not known.
   `POWER_OFF_ON_HALT=1` in the EEPROM of the CM5 is given on the forum
-  (`t23216.md`, line 723).
+  ([t23216.md](../sources/forum/t23216.md), line 723).
 
 ## Open questions
 

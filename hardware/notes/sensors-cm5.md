@@ -29,7 +29,7 @@ Read on 2026-10-19 over ssh, nothing changed:
 
 SDA0 and SCL0 of the header come from pins 82 and 80 of the module:
 module, adapter (SO-DIMM GPIO44, GPIO45), mainboard J4 pins 50 and 52,
-expansion card (`aio-v2-expansion-connector.png`,
+expansion card ([aio-v2-expansion-connector.png](../sources/hackergadgets/images/aio-v2-expansion-connector.png),
 [mainboard-v5-j4-expansion.png](img/mainboard-v5-j4-expansion.png)).
 
 | | CM4 | CM5 |
@@ -79,7 +79,7 @@ ls /dev/rtc*                      # rtc1 is the DS3231
 ```
 
 Both overlays set the bus to `okay`, so no `dtparam` is needed. The same
-fix made a PCF85063A work on a CM5 (`t17875_286.md`).
+fix made a PCF85063A work on a CM5 ([t17875_286.md](../sources/forum/t17875_286.md)).
 
 ### Without a new overlay
 
@@ -120,18 +120,18 @@ line is in `clockwork-uconsole-linux/files/boot/config.txt`, commented out.
 
 - `vibra-gpio4` drives a vibration motor on GPIO4. On the HackerGadgets
   adapter GPIO4 goes to the RPITX connector. It reaches the mainboard
-  only with a 0 Ω resistor soldered (`adapter-cm4-cm5-photo.jpeg`). Not
+  only with a 0 Ω resistor soldered ([adapter-cm4-cm5-photo.jpeg](../sources/hackergadgets/images/adapter-cm4-cm5-photo.jpeg)). Not
   checked: the user `ai` has no root.
 - SPI is not used. On the CM4 the overlay `clockworkpi-uconsole` makes
   `/dev/spidev4.0` on GPIO6 (MOSI), GPIO7 (SCLK), chip select GPIO4. The
   CM5 overlay makes no SPI device. `/dev/spidev10.0` on the CM5 is the SPI
   of the bootloader EEPROM (`bcm2712-rpi-cm5.dtsi`, `&spi10`).
 - `dtparam=spi=on` breaks the panel on the CM5: SPI0 takes GPIO8, the
-  panel reset (`t18421_10.md`).
+  panel reset ([t18421_10.md](../sources/forum/t18421_10.md)).
 - SPI1 has the same copper path on the CM4 and the CM5: module GPIO18-21,
   17, 16; SO-DIMM GPIO28-31, 41, 40; J4 pins 18-24, 44, 42; header IO18-21,
   IO17, IO16 (`clockwork_Adapter_CM4_Schematic.pdf`,
-  `adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg`).
+  [adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg](../sources/hackergadgets/images/adapter-cm4-radxa-cm5-v1.2-sheet2.jpeg)).
 
 ## Open questions
 

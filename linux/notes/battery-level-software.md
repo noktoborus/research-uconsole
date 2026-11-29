@@ -69,7 +69,7 @@ Nobody there reads the level by the voltage or learns a curve.
   level by the voltage ([LKML](https://lkml.rescloud.iu.edu/1710.2/04240.html)).
   It stayed a proposal.
 - yatli, [t9318](https://forum.clockworkpi.com/t/axp228-properly-report-energy-power-readings/9318)
-  (`t9318.md`), 2022, for the A06: a patch of
+  ([t9318.md](../sources/forum/t9318.md)), 2022, for the A06: a patch of
   `axp20x_battery` (`yatli-axp228-f171b5e.patch`):
   - `energy_full` and `energy_full_design` from
     `energy-full-design-microwatt-hours` of the device tree, not 8 Wh;
