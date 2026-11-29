@@ -1,0 +1,62 @@
+                                                                                          PRODUCT DATA SHEET
+LITHIUM-ION RECHARGEABLE BATTERY                                                       MODEL INR-21700-P50B
+
+ CELL CHARACTERISTICS
+                                                                                       Charge Characteristics
+                                Typical            5000 mAh
+                                                   18.0 Wh
+   Capacity
+                                Minimum            4850 mAh
+                                                   17.5 Wh
+                                Nominal            3.6 V
+   Cell Voltage                 Charge             4.2 V
+                                Discharge          2.5 V
+   Charge Current               Standard           5.0 A
+   (70oC cut-off)               Maximum            25 A                                Discharge Rate Characteristics
+   Charge Time                  Standard           1.5 hr
+   Discharge Current            Continuous         60 A
+   (80oC cut-off)
+
+   Ambient                      Charge             -20℃ to 60℃
+   Temperature                  Discharge          -40℃ to 60℃
+                                Volumetric         714 Wh/l
+   Energy Density
+                                Gravimetric        260 Wh/kg
+   Typical                      AC (30%SOC)        6.5 mΩ
+   Impedance                    DC (50%SOC)        12.8 mΩ
+
+                                                                                       Discharge Temperature Characteristics
+ PHYSICAL CHARACTERISTICS
+
+
+
+
+                                Shape         Cylindrical
+                                Can           Steel
+                                Diameter      21.55 mm (Max)
+                                Height        70.15 mm (Max)
+                                Weight          71 g       (Max)
+
+                                                                                       Cycle Characteristics
+
+
+
+
+The information contained herein is for reference only and does not
+imply a performance guarantee or a product warranty. Specifications
+and characteristics are subject to change without prior notice.
+This product is not designed or produced for use in any vape or e-
+cigarette devices.
+
+For application specific information, please contact E-One Moli Energy
+Sales and Applications or the nearest MOLICEL® recognized agent.
+Version 1.1
+
+ Taiwan Facility                                 Canada Facility                                Headquarters
+  10 Dali 2nd Rd., Shan-Hwa,                       20 000 Stewart Crescent                         10F, 113, Sec.2, Zhung Shan N Rd.,
+  Tainan City, Taiwan, R.O.C.                      Maple Ridge, BC, Canada, V2X 9E7                Taipei, Taiwan, R.O.C.
+  Tel: 886-6-505-0666                              Tel: 1-604-466-6654                             Tel: 886-2-2567-3500
+  Fax: 886-6-505-0777                              Fax: 1-604-466-6600                             Fax: 886-2-2567-6500
+  Mail to:service@molicel.com                      Mail to:molicel@molienergy.com                  Mail to:service@molicel.com
+  http://www.molicel.com                           http://www.molicel.com                          http://www.molicel.com
+

@@ -1,0 +1,130 @@
+         NCR18650GA data sheet
+
+
+
+ Automotive & Industrial Systems Company of Panasonic Group
+
+Rechargeable Battery Business Division, SANYO Electric Co., Ltd.
+NCR18650GA Spec.                                                                                                2
+
+
+
+
+                                                      NCR18650GA
+                                                                                 Dimension
+                Rated. (Min. at 20℃)                           3300
+                                                                                   Max. 18.5
+ Capacity                                                                            mm
+                Min. at 25℃                                    3350
+ (mAh)
+                Typ. at 25℃                                    3450
+ Voltage (V)                                                    3.6
+ Charge Method                                                CC - CV                  (+)
+
+
+ Charge Current(A)                                       1.67 (0.5C)
+ Max Discharge Current (A)*                                     8
+
+
+
+
+                                                                                                 Max. 65.3 mm
+                             Charge                     +10 ~ +45℃
+ Temp
+                             Discharge                  -20 ~ +60℃
+ Weight(max.) (g)       with Tube                              49.5
+
+ Dimension(max.)          Diameter (mm)                        18.5
+                                                                                       (–)     *With Tube
+ With tube                Height (mm)                          65.3
+ * Cycle characteristics expect more than 60% at 300 cycle.
+
+
+
+
+＜Remark＞ These values are not guaranteed values.                        Confidential
+Discharge rate characteristics (25℃)                                                                               3
+
+
+
+                                                 Charge :CC-CV:1.675A-4.2V(67mA cut) at 25℃
+                                                 Discharge:CC:2A, 4A, 6A, 8A,10A to 2.5V at 25℃
+                       4.5                                                                        100
+                                                           2A           4A          6A
+                       4.0                                 8A           10A                       80
+  Battery Voltage(V)
+
+
+
+
+                                                                                                        Battery Temp.(℃)
+                       3.5                                                                        60
+
+                       3.0                                                                        40
+
+                       2.5                                                                        20
+
+                       2.0                                                                       0
+                             0   500   1000   1500     2000         2500        3000         3500
+                                        Discharge Capacity(mAh)
+
+
+＜Remark＞ These values are not guaranteed values.                           Confidential
+Discharge temp characteristics (4A)                                                                                         4
+
+
+
+ 4ADischarge@-10,0,10,25℃
+                                               Charge :CC-CV:1.675A - 4.2V(67mA cut) at 25℃
+                                               Discharge:CC:4A to 2.5V at 25℃,10℃, 0℃, -10℃,
+                        4.5                                                                        80
+
+                                                 25℃         10℃          0℃         -10℃
+                        4.0                                                                        60
+   Battery Voltage(V)
+
+
+
+
+                                                                                                         Battery Temp.(℃)
+                        3.5                                                                        40
+
+                        3.0                                                                        20
+
+                        2.5                                                                        0
+
+                        2.0                                                                        -20
+                              0   500   1000   1500        2000        2500        3000        3500
+                                          Discharge Capacity(mAh)
+
+
+＜Remark＞ These values are not guaranteed values.                             Confidential
+Cycle Characteristics                                                                             5
+
+
+                4A, 8ADischarge @25℃
+                                             Charge :CC-CV:1.005A- 4.2V(100mA cut) at 25℃
+                                             Discharge:CC:8A,4A to 2.5V at 25℃
+                4000
+
+
+                3000
+                                                                     On going
+Capacity(mAh)
+
+
+
+
+                2000
+
+                              4A discharge
+                1000
+                              8A discharge
+
+
+                   0
+                       0     100        200       300                       400             500
+                                        Number of Cycle
+
+＜Remark＞ These values are not guaranteed values.                         Confidential
+

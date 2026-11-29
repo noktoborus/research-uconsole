@@ -1,4 +1,4 @@
-# Logs of [axp-log.py record](../../../../../../docs/uconsole/hardware/tools/axp-log/README.md), one record per line.
+# Logs of [axp-log.py record](../README.md), one record per line.
 Use `gzip -dc file.gz > file` to unpack a log before reading it
 with `axp-log.py`. PowerShell logs use UTF-16 with CRLF.
 The values below come from the records.

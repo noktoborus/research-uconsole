@@ -1,0 +1,67 @@
+                                                                                        PRODUCT DATA SHEET
+LITHIUM-ION RECHARGEABLE BATTERY                                                     MODEL INR-21700-M65A
+
+ CELL CHARACTERISTICS                                                               Cell DCIR Characteristics
+
+                                Typical          6500 mAh
+                                                 23.4 Wh
+   Capacity
+                                Minimum          6400 mAh
+                                                 23.0 Wh
+                                Nominal          3.6 V
+   Cell Voltage                 Charge           4.2 V
+                                Discharge        2.5 V
+   Charge Current               Standard         6.5 A
+   (Surface 80oC cut-off)
+                                                                                     Charge Characteristics
+   Charge Time                  Standard         1.75 hr
+   Discharge Current
+                                Continuous       26.0 A
+   (Surface 90℃ cut-off)
+
+                                Charge           0°C to 60°C
+   Temperature
+                                Discharge        -30°C to 60°C
+                                Volumetric       943 Wh/l
+   Energy Density
+                                Gravimetric      322 Wh/kg
+
+   Typical                      AC (30%SOC)      ≦ 14.5 mΩ
+   Impedance                    DC (50%SOC)      ≦ 25 mΩ
+
+
+ PHYSICAL CHARACTERISTICS                                                           Discharge Rate Characteristics
+
+
+
+
+                                Shape         Cylindrical
+                                Can           Steel
+                                Diameter(D)   21.70 mm (Max)
+                                Height(H)     71.00 mm (Max)
+                                Weight         74.5 g         (Max)
+
+                                                                                     Cycle Characteristics
+
+
+
+
+The information contained herein is for reference only and does not
+imply a performance guarantee or a product warranty. Specifications
+and characteristics are subject to change without prior notice.
+This product is not designed or produced for use in any vape or e-
+cigarette devices.
+For application specific information, please contact E-One Moli Energy
+Sales and Applications or the nearest MOLICEL® recognized agent.
+
+
+
+Version 0.1, 2025/08/05
+ Taiwan Facility                               Canada Facility                                Headquarters
+  10 Dali 2nd Rd., Shan-Hwa,                     20 000 Stewart Crescent                         10F, 113, Sec.2, Zhung Shan N Rd.,
+  Tainan City, Taiwan, R.O.C.                    Maple Ridge, BC, Canada, V2X 9E7                Taipei, Taiwan, R.O.C.
+  Tel: 886-6-505-0666                            Tel: 1-604-466-6654                             Tel: 886-2-2567-3500
+  Fax: 886-6-505-0777                            Fax: 1-604-466-6600                             Fax: 886-2-2567-6500
+  Mail to:service@molicel.com                    Mail to:molicel@molienergy.com                  Mail to:service@molicel.com
+  http://www.molicel.com                         http://www.molicel.com                          http://www.molicel.com
+

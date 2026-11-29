@@ -1,0 +1,3200 @@
+                                            l
+  AXP223                   tia
+         en
+      Datasheet
+    id
+  nf
+
+
+                Revision 1.0
+Co
+
+
+
+                 2015.05.25
+
+
+
+
+   © 2015 X-Powers Limited .All Rights Reserved
+                                                                                                  AXP223
+                                             Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+Version History
+Version                   Modify Time              Author                       Description
+V 1.0                     2015.05.25                                            Initial version
+
+
+
+
+                                                                     l
+                                                    tia
+                                        en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)   Copyright © 2015 X-Powers Limited. All Rights Reserved            PAGE 2/54
+                                                                                                           AXP223
+                                                      Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+Declaration
+X-Powers cannot assume responsibility for use of any circuitry other than circuitry entirely embodied in an X-Powers
+product. No circuit patent licenses, copyrights, or other intellectual property rights are implied. X-Powers reserves the
+right to make changes to the specifications and products at any time without notice.
+
+
+
+
+                                                                                 l
+                                                              tia
+                                            en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)          Copyright © 2015 X-Powers Limited. All Rights Reserved               PAGE 3/54
+                                                                                                                                                               AXP223
+                                                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+Catalog
+1. Overview .................................................................................................................................................................. 7
+2. Feature ..................................................................................................................................................................... 8
+3. Pin Map .................................................................................................................................................................. 10
+4. Typical Application ................................................................................................................................................. 11
+5. Absolute Ratings .................................................................................................................................................... 12
+6. Electrical Characteristics ........................................................................................................................................ 13
+7. Pin List .................................................................................................................................................................... 18
+8. Block Diagram ........................................................................................................................................................ 20
+9. Control and Operation ........................................................................................................................................... 21
+      9.1. Power On/Off & Reset................................................................................................................................. 21
+
+
+
+
+                                                                                                                        l
+      9.2. Power Path Management (IPSTM)................................................................................................................ 23
+
+
+
+
+                                                                                             tia
+      9.3. Adaptive Flash Charger ............................................................................................................................... 24
+      9.4. Multi-Power Outputs .................................................................................................................................. 27
+      9.5. E-GaugeTM system ....................................................................................................................................... 29
+      9.6. Multi-Function Pin Description ................................................................................................................... 30
+      9.7. Timer........................................................................................................................................................... 30
+                                                                  en
+      9.8. Interrupt...................................................................................................................................................... 30
+10. Register ................................................................................................................................................................ 32
+      10.1. Control Register List .................................................................................................................................. 32
+      10.2. GPIO Set Register List ................................................................................................................................ 33
+    id
+      10.3. Interrupt Register List ............................................................................................................................... 33
+      10.4. ADC Data Register List ............................................................................................................................... 33
+      10.5. Register Description .................................................................................................................................. 34
+            REG 00H: Power Input Status ..................................................................................................................... 34
+  nf
+
+            REG 01H: Power Working Mode and Charge Status Indication ................................................................. 35
+            REG 04-0FH: Data Buffer ............................................................................................................................ 35
+            REG 10H: DCDC1/2/3/4/5&ALDO1/2&DC5LDO Enable Set ............................................................................ 35
+Co
+
+
+
+            REG 12H:Power Output Control ................................................................................................................. 35
+            REG 13H:Power Output Control ................................................................................................................. 36
+            REG 15H:DLDO1 Output Voltage Set.......................................................................................................... 36
+            REG 16H:DLDO2 Output Voltage Set.......................................................................................................... 36
+            REG 17H:DLDO3 Output Voltage Set.......................................................................................................... 36
+            REG 18H:DLDO4 Output Voltage Set.......................................................................................................... 37
+            REG 19H:ELDO1 Output Voltage Set .......................................................................................................... 37
+            REG 1AH:ELDO2 Output Voltage Set .......................................................................................................... 37
+            REG 1BH:ELDO3 Output Voltage Set .......................................................................................................... 37
+            REG 1CH:DC5LDO Output Voltage Set ....................................................................................................... 38
+            REG 21H:DC-DC1 Output Voltage Set ........................................................................................................ 38
+            REG 22H:DC-DC2 Output Voltage Set ........................................................................................................ 38
+            REG 23H:DC-DC3 Output Voltage Set ........................................................................................................ 39
+            REG 24H:DC-DC4 Output Voltage Set ........................................................................................................ 39
+            REG 25H:DC-DC5 Output Voltage Set ........................................................................................................ 39
+
+AXP223 Datasheet(Revision1.0)                            Copyright © 2015 X-Powers Limited. All Rights Reserved                                                 PAGE 4/54
+                                                                                                                                              AXP223
+                                                                    Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+        REG 27H:DC-DC2/3 Dynamic Voltage Scaling Parameter Set...................................................................... 39
+        REG 28H:ALDO1 Output Voltage Set.......................................................................................................... 40
+        REG 29H:ALDO2 Output Voltage Set.......................................................................................................... 40
+        REG 2AH:ALDO3 Output Voltage Set ......................................................................................................... 40
+        REG 30H:VBUS-IPSOUT Path set ................................................................................................................ 41
+        REG 31H: Wakeup Control and Voff Voltage Set ........................................................................................ 41
+        REG 32H: Power off Set、Battery detection and CHGLED Control ............................................................ 41
+        REG 33H: Charge Control1 ......................................................................................................................... 42
+        REG 34H: Charge Control2 ......................................................................................................................... 42
+        REG 35H: Charge Control3 ......................................................................................................................... 43
+        REG 36H:PEK Parameter Set ...................................................................................................................... 43
+        REG 37H:DC-DC work frequency Set .......................................................................................................... 43
+        REG 38H:VLTF-charge Battery Charge under temperature Set .................................................................. 44
+
+
+
+
+                                                                                                         l
+        REG 39H:VHTF-charge Battery Charge over temperature Set ................................................................... 44
+
+
+
+
+                                                                                tia
+        REG 3CH:VLTF-discharge Battery under temperature Set ......................................................................... 44
+        REG 3DH:VHTF-discharge Battery over temperature Set........................................................................... 44
+        REG 80H:DC-DC Work mode ...................................................................................................................... 45
+        REG 82H:ADC Enable ................................................................................................................................. 45
+        REG 84H:ADC Sample rate Set ，TS Pin Control....................................................................................... 45
+                                                       en
+        REG 85H:TS ADC Sample rate set ............................................................................................................... 46
+        REG 8AH:TimerControl .............................................................................................................................. 46
+        REG 8CH:PWREN Control Set 1 .................................................................................................................. 46
+        REG 8DH:PWRENControl Set 2................................................................................................................... 46
+    id
+        REG 8FH:IC over temperature Power off function Set ............................................................................... 47
+        REG 90H:GPIO0 function Set...................................................................................................................... 47
+        REG 91H:GPIO0 work as LDO mode and Output voltage Set ..................................................................... 47
+        REG 92H:GPIO1 Function Set ..................................................................................................................... 48
+  nf
+
+        REG 93H:GPIO1 work as LDO mode and Output voltage Set ..................................................................... 48
+        REG 94H:GPIO[1:0] input status ................................................................................................................ 48
+        REG 97H:GPIO[1:0] pull down resister Set ................................................................................................. 49
+Co
+
+
+
+        REG 40H:IRQ Enable 1................................................................................................................................ 49
+        REG 41H:IRQ Enable 2................................................................................................................................ 49
+        REG 42H:IRQ Enable 3................................................................................................................................ 49
+        REG 43H:IRQ Enable 4................................................................................................................................ 50
+        REG 44H:IRQ Enable 5................................................................................................................................ 50
+        REG 48H:IRQ Status 1................................................................................................................................. 50
+        REG 49H:IRQ Status 2................................................................................................................................. 50
+        REG 4AH:IRQ Status 3 ................................................................................................................................ 51
+        REG 4BH:IRQ Status 4 ................................................................................................................................ 51
+        REG 4CH:IRQ Status 5 ................................................................................................................................ 51
+        REG B8H:E-Gauge Control .......................................................................................................................... 51
+        REG B9H: Battery Gauge result .................................................................................................................. 52
+        REG E0H: Battery full design capacity Set 1 ............................................................................................... 52
+        REG E1H: Battery full design capacity Set 2 ............................................................................................... 52
+        REG E6H: Battery low power warning level Set ......................................................................................... 52
+
+AXP223 Datasheet(Revision1.0)                  Copyright © 2015 X-Powers Limited. All Rights Reserved                                         PAGE 5/54
+                                                                                                                                  AXP223
+                                                               Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+        REG E8H: Gauge percentage timer interval update Set ............................................................................. 53
+        REG E9H: Gauge checking timer internal Set ............................................................................................. 53
+        REG ECH: Coulomb percentage checking point Set ................................................................................... 53
+
+
+
+
+                                                                                                l
+                                                                         tia
+                                                   en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)               Copyright © 2015 X-Powers Limited. All Rights Reserved                                 PAGE 6/54
+                                                                                                    AXP223
+                                                   Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                                       1. Overview
+AXP223 is a highly integrated power management IC(PMIC) targeted at single cell Li-battery(Li-ion or Li-polymer)
+applications that require multi-channel power conversion outputs. It provides an easy and flexible power
+management solution for multi-core processors to meet the complex and accurate requirements of power control.
+
+AXP223 integrates an USB3.0-Compatible Flash Charger that supports up to 94% efficiency and 2.1A charge
+current. Besides, it supports 21 channel power outputs which include 5 channel DC-DC with efficiency up to 95%,
+and multi-channel 12-Bit ADC which include voltage/current/temperature monitoring. To ensure the security and
+stability of the power system, AXP223 provides protection circuits such as over-voltage protection(OVP)、
+
+
+
+
+                                                                           l
+under-voltage protection(UVP)、over-current protection(OCP) and over-temperature protection(OTP). Moreover,
+
+
+
+
+                                                          tia
+an unique E-GaugeTM system promises high-accuracy measure and simplifies battery power measurement.
+
+AXP223 provides a fast interface for system to dynamically adjust output voltages and coordinate application
+processor to enable multiple work-mode conversion to optimize the battery life.
+                                          en
+The Intelligent Power Select(IPSTM) circuit of AXP223 could transparently select power path among USB, external
+adaptor, Li-battery and system load, it also allows application system to work normally when only running at the
+external input voltage and not the battery.
+
+AXP223 is available in 8mm x 8mm x 0.75mm 68-pin QFN package.
+    id
+
+Applications
+  nf
+
+• Tablet, Smartphone, Smart TV, DVR
+• UMPC-like, Student Computer
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)         Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 7/54
+                                                                                                                        AXP223
+                                                               Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                                                                2. Feature
+IPSTM                                                                       ELDO1: 0.7~3.3V adjustable,100mV/step, load capacity
+     Input voltage range:2.9~6.3V                                           up to 400mA;
+                        TM
+     Configurable IPS       System                                         ELDO2: 0.7~3.3V adjustable,100mV/step, load capacity
+     Adaptive    USB        or   AC    adaptor   voltage/current            up to 200mA;
+      limit(4.4V/900mA/500mA)                                               ELDO3: 0.7~3.3V adjustable,100mV/step, load capacity
+Flash Charger                                                                up to 200mA;
+     Integrated MOSFET charger current up to 2.1A                          DC5LDO:       0.7~1.4V     adjustable,100mV/step,      load
+     Support battery temperature monitoring                                 capacity up to 200mA;
+
+
+
+
+                                                                                           l
+     Fully Support USB charger                                         DCDC
+
+
+
+
+                                                                      tia
+     High charger accuracy : ±5%                                           DCDC1:1.6~3.4V adjustable, 100mV/step, load capacity
+     Support multiple battery such as 4.1V,4.2V,4.22V and                   up to 1.4A;
+      4.24V,etc                                                             DCDC2:0.6~1.54V adjustable, 20mV/step, load capacity
+     Automatic charge control                                               up to 2A,support Voltage Ramp Control(VRC);
+     Support LED to indicate charge status                                 DCDC3: 0.6~1.86V adjustable, 20mV/step, load capacity
+
+                                                      en
+      Automatic charge current adjustment based on system                    up to 2A;
+      load                                                                  DCDC4: 0.6~1.54V adjustable, 20mV/step, load capacity
+     Switch                                                                 up to 0.6A;
+     DC1SW:internal resister 160mΩ,power source from                       DCDC5: 1.0~2.55V adjustable, 50mV/step, load capacity
+      DCDC1                                                                  up to 2A;
+    id
+     CHGLED: internal integrated NMOS up to 100mA buffer               E-GaugeTM
+      strength, drive the motor and charging LED                            Integrated dual-mode high accuracy coulomb counter
+LDO                                                                          and Fuelgauge system
+  nf
+
+     RTC_VCC:30mA, always valid;                                           Easy mode: high adaptive for the different batteries
+     ALDO1: Low noise LDO,0.7~3.3V adjustable,100mV/step,                  Exact mode: high accuracy gauge for the special
+      load capacity up to 300mA;                                             batteries(2%)
+     ALDO2: Low noise LDO,0.7~3.3V adjustable,100mV/step,                  Provide the rich power management information
+Co
+
+
+
+      load capacity up to 300mA;                                             including instantaneous power consumption(mA or
+     ALDO3: Low noise LDO,0.7~3.3V adjustable,100mV/step,                   mW),remaining            power(%      or     mA),charge
+      load capacity up to 200mA;                                             status(%),remaining battery life and charge time, etc.
+     LDO1IO0:    Low         noise    LDO,0.7~3.3V   adjustable,           Low power warning and protection
+      100mV/step, load capacity up to 100mA;                                Provide die temperature information
+     LDO1IO1:    Low         noise    LDO,0.7~3.3V   adjustable,       Host Interface
+      100mV/step, load capacity up to 100mA;                                Push-Pull Two Wire Interface(P2WI) for communication
+     DLDO1: 0.7~3.3V adjustable,100mV/step, load capacity                   between the processor and PMIC
+      up to 400mA;                                                          Configurable interrupt management
+     DLDO2: 0.7~3.3V adjustable,100mV/step, load capacity                  Flexible pin function configuration:2 GPIOs can set as IO
+      up to 200mA;                                                           or LDO function, etc
+     DLDO3: 0.7~3.3V adjustable,100mV/step, load capacity                  Integrated timer
+      up to 200mA;                                                          12 groups registers for the data storage when system
+     DLDO4: 0.7~3.3V adjustable,100mV/step, load capacity                   shutdown
+      up to 100mA;
+
+AXP223 Datasheet(Revision1.0)                 Copyright © 2015 X-Powers Limited. All Rights Reserved                    PAGE 8/54
+                                                                                                              AXP223
+                                                         Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+System Management                                                 High Integration
+   Soft reset or hard reset                                          High accuracy reference voltage (5%)
+   Support soft shutdown or hard shutdown                            Integrated MOSFET
+   Support the external wakeup power on
+   Support PWROK for system reset or shutdown
+    indication
+   External power detection(insert/remove/drive strength
+    deficiency)
+   All output voltages support soft boot
+   Self-protection: OVP,UVP,OCP,OTP
+
+
+
+
+                                                                                  l
+                                                                tia
+                                                en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)               Copyright © 2015 X-Powers Limited. All Rights Reserved            PAGE 9/54
+                                                                                              AXP223
+                                             Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                                  3. Pin Map
+
+
+
+
+                                                                     l
+                                                      tia
+                                    en
+    id
+  nf
+Co
+
+
+
+
+                                         Figure 3-1. AXP223 Pin
+
+
+
+
+AXP223 Datasheet(Revision1.0)   Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 10/54
+                                                                                              AXP223
+                                             Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                            4. Typical Application
+
+
+
+
+                                                                     l
+                                                    tia
+                                    en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)   Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 11/54
+                                                                                                     AXP223
+                                                    Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                         5. Absolute Ratings
+
+ SYMBOL                DESCRIPTION                                                  VALUE             UNITS
+ ACIN                  Input Voltage                                                -0.3 ~ 11         V
+ VBUS                  Input Voltage                                                -0.3 ~ 11         V
+ Ta                    Operating Temperature Range                                  -20~80            ℃
+ TJ                    Junction Temperature Range                                   -20 ~ 130         ℃
+ Ts                    Storage Temperature Range                                    -40 ~150          ℃
+ TLEAD                 Maximum Soldering Temperature (at leads，10sec)               300               ℃
+
+
+
+
+                                                                            l
+ VESD                  Maximum ESD stress voltage，Human Body Model                  >4000             V
+
+
+
+
+                                                           tia
+ PD                    Internal Power Dissipation                                   2700              mW
+                                           Table 5-1. Absolute ratings
+                                       en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)     Copyright © 2015 X-Powers Limited. All Rights Reserved             PAGE 12/54
+                                                                                                    AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                      6. Electrical Characteristics
+VIN =5V， BAT=3.8V， TA= 25℃
+ SYMBOL       DESCRIPTION                        CONDITIONS               MIN      TYP      MAX      UNITS
+ ACIN
+ VIN          ACIN Input Voltage                                          3.8               6.3      V
+ IOUT         VOUT Current Available Before      500mV Voltage Drop                3000              mA
+              Loading BAT
+ VUVLO        ACIN Under Voltage Lockout                                           3.8               V
+ VOUT         IPS Output Voltage                                          2.9               5.0      V
+
+
+
+
+                                                                          l
+ RACIN        Internal Ideal Resistance          PIN to PIN, ACIN to               120               mΩ
+
+
+
+
+                                                          tia
+                                                 IPSOUT
+ VBUS
+ VIN          VBUS Input Voltage                                          3.8               6.3      V
+ IOUT         VOUT Current Available Before                                        500      900      mA
+              Loading BAT
+                                          en
+ VUVLO        VBUS Under Voltage Lockout                                           3.8               V
+ VOUT         IPS Output Voltage                                          2.9               5.0      V
+ RVBUS        Internal Ideal Resistance          PIN to PIN, VBUS to               170               mΩ
+                                                 IPSOUT
+    id
+ Battery Charger
+ VTRGT        BAT Charge Target Voltage                                   -0.5%    4.2      +0.5%    V
+ ICHRG        Charge Current                                                       1200     2100     mA
+  nf
+
+ ITRKL        Trickle Charge Current                                               10%               ICHRG
+                                                                                                     mA
+ VTRKL        Trickle Charge Threshold Voltage                                     3.0               V
+ ΔVRECHG      Recharge Battery Threshold         Threshold Voltage                 -100              mV
+Co
+
+
+
+              Voltage                            Relative to VTARGET
+ TTIMER1      Charger Safety Timer               Trickle Mode                      50                Min
+              Termination Time
+ TTIMER2      Charger Safety Timer               CC Mode                           480               Min
+              Termination Time
+ IEND         End of Charge Indication Current   CV Mode                           10%      15%      ICHRG
+              Ratio                                                                                  mA
+ NTC
+ VTL          Cold Temperature Fault             Charge                            2.112             V
+                                                                          0                 3.264
+              Threshold Voltage                  Discharge                         3.226
+ VTH          Hot Temperature Fault Threshold    Charge                            0.397             V
+                                                                          0                 3.264
+              Voltage                            Discharge                         0.5
+ VTE          NTC Disable Threshold Voltage      Falling Threshold                 0.2               V
+                                                 Hysteresis
+
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 13/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+ SYMBOL     DESCRIPTION                       CONDITIONS             MIN      TYP      MAX       UNITS
+ Off Mode Current
+ IBATOFF    OFF Mode Current                  BAT=3.8V                         35                μA
+ Logic
+ VIL        Logic Low Input Voltage                                            0.3               V
+ VIH        Logic High Input Voltage                                           1.5               V
+ P2WI
+ VCC        Input Supply Voltage                                               VCC-              V
+                                                                               RTC
+ fSCK       Clock Operating Frequency                                                   2000     kHZ
+ tf         Clock Data Fall Time              2.2Kohm Pull High                60                ns
+
+
+
+
+                                                                        l
+ tr         Clock Data Rise Time              2.2Kohm Pull High                100               ns
+
+
+
+
+                                                         tia
+ DCDC
+ fOSC       Oscillator Frequency              Default                          3                 MHz
+ DCDC1
+ IVIN1      Input Current                     PFM Mode                         50                μA
+                                              IDC1OUT =0
+ ILIM1      PMOS Switch Current Limit
+                                        en    PWM Mode                         2000              mA
+ IDC1OUT    Available Output Current          PWM Mode                         1400              mA
+ VDC1OUT    Output Voltage                    Default                1.6       3.0      3.4      V
+ DCDC2
+    id
+ IVIN2      Input Current                     PFM Mode                         50                μA
+                                              IDC2OUT =0
+ ILIM2      PMOS Switch Current Limit         PWM Mode                         2800              mA
+  nf
+
+ IDC2OUT    Available Output Current          PWM Mode                         2000              mA
+ VDC2OUT    Output Voltage Range                                     0.6       1.1      1.54     V
+ DCDC3
+ IVIN3      Input Current                     PFM Mode                         50                uA
+Co
+
+
+
+                                              IDC3OUT =0
+ ILIM3      PMOS Switch Current Limit         PWM Mode                         2800              mA
+ IDC3OUT    Available Output Current          PWM Mode                         2000              mA
+ VDC3OUT    Output Voltage Range                                     0.6       1.1      1.86     V
+ DCDC4
+ IVIN4      Input Current                     PFM Mode                         45                uA
+                                              IDC3OUT =0
+ ILIM4      PMOS Switch Current Limit         PWM Mode                         1200              mA
+ IDC4OUT    Available Output Current          PWM Mode                         600               mA
+ VDC4OUT    Output Voltage Range                                     0.6       1.1      1.54     V
+ DCDC5
+ IVIN5      Input Current                     PFM Mode                         45                uA
+                                              IDC3OUT =0
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 14/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ ILIM5      PMOS Switch Current Limit         PWM Mode                         2500              mA
+ IDC5OUT    Available Output Current          PWM Mode                         2000              mA
+ VDC5OUT    Output Voltage Range                                     1.0       1.5      2.55     V
+
+
+ SYMBOL      DESCRIPTION                       CONDITIONS              MIN       TYP      MAX        UNITS
+ RTC_VCC
+ VRTC_VCC    Output Voltage                    IRTC_VCC=1mA            -1%       3.0      1%         V
+ IRTC_VCC    Output Current                                                      30                  mA
+ ALDO1
+ VALDO1      Output Voltage                    I ALDO1=1mA             -1%       3.0      1%         V
+ I ALDO1     Output Current                                                      300                 mA
+ IQ          Quiescent Current                                                   60                  μA
+
+
+
+
+                                                                        l
+ PSRR        Power Supply Rejection Ratio      I ALDO1=60mA，1KHz                 TBD                 dB
+
+
+
+
+                                                       tia
+ eN          Output Noise,20-80KHz             Vo=3.3V , Io=20mA                 31                  μVRMS
+ ALDO2
+ VALDO2      Output Voltage                    I ALDO2=1mA             -1%       2.5      1%         V
+ I ALDO2     Output Current                                                      300                 mA
+ IQ          Quiescent Current
+                                        en                                       62                  μA
+ PSRR        Power Supply Rejection Ratio      I ALDO2=10mA,1KHz                 TBD                 dB
+ eN          Output Noise,20-80KHz             Vo=3.3V , Io=20mA                 31                  μVRMS
+ ALDO3
+ V ALDO3     Output Voltage                    I ALDO3=1mA             -1%       3.0      1%         V
+    id
+ I ALDO3     Output Current                                                      200                 mA
+ IQ          Quiescent Current                                                   60                  μA
+ PSRR        Power Supply Rejection Ratio      I ALDO3=10mA，1KHz                 TBD                 dB
+  nf
+
+ eN          Output Noise,20-80KHz             Vo=3.3V, Io=20mA                  43                  μVRMS
+ DLDO1
+ V DLDO1     Output Voltage                    I DLDO1=1mA             -1%       OFF      1%         V
+ I DLDO1     Output Current                                                      400                 mA
+Co
+
+
+
+ IQ          Quiescent Current                                                   56                  μA
+ PSRR        Power Supply Rejection Ratio      I DLDO1=10mA，1KHz                 TBD                 dB
+ eN          Output Noise,20-80KHz             Vo=3.3V, Io=20mA                  100                 μVRMS
+ DLDO2
+ V DLDO2     Output Voltage                    I DLDO2=1mA             -1%       OFF      1%         V
+ I DLDO2     Output Current                                                      200                 mA
+ IQ          Quiescent Current                                                   60                  μA
+ PSRR        Power Supply Rejection Ratio      I DLDO2=10mA，1KHz                 TBD                 dB
+ eN          Output Noise,20-80KHz             Vo=3.3V, Io=20mA                  100                 μVRMS
+ DLDO3
+ V DLDO3     Output Voltage                    I DLDO3=1mA             -1%       OFF      1%         V
+ I DLDO3     Output Current                                                      200                 mA
+ IQ          Quiescent Current                                                   60                  μA
+ PSRR        Power Supply Rejection Ratio      I DLDO3=10mA，1KHz                 TBD                 dB
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 15/54
+                                                                                               AXP223
+                                              Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  100               μVRMS
+ DLDO4
+ V DLDO4     Output Voltage                  I DLDO4=1mA             -1%       OFF      1%       V
+ I DLDO4     Output Current                                                    100               mA
+ IQ          Quiescent Current                                                 60                μA
+ PSRR        Power Supply Rejection Ratio    I DLDO4=10mA，1KHz                 TBD               dB
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  100               μVRMS
+ ELDO1
+ V ELDO1     Output Voltage                  I ELDO1=1mA             -1%       OFF      1%       V
+ I ELDO1     Output Current                                                    400               mA
+ IQ          Quiescent Current                                                 55                μA
+ PSRR        Power Supply Rejection Ratio    I ELDO1=10mA，1KHz                 TBD               dB
+
+
+
+
+                                                                      l
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  100               μVRMS
+
+
+
+
+                                                     tia
+ ELDO2
+ V ELDO2     Output Voltage                  I ELDO2=1mA             -1%       OFF      1%       V
+ IELDO2      Output Current                                                    200               mA
+ IQ          Quiescent Current                                                 55                μA
+ PSRR        Power Supply Rejection Ratio    I ELDO2=10mA，1KHz                 TBD               dB
+ eN          Output Noise,20-80KHz
+                                       en    Vo=3.3V, Io=20mA                  100               μVRMS
+ ELDO3
+ V ELDO3     Output Voltage                  I ELDO3=1mA             -1%       OFF      1%       V
+ I ELDO3     Output Current                                                    200               mA
+    id
+ IQ          Quiescent Current                                                 55                μA
+ PSRR        Power Supply Rejection Ratio    IELDO3=10mA，1KHz                  TBD               dB
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  100               μVRMS
+ DC5LDO
+  nf
+
+ VDC5LDO     Output Voltage                  I DC5LDO=1mA            -1%       1.1      1%       V
+ I DC5LDO    Output Current                                                    200               mA
+ IQ          Quiescent Current                                                 40                μA
+Co
+
+
+
+ PSRR        Power Supply Rejection Ratio    IDC5LDO=10mA，1KHz                 TBD               dB
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  100               μVRMS
+ LDOio0
+ V LDOio0    Output Voltage                  I LDOio0=1mA            -1%       OFF      1%       V
+ I LDOio0    Output Current                                                    100               mA
+ IQ          Quiescent Current                                                 35                μA
+ PSRR        Power Supply Rejection Ratio    I LDOio0=10mA，1KHz                TBD               dB
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  40                μVRMS
+ LDOio1
+ V LDOio1    Output Voltage                  I LDOio1=1mA            -1%       OFF      1%       V
+ I LDOio1    Output Current                                                    100               mA
+ IQ          Quiescent Current                                                 35                μA
+ PSRR        Power Supply Rejection Ratio    I LDOio1=10mA，1KHz                TBD               dB
+ eN          Output Noise,20-80KHz           Vo=3.3V, Io=20mA                  40                μVRMS
+ DC1SW
+AXP223 Datasheet(Revision1.0)    Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 16/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ RDC1SW      Internal Ideal Resistance         PIN to PIN,DCDC1 ,                160               mΩ
+                                               DC1SW
+ CHGLED
+ RDC1SW      Internal Ideal Resistance         Vin =0.3V                         2000              mΩ
+
+
+
+
+                                                                        l
+                                                       tia
+                                         en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 17/54
+                                                                                                    AXP223
+                                                   Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                                           7. Pin List
+
+ Num      Name                  Type       Condition        Description
+ 1        ELDOIN                PI                          ELDO Input source
+ 2        ELDO2                 O                           Output Pin of ELDO2
+
+ 3        ELDO3                 O                           Output Pin of ELDO3
+ 4        DC5LDO                O                           Output Pin of DC5LDO
+ 5        DCDC5                 I                           DC-DC5 feedback pin
+ 6        PGND5                 G                           NMOS Ground for DCDC5
+
+
+
+
+                                                                            l
+ 7,8      LX5                   IO                          Inductor Pin for DCDC5
+
+
+
+
+                                                          tia
+ 9        VIN5                  PI                          DCDC5 input source
+ 10       DC5SET                I                           Setting DCDC5 Output Voltage
+                                                            VBUS to IPSOUT Selection
+                                           Input            GND: IPSOUT selects VBUS
+                                                            High: IPSOUT does not select VBUS
+ 11       N_VBUSEN              IO
+                                         en                 VBUS to IPSOUT Selection
+                                           Output           IPSOUT selects VBUS : GND
+                                                            IPSOUT does not select VBUS: High
+                                                            Power On-Off key input，Internal 100k pull high to
+ 12       PWRON                 I
+    id
+                                                            VINT
+ 13       VIN1                  PI                          DCDC1 Input Source
+ 14       LX1                   IO                          Inductor Pin for DCDC1
+ 15       PGND1                 G                           NMOS GND for DCDC1
+  nf
+
+ 16       DLDO3                 O                           Output Pin of DLDO3
+ 17       DLDO2                 O                           Output Pin of DLDO2
+ 18       DLDOIN                PI                          DLDO Input Source
+Co
+
+
+
+ 19       DLDO1                 O                           Output Pin of DLDO1
+ 20       DLDO4                 O                           Output Pin of DLDO4
+ 21       DCDC1                 I                           DC-DC1 feedback pin
+ 22       DC1SW                 O                           DCDC1 Switch Output Pin
+ 23       VIN2                  PI                          DCDC2 Input Source
+ 24,25    LX2                   IO                          Inductor Pin for DCDC2
+ 26，27    PGND2                 G                           NMOS Ground for DCDC2
+ 28       DCDC2                 I                           DC-DC2 Feedback Pin
+ 29       IRQ/WAKEUP            IO                          IRQ Output or Wakeup
+                                                            Battery Temperature Sensor Input or an External
+ 30       TS                    I
+                                                            ADC Input
+                                                            GPIO1
+ 31       GPIO1                 IO         REG 92H[2:0]
+                                                            Low noise LDO
+ 32       ALDO1                 O                           Output Pin of ALDO1
+
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 18/54
+                                                                                                      AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ Num      Name                  Type       Condition       Description
+ 33       ALDOIN                PI                         ALDO Input Source
+ 34       ALDO2                 O                          Output Pin of ALDO2
+ 35       VREF                  O                          Internal reference voltage
+ 36       ALDO3                 O                          Output pin of ALDO3
+                                                           GPIO0
+ 37       GPIO0                 IO         REG 90H[2:0]
+                                                           Low noise LDO
+ 38       DCDC3                 I                          DC-DC3 feedback pin
+ 39       VIN3                  PI                         DCDC3 Input Source
+ 40，41    LX3                   IO                         Inductor Pin for DCDC3
+ 42       PGND3                 G                          NMOS Ground for DCDC3
+ 43       PWROK                 O                          Power Good Indication Output
+
+
+
+
+                                                                           l
+                                                          tia
+                                                           Clock pin for serial interface. Normally, it connects a
+ 44       SCK                   I
+                                                           2.2K resistor to 3.3V I/O power
+                                                           Data pin for serial interface. Normally, it connects a
+ 45       SDA                   IO
+                                                           2.2K resistor to 3.3V I/O power
+ 46       VCC_RTC               O                          Output Pin of VCC_RTC
+ 47       VINT                  PO
+                                         en                Internal logic power, 1.8V
+ 48       VBUS                  PI                         VBUS input
+                                                           PWM Charger Current Sense Resistance Positive
+ 49       BATSENSE              I
+                                                           Input
+                                                           PWM Charger Current Sense Resistance Negative
+    id
+ 50       LOADSENSE             I
+                                                           Input
+ 51       N_BATDRV              O                          BAT to PS extern PMOS driver
+ 52       CHGLED                O                          charger status indication
+  nf
+
+ 53,54    IPSOUT                PO                         System power source
+ 55，56    ACIN                  PI                         Adapter input
+                                                           PWM Charger Current Limite Sense Resistance
+ 57       CHSENSEP              I
+Co
+
+
+
+                                                           Positive Input
+                                                           PWM Charger Current Limite Sense Resistance
+ 58       CHSENSEN              I
+                                                           Negative Input
+ 59       PGND_CHG              G                          NMOS Ground for PWM Charger
+ 60,61    LX_CHG                IO                         Inductor Pin for PWM Charger
+ 62,63    VIN_CHG               I                          Charger Input source
+ 64       VIN4                  I                          DCDC4 input source
+ 65       LX4                   IO                         Inductor Pin for DCDC4
+ 66       PGND4                 G                          NMOS Ground for DCDC4
+ 67       DCDC4                 I                          Feed back to DCDC4
+ 68       ELDO1                 O                          Output Pin of ELDO1
+                                                           Exposed Pad, need to be connected to system
+ 69       EP                    G
+                                                           ground
+
+
+
+
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved           PAGE 19/54
+                                                                                                          AXP223
+                                                         Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                                        8. Block Diagram
+
+                  VBUS                                                                      IPSOUT
+
+                  ACIN
+
+              N_VBUSEN
+
+                   BAT                                     IPS                 RTC_LDO      RTC_LDO
+              N_BATDRV
+
+              BATSENSE
+             LOADSENSE
+                                                                                            ALDOIN
+                                   Flash
+              CHSENSEN                                                                       ALDO1
+                                  charger                                       ALDO
+              CHSENSEP                                                                       ALDO2
+                                                                                             ALDO3
+                CHGLED
+
+
+
+
+                                                                                        l
+                LX_CHG                                                                      DC1SW
+                                                                                            DCDC1
+
+
+
+
+                                                                    tia
+                LX_CHG                                                         DC-DC1       LX1
+                                                                                            VIN1
+               VIN_CHG                                                                      PGND1
+
+               VIN_CHG
+                                                                                            DCDC2
+                                                                                            LX2
+                PWRON                                                                       LX2
+                                                                               DC-DC2
+                                                                                            VIN2
+                                                                                            PGND2
+                                                   en                                       PGND2
+
+                                                                                            DCDC3
+                                                                                            LX3
+                    IRQ                                                                     LX3
+                   SCK          Serial Interface                               DC-DC3
+                                                                                            VIN3
+                   SDA                                                                      PGND3
+                                                       Control Logic
+
+
+                                   Bat                                                      DCDC4
+    id
+                    TS          Temperature                                                 LX4
+                                                                               DC-DC4
+                                  Monitor                                                   VIN4
+                                                                                            PGND4
+
+                  VREF          Reference                                                   DC5LDO
+                  VINT           Voltage                                                    DCDC5
+                                                                                            LX5
+  nf
+
+                                                                               DC-DC5       LX5
+                                                                                            VIN5
+                                Output voltage                                              PGND5
+                 PWROK             monitor                                                  DC5SET
+
+                                                                                            DLDOIN
+                                                                                            DLDO1
+                  GPIO0                                                         DLDO        DLDO2
+                                   GPIO
+Co
+
+
+
+                  GPIO1                                                                     DLDO3
+                                                                                            DLDO4
+                                                         Register
+                                                                                            ELDOIN
+                                                                                            ELDO1
+                                                                                ELDO
+                                                        12 bit ADC                          ELDO2
+                                                      Current Monitor                       ELDO3
+                                                      Voltage Monitor
+                                                    Temperature Monitor
+
+
+
+
+                                                   Figure 8-1. Block Diagram
+
+
+
+
+AXP223 Datasheet(Revision1.0)          Copyright © 2015 X-Powers Limited. All Rights Reserved             PAGE 20/54
+                                                                                                     AXP223
+                                                   Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                         9. Control and Operation
+Once AXP223 is powered on, SCK/SDA pin of P2WI will be pulled up to IO Power and then Host can adjust and
+monitor AXP223 with rich feedback information.
+
+Remarks: “Host” here refers to system processor.
+Remarks: “External Power” below includes ACIN and VBUS input.
+
+
+9.1. Power On/Off & Reset
+
+
+
+
+                                                                            l
+Power Enable Key (PEK)
+
+
+
+
+                                                          tia
+The Power Key (PEK) can be connected between PWRON pin and GND of AXP223. AXP223 can automatically
+identify the four status(Long-press ,Short-press ,Key Down ,Key Up) and then correspond respectively.
+
+Power on
+Power on sources include:
+                                          en
+(1).ACIN、VBUS Insert
+(2).PEK
+(3).IRQ Lower-level
+    id
+AXP223 can be powered on by pressing and holding PEK for a period of time that longer than “ONLEVEL”. In
+practice, the alarm output signal can be connected to IRQ for AXP223 power on: when the alarm signal is valid
+(low level), AXP223 will power on.
+  nf
+
+After power on, DC-DC and LDO will be soft booted in preset timing sequence, and then either Host or PWREN pin
+can enable/disable corresponding power.
+
+Power Off
+Co
+
+
+
+When you push-and-hold PEK longer than IRQLEVEL, HOST can write “1” into“REG32H [7]” to inform AXP223 to
+shutdown, which can disable all power output except VCC-RTC.
+
+System power-off is initiated whenever the following conditions occur:
+1. input voltage is too low( Low-Power Protection)
+2. Power output voltage(DCDC) is too low due to overload( Overload Protection)
+3. Input voltage is too high( Overvoltage Protection)( See more details in chapter “ Intelligent Power Select”
+4. Push PEK longer more than OFFLEVEL( Default 6s), and system will cut off all power output except VCC-RTC
+    ( there is no need for an extra RESET key)
+
+Remarks: With the automatic protection mechanism, AXP223 can protect the whole system by preventing
+components from non-reversible damage due to system abnormality.
+
+Sleep and wakeup
+When the running system needs to enter Sleep mode, Maybe one or several power outputs should be disabled or
+
+AXP223 Datasheet(Revision1.0)       Copyright © 2015 X-Powers Limited. All Rights Reserved           PAGE 21/54
+                                                                                                  AXP223
+                                                 Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+changed to other voltage. Wakeup can be initiated by the following sources:
+(1).ACIN insert/remove (REG40H[6:5] is set to 1)
+(2).VBUS insert/remove (REG40H[3:2] is set to 1)
+(3).PEK press-and-hold (REG42H[0] is set to 1)
+(4).PEK falling edge (REG44H[5] is set to 1)
+(5).Battery low power warning level2 (REG43H[1:0] is set to 1)
+(6).Detection of rising/falling edge when GPIO[1:0] functions input (REG4CH[1:0],REG90H[7:6] and REG92H[7:6]
+are set to 1)
+(7).Software wakeup (REG31H[5] is set to 1)
+(8).IRQ wakeup (REG8FH[7] is set to 1)
+These sources will make the all PMU power outputs resume to the default voltage, and all shutdown powers will
+resume by the power up sequence.
+
+
+
+
+                                                                         l
+See the control process under sleep and wakeup modes as below:
+
+
+
+
+                                                        tia
+                                    Write “1” to REG31H[3] to start
+                                    the Wakeup, and PMU will
+                                    record the configuration of
+                                    REG10H, REG12H,REG13H
+                                        en
+                                    Write REG10H, REG12H,
+                                    REG13H, Disable corresponding
+                                    power or modify the voltage
+    id
+
+                                     Sleep and wait to be Wakeup
+  nf
+
+
+                                                        N
+Co
+
+
+
+                                              Wakeup
+                                              sources
+
+                                                    Y
+
+                                    All power resume to the
+                                    default voltage value
+
+
+
+System Reset and Output Monitoring (PWROK)
+The PWROK pin can be used as the reset signal of application system. During AXP223 startup, PWROK outputs low
+level, which will be pulled high to startup the system after output voltage reaches the regulated value.
+
+When application system works normally, AXP223 will be always monitoring the voltage and load status. If
+overload or under-voltage occurs, the PWROK will instantly output low level to reset the system and prevent
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 22/54
+                                                                                                        AXP223
+                                                      Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+malfunction or data errors.
+
+
+
+
+9.2. Power Path Management (IPSTM)
+
+The input sources of AXP223 include Li- Battery, external power ACIN (such as AC adapter or USB VBUS input). IPS
+can select the proper power allotting method according to external power and Li-Battery status.
+o        If only Li- Battery is available, and no external power input, Li- Battery is used for power input;
+o        If external power is available (VBUS or ACIN), it is preferred in power supply;
+o        If Li- Battery is available, it will “Seamlessly” switch to Li- Battery once external power is removed;
+o        When both VBUS and ACIN are available, ACIN will be applied to supply power in priority, and Li- Battery
+will be charged;
+
+
+
+
+                                                                               l
+o        If the current of ACIN path is not enough, VBUS will be enabled to achieve ACIN/VBUS common power
+
+
+
+
+                                                              tia
+supply;
+o        If the current is still insufficient, charge current will be reduced to zero, and Battery is used for one of
+power sources;
+
+Host can set IPS parameters and read the feedback by visiting internal registers in AXP223 via P2WI.
+                                             en
+Voltage-Limit/ Current-Limit Mode and Direct Mode
+In order not to affect the USB communication, VBUS is always working under VBUS Voltage-Limit mode by default.
+In this mode, AXP223 ensures that VBUS voltage remains above a configurable reference voltage VHOLD which can
+meet the USB specification. The default VHOLD is 4.4V, and is adjustable by Reg30H [5:3] register.
+    id
+If the system need to limit the current obtained from USB VBUS, a current-limit mode is provided (See REG30H [1]
+register), the current value can be set in REG30H[1:0] as 900mA,500mA, or unlimited.
+  nf
+
+If the system just utilizes the USB for power supply rather than communication, or the USB power adapter is
+utilized, AXP223 can be set to “VBUS Direct Mode” by modifying register REG30H[6], and then AXP223 will give
+priority to the application power demand. When the drive ability of USB Host is insufficient or system power
+Co
+
+
+
+consumption is large so that the VBUS voltage is lower than VHOLD, AXP223 will release IRQ to indicate the weak
+power supply ability of Host VBUS, which may affect USB communication, and then Host software will follow up.
+
+AXP223’s Reaction to External Power Supply Plug-in
+AXP223 can automatically detect the plug-in of external powers and judge whether the power is usable or not.
+The result will be set in the corresponding registers, and IRQ will be released to inform the Host at the same time.
+
+The following table has listed the status bits and meanings of external power registers.
+
+
+Register Status Bits          Description
+REG00H[7]                     Indicating the presence of external ACIN
+REG00H[6]                     Indicating whether the external ACIN is usable or not
+REG00H[5]                     Indicating the presence of external VBUS
+REG00H[4]                     Indicating whether the external VBUS is usable or not
+
+AXP223 Datasheet(Revision1.0)          Copyright © 2015 X-Powers Limited. All Rights Reserved           PAGE 23/54
+                                                                                                        AXP223
+                                                      Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+REG00H[3]                   Indicating whether the VBUS voltage is above VHOLD when used
+REG00H[1]                   Indicating whether ACIN/VBUS short circuits on PCB or not
+REG00H[0]                   Indicating whether the system is triggered to startup by ACIN/VBUS or not
+
+
+The status bit of “indicating whether the VBUS voltage is above VHOLD or not when used” enables the Host to judge
+when it receives IRQ7(indicating weak supply ability)whether VBUS is pulled low by system load input or the
+external power itself is below VHOLD, which may facilitate Host software to decide either to keep on working in
+Voltage-Limit mode or switch to Direct mode.
+
+When to Select VBUS as Input Power
+N_VBUSEN and register REG30H[7]、REG30H[2]、REG8F[4] is used to determined whether VBUS be used as power
+supply.
+
+
+
+
+                                                                              l
+                                                             tia
+ REG30_[7]             REG8F_[4]               N_VBUSEN                REG30H[2]            Selected or not
+ 0                     0                       High                    0                    No
+ 0                     0                       Low                     1                    Yes
+ 0                     1                       High                    X                    No
+ 0                     1                       Low                     X                    Yes
+ 1                     X
+                                           en  X                       X                    Yes
+Note:”X” indicates the arbitrary status and the arbitrary value.
+
+Low-Power Protection (Automatic Power off)
+    id
+A XP223 can set the automatic shutdown voltage VOFF and compare VOFF with ALDOIN. if VOFF is lower than
+ALDOIN,AXP223 will automatically shutdown, and cut all power outputs except VCC-RTC.
+The default value of VOFF can be set in REG31H Bit[2:0].
+  nf
+
+Over-Voltage Protection
+If the external power voltage exceeds 6.3V, AXP223 will release IRQ1/4 for indication. If the external power voltage
+exceeds 7V, AXP223 will automatically shutdown the system.
+Co
+
+
+
+9.3. Adaptive Flash Charger
+
+AXP223 integrates an adaptive current/voltage PWM charger to automatically control the charge cycle, with a
+built-in safety clock capable of automatic charge termination without processor intervention. This charger features
+automatic charge current scaling in accordance with the system power consumption, as well as Battery detection,
+trickle charge and activation. In addition, the built-in temperature detection circuit can automatically stop the
+charge current when the temperature is too high or too low.
+
+Adaptive Charge Startup
+The default state of the charger is “Enable”. (It can be programmed via registers. Refer to register REG33H.) When
+external power is plugged in, AXP223 will automatically start the charge, and send IRQ to Host for indication. At
+the same time, CHGLED pin will output low level to drive external LED to indicate the charging state.
+
+
+AXP223 Datasheet(Revision1.0)         Copyright © 2015 X-Powers Limited. All Rights Reserved            PAGE 24/54
+                                                                                                         AXP223
+                                                     Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+Charge Voltage/Current
+
+
+
+                             VTRGT
+
+
+                             ICHRG
+
+
+
+
+                             VTRKL
+
+
+
+
+                                                                               l
+                                                             tia
+                              ITRKL
+
+
+
+
+Two Symbolic Voltages
+                                           en
+VTRGT=charge target voltage. The VTRGT is 4.2V by default, which can be set by register (Refer to“REG33H[6:5]”) . At
+the same time, AXP223 will automatically adjust the charge target voltage when external power voltage is low.
+    id
+VRCH=automatic recharge voltage. VRCH=VTRGT-0.1V.
+
+Charge Current
+The charge current is 450mA or 1200mA by default, which can be set by REG33H[3:0].
+  nf
+
+
+Charge Process
+If the Battery voltage is lower than 3.0V, the charger will automatically enter the pre-charge mode, with charge
+Co
+
+
+
+current be 1/10 of the preset value. If the Battery voltage is still below 3.0V 40 minutes later (adjustable, see
+“REG34H”), charger will automatically enter the Battery activate mode. Refer to “ Battery Activate Mode” section
+for details.
+
+Once the Battery voltage exceeds 3.0V, the charger enters constant current mode. If the charge current is below
+65% of the preset value, the system will release IRQ17 to indicate that “drive ability of external power is
+insufficient, as a result, the charge current is lower than the preset value, which may lead to longer charge time, so
+stronger power is preferred, or the power-consuming functions should be disabled to shorten the charge time.”
+
+When the Battery voltage reaches the VTRGT, the charger will switch from the constant current mode to constant
+voltage mode, and the charge current will fall.
+
+When the charge current is lower than 10% or 15% (adjustable, see register “REG33H”) of the preset value, a
+charge cycle ends, and AXP223 will release IRQ13 while the CHGLED pin will stop indicating the charging state.
+When the Battery voltage is below VRCH again, the automatic charge will restart, and IRQ12 will be released.
+
+AXP223 Datasheet(Revision1.0)         Copyright © 2015 X-Powers Limited. All Rights Reserved             PAGE 25/54
+                                                                                                        AXP223
+                                                    Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+Battery Activate Mode
+At the entering the Battery activate mode from either pre-charge mode or constant current mode (the timer
+expires), AXP223 will release IRQ10 in both cases to indicate that the Battery may be damaged.
+
+In Battery activate mode, the charger always inputs relatively low current to batteries. AXP223 will exit activate
+mode and release IRQ11 only if the Battery voltage has reached VRCH.
+
+AXP223 will indicate whether the charger is in Battery activate mode or not in register REG01H.
+
+CHGLED
+CHGLED pin is used to indicate charge state and warning. There are four states, namely, charging, not charging,
+Battery abnormal warning, and external power over-voltage warning. CHGLED is NMOS Open Drain output, so a
+
+
+
+
+                                                                              l
+LED can be directly driven by a current-limit resistor to show the four states. The following table has displayed its
+
+
+
+
+                                                            tia
+two operation modes.
+
+Type A
+Status                   Reaction                 Description
+Charging                 Low level
+                                           en
+Not Charging             High resistance
+Battery abnormality      25% duty 1Hz flicker     The Charger enter Battery activation mode, or Battery
+                                                  temperature is too high/low
+Over voltage             25% duty 4Hz flicker     The external input voltage source is too high
+    id
+Type B
+Status                   Reaction                 Description
+  nf
+
+Charging                 25% duty 1Hz flicker
+Not Charging             High resistance
+Battery abnormality      25% duty 1Hz flicker     The Charger enter Battery activation mode, or Battery
+                                                  temperature is too high/low, or the output voltage is too high
+Co
+
+
+
+Non Battery              Low level                Non Battery access
+
+
+Battery Temperature Detection
+AXP223 can connect a temperature-sensitive resistor via the TS pin to monitor the Battery temperature when the
+Battery is charging or discharging. The diagram is shown below.
+
+
+
+
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved             PAGE 26/54
+                                                                                                             AXP223
+                                                     Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                        REG39/3DH
+                     Li BAT                         VTH
+                               BAT
+        10uF
+               C2
+                               TS
+                         NTC                                                            If be low, suspend
+                                        REG38/3CH                                           Charger or
+                                                 VTL                                    Warning with IRQ
+               GND
+
+
+
+                                                  VTE
+
+
+
+
+                                                                               l
+                                                             tia
+In the diagram above, VTH/VTL refer to the high temperature threshold and low temperature threshold, which is
+programmable via registers REG38H/39H/3CH/3DH respectively. VTE=0.2V. The temperature-sensitive resistor is
+                                           en
+suggested to choose the NTC temperature-sensitive resistor which is 10Kohm and 1% accuracy at 25℃. AXP223
+will send constant current via TS pin, and the current can be set as 20uA、40uA、60uA、and 80uA (see register
+REG84H) to adapt to different NTC resistors. When the current goes through the temperature-sensitive resistor, a
+test voltage is generated, which will be measured by ADC, and compared with regulated value to release
+    id
+corresponding IRQ or suspend the charge.
+
+If the resistance value of temperature-sensitive resistor is too high or too low, the extra resistors can be serial or
+parallel to expand the detect ranges.
+  nf
+
+
+If the Battery is free from temperature-sensitive resistor, TS pin can be linked to the ground, and in that case,
+AXP223 will automatically disable the Battery temperature monitoring function.
+Co
+
+
+
+Battery Detection
+AXP223 will automatically detect the Battery presence, record the result in registers (refer to REG01H) and release
+IRQ8, IRQ9.
+
+The Battery detection can be enabled and disabled by Host. (Refer to register REG32H.)
+
+
+
+
+9.4. Multi-Power Outputs
+
+The following table has listed the multi-power outputs and their functions of AXP223.
+                                                             Startup                                  Load
+Output Path             Type            Default Voltage                          Application
+                                                             Sequence                                 Capacity(Max)
+DCDC1                   BUCK            3.0V                 1                   3.0V I/O             1400 mA
+
+AXP223 Datasheet(Revision1.0)         Copyright © 2015 X-Powers Limited. All Rights Reserved                 PAGE 27/54
+                                                                                                     AXP223
+                                                    Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+DCDC2              BUCK                1.1V                1                   1.1V CPU          2000 mA
+DCDC3              BUCK                1.1V                1                   1.1V GPU          2000 mA
+DCDC4              BUCK                1.1V                1                   1.1V Core         600mA
+DCDC5              BUCK                1.5/DC5SET          1                   1.5V DDR3         2000mA
+RTC-LDO            LDO                 3.0V                1                   RTC               30 mA
+ALDO1              LDO                 3.0V                1                   N/A               300 mA
+ALDO2              LDO                 2.5V                1                   N/A               300 mA
+ALDO3              LDO                 3.0V                1                   N/A               200mA
+LDOIO0             LDO                 OFF                 OFF                 N/A               100 mA
+LDOIO1             LDO                 OFF                 OFF                 N/A               100 mA
+DLDO1              LDO                 OFF                 OFF                 N/A               400 mA
+DLDO2              LDO                 OFF                 OFF                 N/A               200 mA
+
+
+
+
+                                                                            l
+DLDO3              LDO                 OFF                 OFF                 N/A               200mA
+
+
+
+
+                                                           tia
+DLDO4              LDO                 OFF                 OFF                 N/A               100 mA
+ELDO1              LDO                 OFF                 OFF                 N/A               400 mA
+ELDO2              LDO                 OFF                 OFF                 N/A               200 mA
+ELDO3              LDO                 OFF                 OFF                 N/A               200mA
+DC5LDO             LDO                 1.1V                1                   N/A               200mA
+DC1SW              Switch              OFF
+                                          en               OFF                 N/A               400mA
+
+
+AXP223 includes five synchronous step-down DC-DCs, fourteen LDOs, two switches, as well as multiple timing and
+controlling configuration. The work frequency of DC-DC is 3MHz by default, which is adjustable via registers.
+External small inductors and capacitors can be connected as well. In addition, 5-ch DC-DCs can be set in fixed PWM
+    id
+mode or auto mode (automatically switchable according to the load). See register REG80H.
+
+DC-DC1/2/3/4/5
+  nf
+
+DCDC1 output voltage range is from 1.6 V to 3.4V, DCDC2/4 output voltage range is range from 0.6V to 1.54V,
+DCDC3 output voltage range is range from 0.6V to 1.86V, and DCDC5 output voltage range is range from 1.0V to
+2.55V which also can be programmed via registers.DCDC5 voltage configuration is depended on the DC5SET pin:
+Co
+
+
+
+DC5SET Status                Low                          Floating                     High
+DCDC5 Voltage                1.5V                         1.2V                         1.35V
+
+
+Small ESR ceramic capacitors above 10uF X7R are recommended to be the DCDC output capacitors; 1.5uH inductor
+is recommended. The saturation current of inductors used must be larger than 50% of the largest demanded
+current in the circuit.
+
+VCC-RTC
+VCC-RTC is always on to provide constant power for the RTC applications, the maximum value of load current is
+30mA.
+
+ALDO1/2/3
+Low noise LDO, load current is 300mA/300mA/200mA, it can provide power for the analog circuit.
+
+
+
+AXP223 Datasheet(Revision1.0)       Copyright © 2015 X-Powers Limited. All Rights Reserved           PAGE 28/54
+                                                                                                       AXP223
+                                                   Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+LDOIO0/LDOIO1
+Low noise LDO, load current is 100mA.
+
+DLDO1/DLDO2/DLDO3/DLDO4
+DLDO1/DLDO2/DLDO3/DLDO4 are general LDOs, the load currents are respectively 400mA/200mA/200mA/100mA.
+
+ELDO1/ELDO2/ELDO3
+ELDO1/ELDO2/ELDO3 are general LDOs, the load currents are respectively 400mA/200mA/200mA.
+
+DC5LDO
+The power supply of DC5LDO is DCDC5, the load current is 200mA.
+
+DC1SW
+
+
+
+
+                                                                            l
+The power supply of DC1SW is DCDC1,its equivalent resistor is 160mOhm.
+
+
+
+
+                                                           tia
+Soft Start
+All DC-DCs and LDOs support soft start to avoid the impact of dramatic current change on the input path during
+system boot stage.
+                                          en
+All DC-DCs do not require external Schottky diodes and resister divider feedback circuits. If a certain DC-DC is
+unnecessary in application, just float the corresponding LX pins.
+    id
+9.5. E-GaugeTM system
+
+The multiple 12-bit ADCs in AXP223 can measure Battery voltage, as well as Battery current. AXP223 integrates
+  nf
+
+dual-mode power gauge system. In simple mode, it delivers relatively high compatibility with various batteries; in
+the high accuracy mode, it is capable of parameter optimization for the certain battery and provides up to 2%
+accuracy power gauge.
+Co
+
+
+
+The Enable state controlling and sampling rate of each ADC can be set via register 84H. The sampling results will
+be saved in corresponding registers, register REG00H[2] is used to indicate the Battery charge/discharge current
+directions.
+
+
+ Channel                                            000H                 STEP                 FFFH
+ Battery Voltage                                    0mV                  1.1mV                4.5045V
+ Bat discharge current                              0mA                  1mA                  4.095A
+ Bat charge current                                 0mA                  1mA                  4.095A
+ Internal temperature                               -267.7℃              0.1℃                 165.8℃
+ TS pin input                                       0mV                  0.8mV                3.276V
+
+
+
+
+AXP223 Datasheet(Revision1.0)       Copyright © 2015 X-Powers Limited. All Rights Reserved             PAGE 29/54
+                                                                                                         AXP223
+                                                    Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+9.6. Multi-Function Pin Description
+
+GPIO[1:0]
+Can be defined as GPIO[1:0], or LDO, etc. Please refer to REG90H-92H Instruction for details
+
+CHGLED
+Features charge state indication, over-temperature/over-voltage warning, and motor-drive functions. When
+REG32H[2] is 0, the maximum load current of this pin is 100mA, and it can drive motors directly when a small
+motor is connected to 3.3V power with current-limiting resistors connected. When REG32H[2] is 1,the pin is used
+to indicate the charging status and warning including over-voltage, over-temperature, etc.
+
+
+
+
+                                                                             l
+9.7. Timer
+
+
+
+
+                                                           tia
+AXP223 features an internal timer, whose values can be modified via register REG8AH[6:0]. The minimum unit of
+timer is one minute, and REG8AH[7] will be set after timer timeout.
+                                          en
+9.8. Interrupt
+
+Host can communication with AXP223 registers via the P2WI, with speed up to 2MHz, and support continue
+    id
+read/write operation.
+
+When certain events occur, AXP223 will inform Host by pulling down the IRQ interrupt mechanism, and the
+  nf
+
+interrupt state will be stored in interrupt state registers (See registers REG48H, REG49H, REG4AH, REG4BH and
+REG4CH). The interrupt can be cleared by writing 1 to corresponding state register bit. When there is not interrupt,
+IRQ output will be pulled high (51K resistance higher through the external). Each interrupt can be masked via
+interrupt control registers (Refer to registers REG40H, REG41H, REG42H, REG43H, and REG44H).
+Co
+
+
+
+ Bit                   IRQ        DESCRIPTION               Bit                IRQ        DESCRIPTION
+ REG48_[7]             IRQ1       ACIN over voltage         REG4B_[7]          Reserved
+ REG48_[6]             IRQ2       ACIN insert               REG4B_[6]
+ REG48_[5]             IRQ3       ACIN remove               REG4B_[5]
+ REG48_[4]             IRQ4       VBUS over voltage         REG4B_[4]
+ REG48_[3]             IRQ5       VBUS insert               REG4B_[3]
+ REG48_[2]             IRQ6       VBUS remove               REG4B_[2]
+ REG48_[1]             IRQ7       VBUS lower than VHOLD     REG4B_[1]          IRQ19      Battery low level
+                                                                                          warning1
+ REG48_[0]             reversed                             REG4B_[0]          IRQ20      Battery low level
+                                                                                          warning2
+ REG49_[7]             IRQ8       Battery present           REG4C_[7]          IRQ21      Timer finish
+ REG49_[6]             IRQ9       Battery remove            REG4C_[6]          IRQ22      PEK rising edge
+
+
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved              PAGE 30/54
+                                                                                                    AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ REG49_[5]           IRQ10      Battery active mode      REG4C_[5]          IRQ23      PEK falling edge
+ REG49_[4]           IRQ11      Exit Battery active      REG4C_[4]          Reserved
+                                mode
+ REG49_[3]           IRQ12      Charging                 REG4C_[3]
+ REG49_[2]           IRQ13      Charge finish            REG4C_[2]
+ REG49_[1]           IRQ14      Battery over             REG4C_[1]          IRQ24      GPIO1 edge trigger
+                                temperature
+ REG49_[0]           IRQ15      Battery under            REG4C_[0]          IRQ25      GPIO0 edge trigger
+                                temperature
+ REG4A_[7]           IRQ16      IC over temperature
+ REG4A_[6]
+ REG4A_[5]
+
+
+
+
+                                                                          l
+ REG4A_[4]           Reserved
+
+
+
+
+                                                         tia
+ REG4A_[3]
+ REG4A_[2]
+ REG4A_[1]           IRQ17      PEK short press
+ REG4A_[0]           IRQ18      PEK long press
+                                        en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)     Copyright © 2015 X-Powers Limited. All Rights Reserved            PAGE 31/54
+                                                                                                  AXP223
+                                                 Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+                                                                                     10. Register
+
+10.1. Control Register List
+
+ Address                 Description                                                 R/W        Default
+ 00                      Status REG                                                  R
+ 01                      Mode and charge status REG                                  R
+ 04-0F                   Data cache REG                                              R/W        00H
+ 10                      DCDC1/2/3/4/5&ALDO1/2&DC5LDO Control REG                    R/W        BFH
+
+
+
+
+                                                                         l
+ 12                      ELDO1/2/3&DLDO1/2/3/4&DC1SW Control REG                     R/W        00H
+
+
+
+
+                                                        tia
+ 13                      ADLDO3 woke mode REG                                        R/W        01H
+ 15                      DLDO1 Voltage Set REG                                       R/W        00H
+ 16                      DLDO2 Voltage Set REG                                       R/W        00H
+ 17                      DLDO3 Voltage Set REG                                       R/W        00H
+ 18                      DLDO4 Voltage Set REG                                       R/W        00H
+ 19
+                                       en
+                         ELDO1 Voltage Set REG                                       R/W        00H
+ 1A                      ELDO2 Voltage Set REG                                       R/W        00H
+ 1B                      ELDO3 Voltage Set REG                                       R/W        00H
+ 1C                      DC5LDO Voltage Set REG                                      R/W        00H
+    id
+ 21                      DC-DC1 Voltage Set REG                                      R/W        00H
+ 22                      DC-DC2 Voltage Set REG                                      R/W        00H
+ 23                      DC-DC3 Voltage Set REG                                      R/W        00H
+ 24                      DC-DC4 Voltage Set REG                                      R/W        00H
+  nf
+
+ 25                      DC-DC5 Voltage Set REG                                      R/W        00H
+ 27                      DC-DC2/3 Ramp control REG                                   R/W        00H
+ 28                      ALDO1 Voltage Set REG                                       R/W        00H
+Co
+
+
+
+ 29                      ALDO2 Voltage Set REG                                       R/W        00H
+ 2A                      ALDO3 Voltage Set REG                                       R/W        00H
+ 30                      VBUS-IPSOUT Path control REG                                R/W        60H
+ 31                      Wakeup,VOFF and power off control REG                       R/W        03H
+ 32                      Power off, Battery detection and CHGLED REG                 R/W        43H
+ 33                      Charge control REG1                                         R/W        C6H
+ 34                      Charge control REG2                                         R/W        45H
+ 35                      Charge control REG3                                         R/W        0EH
+ 36                      PEK parameter Set REG                                       R/W        5DH
+ 37                      DCDC converter work frequency REG                           R/W        08H
+ 38                      Battery charge, under temperature warning Set REG           R/W        A5H
+ 39                      Battery charge, over temperature warning Set REG            R/W        1FH
+ 3C                      Battery discharge, under temperature warning Set REG        R/W        FCH
+ 3D                      Battery discharge, over temperature warning Set REG         R/W        16H
+
+AXP223 Datasheet(Revision1.0)    Copyright © 2015 X-Powers Limited. All Rights Reserved           PAGE 32/54
+                                                                                                    AXP223
+                                                 Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ Address                   Description                                                R/W         Default
+ 80                        DCDC work mode Set REG                                     R/W         80H
+ 82                        ADC Enable Set REG1                                        R/W         E0H
+ 84                        ADC Sample rate, TS pin Control REG                        R/W         32H
+ 85                        TS ADC sample rate Set REG                                 R/W         00H
+ 8A                        Timer Set REG                                              R/W         00H
+ 8C/8D                     PWREN Set REG                                              R/W         00H
+ 8F                        Over temperature shutdown control REG                      R/W         01H
+
+
+
+
+10.2. GPIO Set Register List
+
+
+
+
+                                                                         l
+                                                         tia
+ Address     Description                                                        R/W          Default
+ 90          GPIO0 Set REG                                                      R/W          07H
+ 91          GPIO0 LDO mode output voltage Set REG                              R/W          1FH
+ 92          GPIO1 control REG                                                  R/W          07H
+ 93
+                                           en
+             GPIO1 LDO mode output voltage Set REG                              R/W          1FH
+ 94          GPIO[1:0] signal REG                                               R/W          00H
+ 97          GPIO[1:0] pull down Set REG                                        R/W          00H
+    id
+10.3. Interrupt Register List
+  nf
+
+ Address       Description                                                       R/W          Default
+ 40            IRQ enable Set REG1                                               R/W          D8H
+ 41            IRQ enable Set REG2                                               R/W          FFH
+ 42            IRQ enable Set REG3                                               R/W          03H
+Co
+
+
+
+ 43            IRQ enable Set REG4                                               R/W          03H
+ 44            IRQ enable Set REG5                                               R/W          00H
+ 48            IRQ status REG1                                                   R/W          00H
+ 49            IRQ status REG2                                                   R/W          00H
+ 4A            IRQ status REG3                                                   R/W          00H
+ 4B            IRQ status REG4                                                   R/W          00H
+ 4C            IRQ status REG5                                                   R/W          00H
+
+
+
+
+10.4. ADC Data Register List
+
+ Address       Description                                                                    R/W
+ 56            AXP223 internal temperature monitor ADC Data high 8 bit                        R
+
+AXP223 Datasheet(Revision1.0)       Copyright © 2015 X-Powers Limited. All Rights Reserved          PAGE 33/54
+                                                                                                        AXP223
+                                                     Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 57              AXP223 internal temperature monitor ADC Data low 4 bit                           R
+ 58              TS input ADC Data high 8 bit, monitor Battery temperature by default             R
+ 59              TS input ADC Data low 4 bit, monitor Battery temperature by default              R
+ 78              Battery voltage high 8 bit                                                       R
+ 79              Battery voltage low 4 bit                                                        R
+ 7A              Battery charge current high 8 bit                                                R
+ 7B              Battery charge current low 5 bit                                                 R
+ 7C              Battery discharge current high 8 bit                                             R
+ 7D              Battery discharge current low 5 bit                                              R
+
+
+ Address         Description                                                         R/W          Default
+ B8              Gauge control register                                              R/W          C0H
+
+
+
+
+                                                                             l
+ B9              Gauge result(%)                                                     R            64H
+
+
+
+
+                                                            tia
+ E0              Battery full capacity bit[14:8]                                     R/W          00H
+ E1              Battery full capacity bit[7:0]                                      R/W          00H
+ E6              Battery low level warning set REG                                   R/W          A0H
+ E8              Gauge percentage timer interval update set                          R/W          00H
+ E9              Gauge checking timer internal set                                   R/W          00H
+ EC
+                                              en
+                 Coulomb percentage checking point set                               R/W          00H
+Note: Battery full capacity unit :1.456mAH
+    id
+10.5. Register Description
+
+REG 00H: Power Input Status
+  nf
+
+Bit     Description                                                                                      R/W
+7       ACIN presence indication                                                                         R
+        0:ACIN not exist；1:ACIN exists
+Co
+
+
+
+6       Indicating whether ACIN is usable                                                                R
+5       VBUS presence indication                                                                         R
+        0:VBUS not exist；1:VBUS exists
+4       Indicating whether VBUS is usable                                                                R
+3       Indicating whether the VBUS voltage is above VHOLD before used.                                  R
+2       Indicating the Battery current direction                                                         R
+        0: the Battery is discharging；1: the Battery is charging
+1       Indicating whether ACIN and VBUS input short circuit on PCB                                      R
+0       Indicating whether the boot source is ACIN or VBUS                                               R
+        0: Boot source isn’t ACIN/VBUS； 1: Boot source is ACIN/VBUS.
+
+
+
+
+AXP223 Datasheet(Revision1.0)         Copyright © 2015 X-Powers Limited. All Rights Reserved            PAGE 34/54
+                                                                                                     AXP223
+                                                    Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+REG 01H: Power Working Mode and Charge Status Indication
+
+Bit     Description                                                                                    R/W
+7       Indicating whether AXP223 is over-temperature                                                  R
+        0: not over-temperature； 1: over-temperature
+6       Charge indication                                                                              R
+        0:not charge or charge finished； 1: in charging
+5       Battery existence indication                                                                   R
+        0:no Battery connected to AXP202； 1: Battery already connected to AXP202
+4       Reserved and unchangeable                                                                      R
+3       Indicating whether the Battery enters the activate mode                                        R
+        0: not enter the activate mode； 1: already entered the activate mode
+2-0     Reserved and unchangeable                                                                      R
+
+
+
+
+                                                                            l
+                                                           tia
+REG 04-0FH: Data Buffer
+
+Note: As long as one of the external powers, batteries or backup batteries exists, this data will be reserved and
+free from the startup and shutdown influence.
+                                           en
+REG 10H: DCDC1/2/3/4/5&ALDO1/2&DC5LDO Enable Set
+
+Default: FFH
+    id
+ Bit     Description                                                                        R/W       Default
+ 7       ALDO2 Enable Set                         0:Off； 1:On                               RW        1
+ 6       ALDO1 Enable Set                                                                   RW        1
+  nf
+
+ 5       DC-DC5 Enable Set                                                                  RW        1
+ 4       DC-DC4 Enable Set                                                                  RW        1
+ 3       DC-DC3 Enable Set                                                                  RW        1
+Co
+
+
+
+ 2       DC-DC2 Enable Set                                                                  RW        1
+ 1       DC-DC1 Enable Set                                                                  RW        1
+ 0       DC5LDO Enable Set                                                                  RW        1
+Note：X means that decided by the internal memory Set
+
+
+
+REG 12H:Power Output Control
+
+Default: 00H
+ Bit     Description                                                                        R/W       Default
+ 7       DC1SW Enable Set                         0:Off； 1:On                               RW        0
+ 6       DLDO4 Enable Set                                                                   RW        0
+ 5       DLDO3 Enable Set                                                                   RW        0
+ 4       DLDO2 Enable Set                                                                   RW        0
+ 3       DLDO1 Enable Set                                                                   RW        0
+
+AXP223 Datasheet(Revision1.0)          Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 35/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 2       ELDO3 Enable Set                                                               RW        0
+ 1       ELDO2 Enable Set                                                               RW        0
+ 0       ELDO1 Enable Set                                                               RW        0
+
+
+
+REG 13H:Power Output Control
+
+Default:81H
+ Bit     Description                                                                    R/W       Default
+ 7       ALDO3 Enable Set                     0:Off； 1:On                               RW        1
+ 6-0     Reserved and unchangeable                                                      RW        0000001
+
+
+
+
+                                                                        l
+                                                       tia
+REG 15H:DLDO1 Output Voltage Set
+
+Default:00H
+ Bit     Description                                                                    R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       DLDO1 Output Voltage Set Bit4
+                                         en   0.7-3.3V,100mV/step                       RW        0
+ 3       DLDO1 Output Voltage Set Bit3                                                  RW        0
+ 2       DLDO1 Output Voltage Set Bit2                                                  RW        0
+ 1       DLDO1 Output Voltage Set Bit1                                                  RW        0
+    id
+ 0       DLDO1 Output Voltage Set Bit0                                                  RW        0
+
+
+
+REG 16H:DLDO2 Output Voltage Set
+  nf
+
+Default:00H
+ Bit   Description                                                                      R/W       Default
+ 7-5   Reserved and unchangeable
+Co
+
+
+
+ 4     DLDO2 Output Voltage Set Bit4         0.7-3.3V,100mV/step                        RW        0
+ 3     DLDO2 Output Voltage Set Bit3                                                    RW        0
+ 2     DLDO2 Output Voltage Set Bit2                                                    RW        0
+ 1     DLDO2 Output Voltage Set Bit1                                                    RW        0
+ 0     DLDO2 Output Voltage Set Bit0                                                    RW        0
+
+
+
+REG 17H:DLDO3 Output Voltage Set
+
+Default:00H
+ Bit     Description                                                                    R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       DLDO3 Output Voltage Set Bit4        0.7-3.3V,100mV/step                       RW        0
+ 3       DLDO3 Output Voltage Set Bit3                                                  RW        0
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 36/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 2       DLDO3 Output Voltage Set Bit2                                                  RW        0
+ 1       DLDO3 Output Voltage Set Bit1                                                  RW        0
+ 0       DLDO3 Output Voltage Set Bit0                                                  RW        0
+
+
+
+REG 18H:DLDO4 Output Voltage Set
+
+Default:00H
+ Bit     Description                                                                    R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       DLDO4 Output Voltage Set Bit4        0.7-3.3V,100mV/step                       RW        0
+ 3       DLDO4 Output Voltage Set Bit3                                                  RW        0
+ 2       DLDO4 Output Voltage Set Bit2                                                  RW        0
+
+
+
+
+                                                                        l
+ 1       DLDO4 Output Voltage Set Bit1                                                  RW        0
+
+
+
+
+                                                       tia
+ 0       DLDO4 Output Voltage Set Bit0                                                  RW        0
+
+
+
+REG 19H:ELDO1 Output Voltage Set
+                                         en
+Default:00H
+ Bit     Description                                                                    R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       ELDO1 Output Voltage Set Bit4        0.7-3.3V,100mV/step                       RW        0
+    id
+ 3       ELDO1 Output Voltage Set Bit3                                                  RW        0
+ 2       ELDO1 Output Voltage Set Bit2                                                  RW        0
+ 1       ELDO1 Output Voltage Set Bit1                                                  RW        0
+  nf
+
+ 0       ELDO1 Output Voltage Set Bit0                                                  RW        0
+
+
+
+REG 1AH:ELDO2 Output Voltage Set
+Co
+
+
+
+Default:00H
+ Bit                                     Description                                      R/W         Default
+ 7-5     Reserved and unchangeable
+     4   ELDO2 Output Voltage Set Bit4       0.7-3.3V,100mV/step                           RW           0
+     3   ELDO2 Output Voltage Set Bit3                                                     RW           0
+     2   ELDO2 Output Voltage Set Bit2                                                     RW           0
+     1   ELDO2 Output Voltage Set Bit1                                                     RW           0
+     0   ELDO2 Output Voltage Set Bit0                                                     RW           0
+
+
+
+REG 1BH:ELDO3 Output Voltage Set
+
+Default:00H
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 37/54
+                                                                                                AXP223
+                                               Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ Bit     Description                                                                   R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       ELDO3 Output Voltage Set Bit4       0.7-3.3V,100mV/step                       RW        0
+ 3       ELDO3 Output Voltage Set Bit3                                                 RW        0
+ 2       ELDO3 Output Voltage Set Bit2                                                 RW        0
+ 1       ELDO3 Output Voltage Set Bit1                                                 RW        0
+ 0       ELDO3 Output Voltage Set Bit0                                                 RW        0
+
+
+
+REG 1CH:DC5LDO Output Voltage Set
+
+Default:04H
+ Bit     Description                                                                   R/W       Default
+
+
+
+
+                                                                       l
+ 7-3     Reserved and unchangeable
+
+
+
+
+                                                      tia
+ 2       DC5LDO Output Voltage Set Bit2      0.7-1.4V,100mV/step                       RW        1
+ 1       DC5LDO Output Voltage Set Bit1                                                RW        0
+ 0       DC5LDO Output Voltage Set Bit0                                                RW        0
+                                          en
+REG 21H:DC-DC1 Output Voltage Set
+
+Default:0EH
+ Bit     Description                                                                   R/W       Default
+    id
+ 7-5     Reserved and unchangeable
+ 4       DC-DC1 Output Voltage Set Bit4      1.6-3.4V，100mV/step                       RW        0
+ 3       DC-DC1 Output Voltage Set Bit3                                                RW        1
+  nf
+
+ 2       DC-DC2 Output Voltage Set Bit2                                                RW        1
+ 1       DC-DC2 Output Voltage Set Bit1                                                RW        1
+ 0       DC-DC2 Output Voltage Set Bit0                                                RW        0
+Co
+
+
+
+REG 22H:DC-DC2 Output Voltage Set
+
+Default:19H
+ Bit     Description                                                                   R/W       Default
+ 7-6     Reserved and unchangeable
+ 5       DC-DC2 Output Voltage Set Bit5      0.6-1.54V，20mV/step                       RW        0
+ 4       DC-DC2 Output Voltage Set Bit4                                                RW        1
+ 3       DC-DC2 Output Voltage Set Bit3                                                RW        1
+ 2       DC-DC2 Output Voltage Set Bit2                                                RW        0
+ 1       DC-DC2 Output Voltage Set Bit1                                                RW        0
+ 0       DC-DC2 Output Voltage Set Bit0                                                RW        1
+
+
+
+
+AXP223 Datasheet(Revision1.0)     Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 38/54
+                                                                                                AXP223
+                                               Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+REG 23H:DC-DC3 Output Voltage Set
+
+Default:19H
+ Bit     Description                                                                   R/W       Default
+ 7-6     Reserved and unchangeable
+ 5       DC-DC3 Output Voltage Set Bit5      0.6-1.86V，20mV/step                       RW        0
+ 4       DC-DC3 Output Voltage Set Bit4                                                RW        1
+ 3       DC-DC3 Output Voltage Set Bit3                                                RW        1
+ 2       DC-DC3 Output Voltage Set Bit2                                                RW        0
+ 1       DC-DC3 Output Voltage Set Bit1                                                RW        0
+ 0       DC-DC3 Output Voltage Set Bit0                                                RW        1
+
+
+
+
+                                                                       l
+REG 24H:DC-DC4 Output Voltage Set
+
+
+
+
+                                                      tia
+Default:19H
+ Bit     Description                                                                   R/W       Default
+ 7-6     Reserved and unchangeable
+ 5       DC-DC4 Output Voltage Set Bit5
+                                          en 0.6-1.54V，20mV/step                       RW        0
+ 4       DC-DC4 Output Voltage Set Bit4                                                RW        1
+ 3       DC-DC4 Output Voltage Set Bit3                                                RW        1
+ 2       DC-DC4 Output Voltage Set Bit2                                                RW        0
+ 1       DC-DC4 Output Voltage Set Bit1                                                RW        0
+    id
+ 0       DC-DC4 Output Voltage Set Bit0                                                RW        1
+  nf
+
+REG 25H:DC-DC5 Output Voltage Set
+
+Default:0AH
+ Bit     Description                                                                   R/W       Default
+Co
+
+
+
+ 7-5     Reserved and unchangeable
+ 4       DC-DC5 Output Voltage Set Bit4      1.0-2.55V，50mV/step                       RW        0
+ 3       DC-DC5 Output Voltage Set Bit3                                                RW        1
+ 2       DC-DC5 Output Voltage Set Bit2                                                RW        0
+ 1       DC-DC5 Output Voltage Set Bit1                                                RW        1
+ 0       DC-DC5 Output Voltage Set Bit0                                                RW        0
+
+
+
+REG 27H:DC-DC2/3 Dynamic Voltage Scaling Parameter Set
+
+Default:00H
+ Bit     Description                                                                   R/W       Default
+ 7-4     Reserved and unchangeable
+ 3       DC-DC3 VRC Enable Control                                                     RW        0
+
+AXP223 Datasheet(Revision1.0)     Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 39/54
+                                                                                                AXP223
+                                               Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+         0:On； 1:Off
+ 2       DC-DC2 VRC Enable Control                                                     RW        0
+         0:On； 1:Off
+ 1       DC-DC3 VRC Voltage ramp Control     0: 20mV/15.625us=1.6mV/us                 RW        0
+                                             1: 20mV/31.250us=0.8mV/us
+ 0       DC-DC2 VRC Voltage ramp Control     0: 20mV/15.625us=1.6mV/us                 RW        0
+                                             1: 20mV/31.250us=0.8mV/us
+
+
+
+REG 28H:ALDO1 Output Voltage Set
+
+Default:17H
+
+
+
+
+                                                                       l
+ Bit     Description                                                                   R/W       Default
+
+
+
+
+                                                      tia
+ 7-5     Reserved and unchangeable
+ 4       ALDO1 Output Voltage Set Bit4       0.7-3.3V,100mV/step                       RW        1
+ 3       ALDO1 Output Voltage Set Bit3                                                 RW        0
+ 2       ALDO1 Output Voltage Set Bit2                                                 RW        1
+ 1       ALDO1 Output Voltage Set Bit1                                                 RW        1
+ 0       ALDO1 Output Voltage Set Bit0
+                                         en                                            RW        1
+
+
+
+REG 29H:ALDO2 Output Voltage Set
+    id
+Default:12H
+ Bit     Description                                                                   R/W       Default
+ 7-5     Reserved and unchangeable
+  nf
+
+ 4       ALDO2 Output Voltage Set Bit4       0.7-3.3V,100mV/step                       RW        1
+ 3       ALDO2 Output Voltage Set Bit3                                                 RW        0
+ 2       ALDO2 Output Voltage Set Bit2                                                 RW        0
+Co
+
+
+
+ 1       ALDO2 Output Voltage Set Bit1                                                 RW        1
+ 0       ALDO2 Output Voltage Set Bit0                                                 RW        0
+
+
+
+REG 2AH:ALDO3 Output Voltage Set
+
+Default:17H
+ Bit     Description                                                                   R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       ALDO3 Output Voltage Set Bit4       0.7-3.3V,100mV/step                       RW        1
+ 3       ALDO3 Output Voltage Set Bit3                                                 RW        0
+ 2       ALDO3 Output Voltage Set Bit2                                                 RW        1
+ 1       ALDO3 Output Voltage Set Bit1                                                 RW        1
+ 0       ALDO3 Output Voltage Set Bit0                                                 RW        1
+
+
+AXP223 Datasheet(Revision1.0)     Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 40/54
+                                                                                                      AXP223
+                                                     Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+REG 30H:VBUS-IPSOUT Path set
+
+Default:60H
+ Bit     Description                                                                         R/W       Default
+ 7       VBUS-IPSOUT Path select Control when VBUS valid                                     RW        0
+         0:decided by N_VBUSEN pin,N_VBUSEN=0,the path is on
+         1:VBUS-IPSOUT Path is On
+ 6       VBUS VHOLD voltage limit set                                                        RW        1
+         0:not limited； 1:limited
+ 5       VHOLD Set Bit 2                          000: 4.0V； 001: 4.1V； 010: 4.2V            RW        1
+ 4       VHOLD Set Bit 1                          011: 4.3V； 100: 4.4V； 101: 4.5V            RW        0
+ 3       VHOLD Set Bit 0                          110: 4.6V； 111: 4.7V                       RW        0
+
+
+
+
+                                                                             l
+ 2       DRIVEVBUS as GPO, Output Control                                                    RW        0
+
+
+
+
+                                                             tia
+         0： Output Low 1： Output High（IPSOUT）
+ 1:0     VBUS current limit Control Set                                                      RW        00
+         00 -900mA；01-500mA；1x-no current limit
+                                           en
+REG 31H: Wakeup Control and Voff Voltage Set
+
+Default:03H
+ Bit     Description                                                                         R/W        Default
+ 7       PWROK status when Wakeup                                                            RW         0
+    id
+         0：do not output low        1：output low
+ 6       Soft re-startup Control,write 1 to re-startup,then it self-clear                    RW         0
+ 5       Software Wakeup Control,write 1 to restore the output voltage,then it self-clear    RW         0
+  nf
+
+ 4       When Wakeup function Enabled,IRQ triggerd PMU Wakeup and IRQ masked or                         0
+         not when Wakeup
+         0: IRQ triggerd Wakeup，When Wakeup，all IRQ masked
+         1：IRQ work normal,but not triggered Wakeup
+Co
+
+
+
+ 3       Wakeup Function Enable Set when Sleep                                                          0
+         0： Wakeup function Off
+         1： Wakeup function On
+         It self-clear after write 1
+ 2       VOFF Set Bit2                            000-2.6V； 001-2.7V； 010-2.8V；              RW         0
+ 1       VOFF Set Bit1                            011-2.9V； 100-3.0V； 101-3.1V；              RW         1
+ 0       VOFF Set Bit0                            110-3.2V； 111-3.3V                         RW         1
+
+
+
+REG 32H: Power off Set、Battery detection and CHGLED Control
+
+Default:43H
+ Bit     Description                                                                         R/W       Default
+ 7       Power off Control                                                                   RW        0
+
+AXP223 Datasheet(Revision1.0)          Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 41/54
+                                                                                                  AXP223
+                                                 Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+         Write 1 to power off all output except RTC and charge module
+ 6       Battery detection Set : 0:Off； 1:On                                             RW        1
+ 5-4     CHGLED PIN Set                        00: High-Z                                RW        00
+                                               01: 25% 0.5Hz toggle
+                                               10: 25% 2Hz toggle
+                                               11: Output Low
+ 3       CHGLED PIN Control Set                0: REGREG 32HBit[5:4] Control             RW        0
+                                               1: Controled by charge module
+ 2       Sequence when Power Output Off                                                  RW        0
+         0：All Power Output Off at the same time
+         1：Reverse to the power on sequence
+ 1-0     PWROK delay after Power Output        00: 8ms； 01: 16ms；                        RW        11
+
+
+
+
+                                                                         l
+         ready                                 10: 32ms； 11:64ms
+
+
+
+
+                                                        tia
+REG 33H: Charge Control1
+
+Default:C6H
+ Bit     Description
+                                        en                                               R/W       Default
+ 7       Charge Enable Control                                                           RW        1
+         0:Off， 1:On
+ 6:5     Charge Voltage Set                                                              RW        10
+         00:4.1V； 01:4.22V； 10:4.2V； 11:4.24V
+    id
+ 4       Charge end current Set                                                          RW        0
+         0: 10%
+         1: 15%
+  nf
+
+ 3-0     Charge current Set                                                              RW        0110
+         0000:300mA； 0001:450mA； 0010:600mA； 0011:750mA；
+         0100:900mA； 0101:1050mA； 0110:1200mA； 0111:1350mA；
+         1000:1500mA； 1001:1650mA； 1010:1800mA； 1011:1950mA；
+Co
+
+
+
+         1100:2100mA； 1101:2250mA； 1110:2400mA； 1111:2550mA
+
+
+
+REG 34H: Charge Control2
+
+Default:45H
+ Bit     Description                                                                     R/W       Default
+ 7       Pre-Charge timeout Set Bit1           00: 40 min； 01: 50min；                    RW        0
+ 6       Pre-Charge timeout Set Bit0           10: 60min； 11: 70min                      RW        1
+ 5       Charge Output Off or On when charge finished                                    RW        0
+         0：Off； 1：On
+ 4       CHGLED function type                                                            RW        0
+         0：A; 1：B
+ 3       Reserved and unchangeable                                                       RW        0
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 42/54
+                                                                                                   AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 2       Charge target voltage change with the charge current or not                      RW        1
+         0：On 1：Off
+ 1       Constant Current timeout set Bit1     00: 6Hours； 01: 8Hours；                    RW        0
+ 0       Constant Current timeout set Bit0     10: 10Hours； 11: 12Hours                   RW        1
+
+
+
+REG 35H: Charge Control3
+
+Default:0EH
+ Bit     Description                                                                      R/W       Default
+ 7:4     Reserved and unchangeable
+ 3:0     Charge loop current limit Set                                                    RW        1110
+         0000:300mA； 0001:450mA； 0010:600mA； 0011:750mA；
+
+
+
+
+                                                                          l
+         0100:900mA； 0101:1050mA； 0110:1200mA； 0111:1350mA；
+
+
+
+
+                                                         tia
+         1000:1500mA； 1001:1650mA； 1010:1800mA； 1011:1950mA；
+         1100:2100mA； 1101:2250mA； 1110:2400mA； 1111:2550mA
+
+
+
+REG 36H:PEK Parameter Set
+                                         en
+Default:59H
+ Bit     Description                                                                      R/W       Default
+ 7       Power on Time Set Bit1                00: 128mS； 01: 1S；                         RW        0
+    id
+ 6       Power on Time Set Bit0                10: 2S； 11: 3S.                            RW        1
+ 5       Long key Time Set Bit1                00: 1S； 01: 1.5S；                          RW        0
+ 4       Long key Time Set Bit0                10: 2S； 11: 2.5S.                          RW        1
+  nf
+
+ 3       Hardwar Power off function Set when key down time longer than Power off          RW        1
+         Time
+         0:Off； 1:On
+ 2       Re-startup or not after hardware power off                                       RW        0
+Co
+
+
+
+         0:no； 1:yes
+ 1       Power off time Set Bit1               00: 4S； 01: 6S；                            RW        0
+ 0       Power off time Set Bit0               10: 8S； 11: 10S                            RW        1
+
+
+
+REG 37H:DC-DC work frequency Set
+
+Default:08H
+ Bit     Description                                                                      R/W       Default
+ 7       DC-DC and charger frequency-spread Set                                                     0
+         0：Off 1：On
+ 6       DC-DC and charger spread frequency Set                                                     0
+         0：50KHz 1：100KHz
+ 5       Reserved and unchangeable                                                                  0
+ 4       DC-DC 2&3 Poly-phase Function Set                                                          0
+
+AXP223 Datasheet(Revision1.0)       Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 43/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+         0：Off 1：On
+ 3       DC-DCSwitch frequency Set Bit 3      5%/step，Default 3MHz                      RW        1
+ 2       DC-DCSwitch frequency Set Bit 2                                                RW        0
+ 1       DC-DCSwitch frequency Set Bit 1                                                RW        0
+ 0       DC-DCSwitch frequency Set Bit 0                                                RW        0
+
+
+
+REG 38H:VLTF-charge Battery Charge under temperature Set
+
+Default:A5H
+ Bit     Description                                                                    R/W       Default
+ 7-0     Battery under temperature Set        M*10H                                     RW        A5H
+         when charge，M                        M=A5H:2.112V
+
+
+
+
+                                                                        l
+                                              Range:0V~3.264V
+
+
+
+
+                                                       tia
+VLTF-charge = M *10H * 0.0008V
+
+
+REG 39H:VHTF-charge Battery Charge over temperature Set
+
+Default:1FH
+                                         en
+ Bit     Description                                                                    R/W       Default
+ 7-0     Battery over temperature Set when    N*10H                                     RW        1FH
+         charge，N                             N=1FH:0.397V
+    id
+                                              range:0V~3.264V
+VHTF-charge = N *10H * 0.0008V
+  nf
+
+REG 3CH:VLTF-discharge Battery under temperature Set
+
+Default:FCH
+Co
+
+
+
+ Bit     Description                                                                    R/W       Default
+ 7-0     Battery under temperature Set        M*10H                                     RW        FCH
+         when discharge，M                     M=FCH:3.226V
+                                              Range:0V~3.264V
+VLTF-discharge = M *10H* 0.0008V
+
+
+REG 3DH:VHTF-discharge Battery over temperature Set
+
+Default:16H
+ Bit     Description                                                                    R/W       Default
+ 7-0     Battery over temperature Set when    N*10H                                     RW        16H
+         discharge，N                          N=16H:0.282V
+                                              Range:0V~3.264V
+VLTF-discharge = N *10H* 0.0008V
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 44/54
+                                                                                                  AXP223
+                                                 Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+REG 80H:DC-DC Work mode
+
+Default:80H
+ Bit    Description                                                                      R/W       Default
+ 7-5    Reserved and unchangeable                                                        RW        100
+ 4      DC-DC5 Work mode Control               0:PFM/PWM auto switch                     RW        0
+ 3      DC-DC4 Work mode Control               1:fixed PWM                               RW        0
+ 2      DC-DC3 Work mode Control                                                         RW        0
+ 1      DC-DC2 Work mode Control                                                         RW        0
+ 0      DC-DC1 Work mode Control                                                         RW        0
+
+
+
+
+                                                                         l
+                                                        tia
+REG 82H:ADC Enable
+
+Default:E0H
+ Bit     Description                                                                     R/W       Default
+ 7       Battery Voltage ADC Enable            0:Off， 1:On                               RW        1
+ 6       Battery Current ADC Enable
+                                        en                                               RW        1
+ 5       Internal temperature ADC Enable                                                 RW        1
+ 4-1     Reserved and unchangeable
+ 0       TS Pin ADC Enable                     0:Off， 1:On                               RW        0
+    id
+REG 84H:ADC Sample rate Set ，TS Pin Control
+  nf
+
+Default:32H
+ Bit    Description                                                                      R/W       Default
+                                                   n
+ 7      ADC Sample rate Set Bit 1              10×2                                      RW        0
+Co
+
+
+
+ 6      ADC Sample rate Set Bit 0              Sample rate:                              RW        0
+                                               100， 200， 400， 800Hz
+ 5-4    TS Pin Output Current Set :                                                      RW        11
+        00:20uA； 01:40uA； 10:60uA； 11:80uA
+ 3      Reserved and unchangeable
+ 2      TS Pin function                                                                  RW        0
+        0: Battery temperature detection，1:ADC Input
+        TS Pin Current Output Set              00:Off                                    RW        1
+ 1-0                                           01: Output Current when charging          RW        0
+                                               10:Output Current when ADC sample
+                                               11: always On
+
+
+
+
+AXP223 Datasheet(Revision1.0)       Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 45/54
+                                                                                                   AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+REG 85H:TS ADC Sample rate set
+
+Default:00H
+ Bit    Description                                                                       R/W       Default
+                                                   n
+ 7      TS ADC Sample rate Set 1               10×2                                       RW        0
+ 6      TS ADC Sample rate Set 0               Sample rate :100，200，400，800Hz             RW        0
+ 5-0    Reserved and unchangeable
+
+
+
+REG 8AH:TimerControl
+
+Default:00H
+ Bit     Description                                                                      R/W       Default
+
+
+
+
+                                                                          l
+ 7       Timer Timeout status:                                                            RW        0
+
+
+
+
+                                                         tia
+         1:timeout
+         Write 1 to clear this bit
+ 6-0     Timer set，1min/step                                                              RW        0000000
+         Write 0 to disable the timer
+                                         en
+REG 8CH:PWREN Control Set 1
+
+Default:00H
+    id
+ Bit     Description                                                                      R/W       Default
+ 7       DC-DC1 controlled by PWREN                    0：yes 1：no                         RW        0
+ 6       DC-DC2 controlled by PWREN                                                       RW        0
+ 5       DC-DC3 controlled by PWREN                                                       RW        0
+  nf
+
+ 4       DC-DC4 controlled by PWREN                                                       RW        0
+ 3       DC-DC5 controlled by PWREN                                                       RW        0
+ 2       ALDO1 controlled by PWREN                                                        RW        0
+Co
+
+
+
+ 1       ALDO2 controlled by PWREN                                                        RW        0
+ 0       ALDO3 controlled by PWREN                                                        RW        0
+
+
+
+REG 8DH:PWRENControl Set 2
+
+Default:00H
+ Bit     Description                                                                      R/W       Default
+ 7       DLDO1 controlled by PWREN                     0：yes 1：no                         RW        0
+ 6       DLDO2 controlled by PWREN                                                        RW        0
+ 5       DLDO3 controlled by PWREN                                                        RW        0
+ 4       DLDO4 controlled by PWREN                                                        RW        0
+ 3       ELDO1 controlled by PWREN                                                        RW        0
+ 2       ELDO2 controlled by PWREN                                                        RW        0
+ 1       ELDO3 controlled by PWREN                                                        RW        0
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 46/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 0       DC5LDO controlled by PWREN                                                     RW        0
+
+
+
+REG 8FH:IC over temperature Power off function Set
+
+Default:01H
+ Bit     Description                                                                    R/W       Default
+ 7       IRQ PIN triggered Power on or Wakeup function Set                              RW        0
+         0：Off 1：On
+ 6       ACIN/VBUS In-short function Set                                                RW        0
+         0：auto detection 1：set by REG8F_[5]
+ 5       ACIN/VBUS In-short status and Set                                              RW        0
+         0：not In-short 1：In-short
+
+
+
+
+                                                                        l
+ 4       N_VBUSEN PIN function Control                                                  RW        0
+
+
+
+
+                                                        tia
+         0： Output Pin ，as DRIVEVBUS function（Output to enable the OTG 5V Boost
+         module）
+         1：Input Pin ， Control VBUS Path
+ 3       Reserved and unchangeable                                                      RW        0
+ 2
+                                         en
+         AXP223 internal over temperature Power off function Set                        RW        0
+         0:do not Power off ； 1: Power off
+ 1-0     Reserved and unchangeable                                                      RW        01
+    id
+REG 90H:GPIO0 function Set
+
+Default:07H
+  nf
+
+ Bit     Description                                                                    R/W       Default
+ 7       GPIO0 posedge triggered IRQ/wakeup or not when as input                        RW        0
+         0：no 1： yes
+ 6       GPIO0 negedge triggered IRQ/wakeup or not when as input                        RW        0
+Co
+
+
+
+         0：no 1： yes
+ 5-3     Reserved and unchangeable
+ 2       GPIO0 Pin Function Set Bit 2          000: Output low                          RW        1
+                                               001: Output High
+                                               010:input Function
+ 1       GPIO0 Pin Function Set Bit 1          011: low noise LDO Function On           RW        1
+                                               100:low noise LDO Function Off
+ 0       GPIO0 Pin Function Set Bit 0          101-111: floating                        RW        1
+
+
+
+REG 91H:GPIO0 work as LDO mode and Output voltage Set
+
+Default:1FH
+ Bit     Description                                                                    R/W       Default
+ 7-5     Reserved and unchangeable
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 47/54
+                                                                                                 AXP223
+                                                Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 4       GPIO0 LDO Output Voltage Set Bit4    0.7-3.3V,100mV/step                       RW        1
+ 3       GPIO0 LDO Output Voltage Set Bit3                                              RW        1
+ 2       GPIO0 LDO Output Voltage Set Bit2                                              RW        1
+ 1       GPIO0 LDO Output Voltage Set Bit1                                              RW        1
+ 0       GPIO0 LDO Output Voltage Set Bit0                                              RW        1
+
+
+
+REG 92H:GPIO1 Function Set
+
+Default:07H
+ Bit     Description                                                                    R/W       Default
+ 7       GPIO1 posedge triggered IRQ/wakeup or not when as input                        RW        0
+         0：no 1： yes
+
+
+
+
+                                                                        l
+ 6       GPIO1 negedge triggered IRQ/wakeup or not when as input                        RW        0
+
+
+
+
+                                                       tia
+         0：no 1： yes
+ 5-3     Reserved and unchangeable
+ 2       GPIO1 Pin Function Set Bit 2          000: Output low                          RW        1
+                                               001: Output High
+                                        en     010: input Function
+ 1       GPIO1 Pin Function Set Bit 1          011: low noise LDO Function On           RW        1
+                                               100:low noise LDO Function Off
+ 0       GPIO1 Pin Function Set Bit 0          101-111: floating                        RW        1
+    id
+REG 93H:GPIO1 work as LDO mode and Output voltage Set
+  nf
+
+Default:1FH
+ Bit     Description                                                                    R/W       Default
+ 7-5     Reserved and unchangeable
+ 4       GPIO1 LDO Output Voltage Set Bit4    0.7-3.3V,100mV/step                       RW        1
+Co
+
+
+
+ 3       GPIO1 LDO Output Voltage Set Bit3                                              RW        1
+ 2       GPIO1 LDO Output Voltage Set Bit2                                              RW        1
+ 1       GPIO1 LDO Output Voltage Set Bit1                                              RW        1
+ 0       GPIO1 LDO Output Voltage Set Bit0                                              RW        1
+
+
+
+REG 94H:GPIO[1:0] input status
+
+Default:00H
+ Bit     Description                                                                    R/W       Default
+ 7-2
+ 1       GPIO1 input status                   0:Low                                     R         0
+ 0       GPIO0input status                    1:High                                    R         0
+
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 48/54
+                                                                                                   AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+REG 97H:GPIO[1:0] pull down resister Set
+
+Default:00H
+ Bit     Description                                                                      R/W       Default
+ 7-2     Reserved and unchangeable
+ 1       GPIO1 pull down Control when work      0:pull down resistor off                  RW        0
+         as input                               1:pull down resistor on
+ 0       GPIO0 pull down Control when work                                                RW        0
+         as input
+
+
+
+REG 40H:IRQ Enable 1
+
+
+
+
+                                                                           l
+Default:D8H
+
+
+
+
+                                                          tia
+ Bit     Description                                                                      R/W        Default
+ 7       ACIN over voltage IRQ Enable                                                     RW         1
+ 6       ACIN insert IRQ Enable                                                           RW         1
+ 5       ACIN remove IRQ Enable                                                           RW         0
+ 4       VBUS over voltage IRQ Enable
+                                        en                                                RW         1
+ 3       VBUS insert IRQ Enable                                                           RW         1
+ 2       VBUS remove IRQ Enable                                                           RW         0
+ 1       VBUS valid but lower than VHOLDIRQ Enable                                        RW         0
+ 0       Reserved and unchangeable                                                        RW         0
+    id
+
+REG 41H:IRQ Enable 2
+  nf
+
+Default:FFH
+ Bit     Description                                                                      R/W        Default
+ 7       Battery present IRQ Enable                                                       RW         1
+Co
+
+
+
+ 6       Battery remove IRQ Enable                                                        RW         1
+ 5       Battery enter active mode IRQ Enable                                             RW         1
+ 4       Exit Battery active mode IRQ Enable                                              RW         1
+ 3       Charging IRQ Enable                                                              RW         1
+ 2       Charge finished IRQ Enable                                                       RW         1
+ 1       Battery over temperature IRQ Enable                                              RW         1
+ 0       Battery under temperature IRQ Enable                                             RW         1
+
+
+
+REG 42H:IRQ Enable 3
+
+Default:03H
+ Bit     Description                                                                      R/W       Default
+ 7       AXP223 internal over temperature IRQ Enable                                      RW        0
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved          PAGE 49/54
+                                                                                                    AXP223
+                                                   Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 6-2     Reserved and unchangeable
+ 1        Short key IRQ Enable                                                             RW        1
+ 0       Long key IRQ Enable                                                               RW        1
+
+
+
+REG 43H:IRQ Enable 4
+
+Default:03H
+ Bit     Description                                                                       R/W       Default
+ 7-2     Reserved and unchangeable
+ 1        Battery energy low warning level 1 IRQ Enable(information)                       RW        1
+ 0        Battery energy low warning level 2 IRQ Enable(need to Power off）                 RW        1
+
+
+
+
+                                                                           l
+                                                          tia
+REG 44H:IRQ Enable 5
+
+Default:00H
+ Bit     Description                                                                       R/W       Default
+ 7       Timer Timeout IRQ Enable
+                                          en                                               RW        0
+ 6       PEK rising edge IRQ Enable                                                        RW        0
+ 5       PEK falling edge IRQ Enable                                                       RW        0
+ 4-2     Reserved and unchangeable
+ 1       GPIO1 edge IRQ Enable                                                             RW        0
+    id
+ 0       GPIO0 edge IRQ Enable                                                             RW        0
+  nf
+
+REG 48H:IRQ Status 1
+
+Default:00H
+ Bit     Description                                                                       R/W        Default
+Co
+
+
+
+ 7       ACIN over voltage IRQ                                                             RW         0
+ 6       ACIN insert IRQ                                                                   RW         0
+ 5       ACIN remove IRQ                                                                   RW         0
+ 4       VBUS over voltage IRQ                                                             RW         0
+ 3       VBUS insert IRQ                                                                   RW         0
+ 2       VBUS remove IRQ                                                                   RW         0
+ 1       VBUS valid but lower than VHOLDIRQ                                                RW         0
+ 0       Reserved and unchangeable                                                         RW         0
+
+
+
+REG 49H:IRQ Status 2
+
+Default:00H
+ Bit     Description                                                                       R/W        Default
+
+
+AXP223 Datasheet(Revision1.0)         Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 50/54
+                                                                                                       AXP223
+                                                      Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ 7        Battery present IRQ                                                                 RW         0
+ 6        Battery remove IRQ                                                                  RW         0
+ 5        Battery enter active mode IRQ                                                       RW         0
+ 4        Exit Battery active mode IRQ                                                        RW         0
+ 3        Charging IRQ                                                                        RW         0
+ 2        Charge finished IRQ                                                                 RW         0
+ 1        Battery over temperature IRQ                                                        RW         0
+ 0        Battery under temperature IRQ                                                       RW         0
+
+
+
+REG 4AH:IRQ Status 3
+
+Default:00H
+
+
+
+
+                                                                              l
+ Bit      Description                                                                         R/W       Default
+
+
+
+
+                                                             tia
+ 7        AXP223 internal over temperature IRQ                                                RW        0
+ 6-2      Reserved and unchangeable
+ 1        Short key IRQ                                                                       RW        0
+ 0        Long key IRQ                                                                        RW        0
+                                            en
+REG 4BH:IRQ Status 4
+
+Default:00H
+    id
+ Bit      Description                                                                         R/W       Default
+ 7-2      Reserved and unchangeable
+ 1        Battery energy low warning level 1 IRQ (information)                                RW        0
+  nf
+
+ 0        Battery energy low warning level 2 IRQ (need to Power off）                          RW        0
+
+
+
+REG 4CH:IRQ Status 5
+Co
+
+
+
+Default:00H
+ Bit      Description                                                                         R/W       Default
+ 7        Timer Timeout IRQ status                                                            RW        0
+ 6        PEK rising edge IRQ status                                                          RW        0
+ 5        PEK falling edge IRQ status                                                         RW        0
+ 4-2      Reserved and unchangeable
+ 1        GPIO1 edge IRQ                                                                      RW        0
+ 0        GPIO0 edge IRQ                                                                      RW        0
+Note: Writing 1 to these bit will clear the IRQ status.
+
+
+
+REG B8H:E-Gauge Control
+
+Default:C0H
+
+AXP223 Datasheet(Revision1.0)           Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 51/54
+                                                                                                    AXP223
+                                                   Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+ Bit    Description                                                                        R/W       Default
+ 7      Gauge system Enable Control                                                        RW        1
+        0：Off 1：On
+ 6      Coulomb counter Enable Control                                                     RW        1
+        0：Off 1：On
+ 5      Battery full capacity calibration Function Enable                                  RW        0
+        0：Off 1：On
+ 4      Battery capacity calibration Status                                                RW        0
+        0：do not at calibration status 1：calibrating now
+ 3-0    Reserved and unchangeable                                                          RW        0
+
+
+
+REG B9H: Battery Gauge result
+
+
+
+
+                                                                           l
+                                                            tia
+Default:64H
+ Bit    Description                                                                        R/W       Default
+ 7      Battery result indication                                                          R         0
+        0：be calculated yet 1: calculating now
+ 6-0    Battery gauge result
+                                           en               0%~100%                        R         64
+
+
+
+REG E0H: Battery full design capacity Set 1
+    id
+Default:00H
+ Bit    Description                                                                        R/W       Default
+ 7      Battery full design capacity configed or not                                       RW        0
+  nf
+
+        0：not be configed 1:has been configed
+ 6-0    Battery full design capacity bit[14:8]                                             RW        0
+ Battery full design capacity = Value * 1.456mAh
+Co
+
+
+
+REG E1H: Battery full design capacity Set 2
+
+Default:00H
+ Bit    Description                                                                        R/W       Default
+ 7-0    Battery full design capacity bit[7:0]                                              RW        0
+
+
+
+REG E6H: Battery low power warning level Set
+
+Default:A0H
+ Bit    Description                                                                        R/W       Default
+ 7:4    Battery low power warning level 1 Set                                              RW        1010
+        0000-1111：5%-20%
+ 6-0    Battery low power warning level 2 Set                                              RW        0000
+
+AXP223 Datasheet(Revision1.0)        Copyright © 2015 X-Powers Limited. All Rights Reserved         PAGE 52/54
+                                                                                                   AXP223
+                                                  Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+        0000-1111：0%-15%
+
+
+
+REG E8H: Gauge percentage timer interval update Set
+
+Default:00H
+ Bit    Description                                                                       R/W       Default
+ 7:3    Reserved and unchangeable
+ 2      000:30s; 001:60s; 010:120s;                                                       RW        0
+ 1      011:164s;100:0s;101:5s                                                            RW        0
+ 0      110:10s;111:20s                                                                   RW        0
+
+
+
+
+                                                                           l
+REG E9H: Gauge checking timer internal Set
+
+
+
+
+                                                         tia
+Default:00H
+ Bit    Description                                                                       R/W       Default
+ 7      00:60s; 01:120s;                                                                  RW        0
+        10:15s; 11:30s
+ 6
+                                        en                                                RW        0
+ 5:0    Reserved and unchangeable
+
+
+
+REG ECH: Coulomb percentage checking point Set
+    id
+Default:00H
+ Bit    Description                                                                       R/W       Default
+ 7:3    Reserved and unchangeable
+  nf
+
+ 2      OCV percentage lower or equal than the following set, start to check:             RW        0
+ 1      000: REG_E6_[3:0] +5; 001: REG_E6_[3:0] + 6;                                      RW        0
+ 0      010: REG_E6_[3:0] +7; 011: REG_E6_[3:0] + 8;                                      RW        0
+Co
+
+
+
+        100: REG_E6_[3:0] + 1; 101: REG_E6_[3:0] + 2;
+        110: REG_E6_[3:0] + 3; 111: REG_E6_[3:0] + 4;
+
+
+
+
+AXP223 Datasheet(Revision1.0)      Copyright © 2015 X-Powers Limited. All Rights Reserved          PAGE 53/54
+                                                                                              AXP223
+                                             Enhanced Single Cell Li-Battery and Power System Management IC
+
+
+
+
+Appendix
+
+Package Dimension for AXP223
+
+
+
+
+                                                                     l
+                                                    tia
+                                    en
+    id
+  nf
+Co
+
+
+
+
+AXP223 Datasheet(Revision1.0)   Copyright © 2015 X-Powers Limited. All Rights Reserved        PAGE 54/54
+

@@ -11,7 +11,7 @@ come from the forum: Rex (the maker of the images), vileer (HackerGadgets)
 and owners. The table says who.
 
 Datasheets of the cells: `hardware/cells/<vendor>/`, index in
-[hardware/cells/README.md](../../../../docs/uconsole/hardware/docs/cells/README.md).
+[hardware/cells/README.md](../docs/cells/README.md).
 
 ## Stock ClockworkPi board, two 18650 cells
 

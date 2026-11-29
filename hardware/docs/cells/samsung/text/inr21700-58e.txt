@@ -1,0 +1,44 @@
+                                  Samsung INR21700-58E
+3.Nominal specifications
+                  Item                                        Specification
+                                    Min.5330mAh
+                                    -Charge:0.5C,4.2V,0.02Ccut -off@RT
+3.1 Standard discharge cpapcity
+                                    -Discharge:0.2C,2.5V cut-off@RT
+                                    *1C=5330mA
+                                    Min.5170mAh
+3.2 Rated discharge capacity        -Charge:0.5C,4.20V,0.02C cut-off@RT
+                                    -Discharge:1C,2.5V cut-off@RT
+3.3 Charging Voltage                4.2V
+3.4 Nominal voltage                 3.64V
+3.5 Charge Method                   CC-CV(constant voltage with limited current)
+                                    Standard charge:0.5C
+3.6 Charging Current
+                                    For cycle life:0.5C
+3.7 Charging time                   Standard charge:4 hours
+3.8 Max.Charge Current              1C(not for cycle life)
+                                    2C(for continuous discharge)
+3.9 Max.Discharge Current
+                                    3C(not for continuous discharge)
+3.10 Discharge cut-off voltage      2.5V(End of discharge)
+                                    Capacity≥4136mAh @ after 500cycles
+                                    (80% of the Rated Capacity@RT)
+3.11 Cycle life
+                                    -Charge:0.5C,4.20V,CCCV 0.05C cut-off@RT
+                                    -Discharge:1C,2.5V cut-off@RT
+                                    Capacity recovery(after the storage)≥4797mAh
+                                    (90% of the Standard capacity@RT)
+3.12 Storage characteristics        -Charge:0.5C,4.20V,0.02C cut-off@RT
+                                    -Storage:20 days(@60℃)
+                                    -Discharge:0.2C,2.5V cut-off@RT
+3.13 Cell weight                    74g max
+                                    Height:Max.71mm
+3.14 Cell dimension
+                                    Diameter:Max.21.78mm
+                                    Charge:0 to 45℃(Ambient)
+3.15 Operating Temperature
+                                    Discharge:-10 to 60℃(Ambient)
+                                    1 year       -20~23℃
+3.16 Recovery 80% after storage     3 months -20~45℃
+                                    1 month       -20~60℃
+

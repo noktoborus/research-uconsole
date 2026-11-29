@@ -1,0 +1,61 @@
+                                                                                          PRODUCT DATA SHEET
+LITHIUM-ION RECHARGEABLE BATTERY                                                       MODEL INR-18650-P30B
+
+ CELL CHARACTERISTICS                                                                 Charge Characteristics
+
+                                Typical            3000 mAh
+                                                    10.8 Wh
+   Capacity
+                                Minimum            2900 mAh
+                                                   10.4 Wh
+                                Nominal            3.6 V
+   Cell Voltage                 Charge             4.2 V
+                                Discharge          2.5 V                               Discharge Rate Characteristics
+                                Standard            3A
+   Charge Current               Maximum             9A
+                                                   (60oC cut-off)
+   Charge Time                  Standard           1.5 hr
+                                                   30 A
+   Discharge Current            Continuous
+                                                   (80oC cut-off)
+                                Charge               0°C to 60°C
+   Temperature
+                                Discharge          -40°C to 60°C
+   Energy Density               Volumetric          631Wh/l
+                                Gravimetric        234 Wh/kg
+   Typical                      AC (30%SOC)            8 mΩ
+   Impedance                                                                           Discharge Rate Characteristics
+                                DC (50%SOC)           17 mΩ
+
+ PHYSICAL CHARACTERISTICS
+
+
+
+
+                                Shape         Cylindrical
+                                Can           Steel
+                                Diameter      18.6 mm (Max)
+                                Height        65.2 mm (Max)
+                                Weight          47 g       (Max)
+                                                                                       Cycle Characteristics
+
+
+
+
+The information contained herein is for reference only and does not
+imply a performance guarantee or a product warranty. Specifications
+and characteristics are subject to change without prior notice.
+This product is not designed or produced for use in any vape or e-
+cigarette devices.
+
+For application specific information, please contact E-One Moli Energy
+Sales and Applications or the nearest MOLICEL® recognized agent.
+Version 1.0
+ Taiwan Facility                                 Canada Facility                                Headquarters
+  10 Dali 2nd Rd., Shan-Hwa,                       20 000 Stewart Crescent                         10F, 113, Sec.2, Zhung Shan N Rd.,
+  Tainan City, Taiwan, R.O.C.                      Maple Ridge, BC, Canada, V2X 9E7                Taipei, Taiwan, R.O.C.
+  Tel: 886-6-505-0666                              Tel: 1-604-466-6654                             Tel: 886-2-2567-3500
+  Fax: 886-6-505-0777                              Fax: 1-604-466-6600                             Fax: 886-2-2567-6500
+  Mail to:service@molicel.com                      Mail to:molicel@molienergy.com                  Mail to:service@molicel.com
+  http://www.molicel.com                           http://www.molicel.com                          http://www.molicel.com
+

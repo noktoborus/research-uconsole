@@ -1,0 +1,144 @@
+                                                                                               AXP228
+                                                                                            www.x-powers.com
+
+
+
+     Advanced PMU for Multi-core Application Processors
+    integrated High-Accuracy Gas Gauge and Flash Charger
+                                                                     100mV/step, load current up to 300mA
+FEATURES                                                          - ALDO3: low noise LDO, 0.7V~3.3V adjustable,
+   IPS™                                                             100mV/step, load current up to 200mA
+    -Input voltage range: 2.9V~6.3V (AMR: -                       - LDOIO0/LDOIO1: low noise LDO, 0.7V~3.3V
+      0.3V~11V)                                                      adjustable, 100mV/step, load current up to
+
+    -Configurable IPS™ system                                        100mA
+                                                                  - DLDO1/ ELDO1: 0.7~3.3V adjustable,
+    - Adaptive USB/AC adaptor voltage/current
+                                                                     100mV/step, load current up to 400mA
+      limit (4.4V/900mA/500mA)
+                                                                  - DLDO2/ DLDO3/ ELDO2/ ELDO3: 0.7~3.3V
+   Flash Charger
+                                                                     adjustable, 100mV/step, load current up to
+    -Integrated MOSFET charge current up to 2.2A
+                                                                     200mA
+    - Battery temperature monitor
+                                                                  - DLDO4: 0.7V~3.3V adjustable, 100mV/step,
+    - Fully supports USB charge
+                                                                     load current up to 100mA
+    -High charge accuracy, ±0.5% accurency
+                                                                  - DC5LDO: 0.7V~1.4V adjustable, 100mV/step,
+    -Supports 4.1V/4.2V/4.22V/4.24V battery                          load current up to 200mA
+    -Automatic charge control                                    Switch (2-CH)
+    -Supports LED to indicate charge status                       - DC1SW: internal resistance 100mOhm,
+    -Automatic charge current adjustment based                       power sourced from DCDC1
+    on system load                                                - CHGLED:100mA sink strength, can be used to
+   Buck DC-DC Converters (5-CH)                                     drive the motor and charging LED
+    -DC-DC1: 1.6V~3.4V adjustable, 100mV/step,                   Host Interface
+      load current up to 1.4A                                     - P2WI (Push-Pull Two Wire Interface) for
+    -DC-DC2: 0.6V~1.54V adjustable, 20mV/step,                       host communication
+      load current up to 2.5A, supports VRC                       - Configurable interrupt management
+     (Voltage Ramp Control)                                       - Flexible pin function configuration: 2 GPIOs
+    -DC-DC3: 0.6V-1.86V adjustable, 20mV/step,                       can be set as IO or LDO, etc
+      load current up to 2.5A                                     - Integrated timer
+    - DC-DC4: 0.6V-1.54V adjustable, 20mV/step,                   - 12 groups of registers for system shutdown
+      load current up to 0.6A                                     data storage
+    - DC-DC5: 1.0V-2.55V adjustable, 50mV/step,
+                                                                 E-Gauge™ System
+      load current up to 2A
+                                                                  - Highly accurate gauge system with dual modes
+   LDOs (14-CH)
+                                                                  - Easy Mode: highly adaptive to different
+    -RTC_VCC: 30mA, always valid
+                                                                     Powers
+    -ALDO1/2: low noise LDO, 0.7V~3.3V adjustable,
+
+Revision 1.0                  Copyright © 2016 X-Powers Limited. All Rights Reserved                          1
+                                                                                                    AXP228
+                                                                                                   www.x-powers.com
+
+
+          - Exact Mode: highly accurate data is provided
+            for specific power
+                                                                 DESCRIPTION
+          - Provides rich power information, such as             AXP228 is a highly integrated PMIC targeted at single
+            instantaneous power consumption (mA or               cell   Li-battery   (Li-ion or Li-polymer) appli-cations
+            mW), remaining power (% or mA), charge               that require multi-channe power conversion outputs.
+            status (%), remaining power life, charge time,       It provides an easy and flexible power management
+            etc.                                                 solution for multi-core processors to meet the
+          - Low power warning and low power protection           increasingly complex and accurate Require-
+          - Provides die temperature                             ments of power control.
+         System Management
+          - Supports soft reset and hard reset                   AXP228 comes with an adaptive USB3.0-co-mpatible
+          - Supports soft shutdown and hard shutdown             Flash Charger that supports up to 94% efficiency and
+          - Supports external wakeup triggers                    2.2A charge current. It also provides 21 power output
+          - Supports PWROK for system rest or shutdown           channels (including 5-CH DCDC, with efficiency up to
+            indication                                           95%). To ensure the security and stability of the
+          - External power detection(insert/remove/drive         power system, AXP228 provides multiple-channel 12-
+            strength deficiency)                                 bit ADC for voltage/current temperature monitoring
+          - All output voltage support software boot             and integrates protection circuits such as OVP, UVP,
+          - Over/Under-voltage protection (OVP/UVP)              OTP, and OCP. Moreover, AXP228 integrates a unique
+          - Over-current protection (OCP)
+                                                                 E-Gauge™        system which simplifies battery power
+          -Over-temperature protection (OTP)
+                                                                 measurement.
+         High Integration
+          - Highly accurate (0.5%) reference voltage
+                                                                 In addition, AXP228 contains a fast interface for the
+          - Integrates MOSFET
+                                                                 system to dynamically adjust output voltage
+    APPLICATIONS                                                 and enable work mode switch in order to optimize
+                                                                 battery life.
+       Tablets, smartphones, smart TVs, DVRs
+       UMPC and UMPC-like, student computers
+                                                                 Importantly,     AXP228    also   features   an    IPS™
+
+                                                                 (Intelligent Power Select) circuit that transparently
+                                                                 selects power path among USB, external adaptor, Li-
+                                                                 battery, and system load, allowing the system
+                                                                 to function normally when only running on external
+                                                                 input power and not the battery.
+
+
+                                                                 AXP228 is available in 8mm x 8mm x 0.75mm 68-pin
+                                                                 QFN package.
+
+    Revision 1.0                   Copyright © 2016 X-Powers Limited. All Rights Reserved                           2
+                                                                         AXP228
+                                                                        www.x-powers.com
+
+
+
+TYPICAL APPLICATION DIAGRAM
+
+
+
+
+                       Figure 1. Typical Application Circuit
+
+
+
+
+Revision 1.0   Copyright © 2016 X-Powers Limited. All Rights Reserved                  3
+                                                                                   AXP228
+                                                                                  www.x-powers.com
+
+
+
+PIN CONFIGURATION
+
+
+
+
+                                 Figure 2. AXP288 Pin Configuration
+
+
+
+
+DECLARATION
+X-POWERS CANNOT ASSUME RESPONSIBILITY FOR USE OF ANY CIRCUITRY OTHER THAN CIRCUITRY ENTIRELY
+EMBODIED IN AN X-POWERS PRODUCT. NO CIRCUIT PATENT LICENSES, COPYRIGHTS, OR OTHER INTELLECTUAL
+PROPERTY RIGHTS ARE IMPLIED. X-POWERS RESERVES THE RIGHT TO MAKE CHANGES TO THE SPECIFICATIONS AND
+PRODUCTS AT ANY TIME WITHOUT NOTICE.
+
+Revision 1.0             Copyright © 2016 X-Powers Limited. All Rights Reserved                  4
+

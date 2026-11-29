@@ -1,0 +1,157 @@
+                                                                                                       PROPRIETARY AND
+                                                                                                         CONFIDENTIAL
+
+
+
+
+         Technical Report of INR18650-35E
+
+
+
+
+                                               June, 2015
+
+                             Cylindrical cell development group
+                                  Energy Business Division
+                                       SAMSUNG SDI
+
+This material is proprietary to Samsung SDI Co., Ltd. It shall not be used, reproduced, copied, disclosed,
+transmitted, in whole or in part, without the express written consent of Samsung SDI Co., Ltd.
+Tentative Specification of INR18650-35E                                             PROPRIETARY AND
+                                                                                      CONFIDENTIAL
+
+
+
+                                                                         INR18650-35E
+
+                          ● Capacity (0.2C)                Typical     3450mAh
+Φ max 18.50 mm
+                                                              Min.     3350mAh
+
+                          ● Nominal Voltage (0.2C)                     3.60V
+                          ● Charging Method                            CC-CV
+                          ● Charging Voltage                           4.20V
+
+                          ● Charging Current                   Max.    1500mA
+                  Max
+               65.25 mm   ● Discharging Cut-off Voltage                2.50V
+
+                          ● Discharging Current (Not for cycle) Max.   8000mA
+
+                          ● Weight                            Max.     50.0g
+
+                          ● Operating                   Charge           0 ~ 45 ℃
+                            Temperature                 Discharge      -10 ~ 60 ℃
+
+   With Tube              ● Storage                    1 Year          -20 ~ 25 ℃
+                            Temperature                 3 Months       -20 ~ 45 ℃
+                                                       1 Month         -20 ~ 60 ℃
+
+
+
+                                              2/9
+Standard Capacity_0.2C                          PROPRIETARY AND
+                                                  CONFIDENTIAL
+
+
+
+
+               capacity (mAh)     Energy (Wh)
+                   3,482             12.62
+
+
+
+
+                            3/9
+Cycle Life_1C cycle         PROPRIETARY AND
+                              CONFIDENTIAL
+
+
+
+
+                      4/9
+Cycle Life_1C cycle at 45℃   PROPRIETARY AND
+                               CONFIDENTIAL
+
+
+
+
+                      5/9
+Room Temperature Discharge (23℃)                      PROPRIETARY AND
+                                                        CONFIDENTIAL
+
+
+
+
+                        3.5A          7.0A    10.0A
+       Capacity (mAh)   3,468         3,429   3,379
+        Energy (Wh)     11.94         11.37   10.98
+
+
+
+                                6/9
+ Storage at 60℃ (SOC100)                                                           PROPRIETARY AND
+                                                                                     CONFIDENTIAL
+
+
+
+
+▪ AC-IR                                              ▪ DC-IR
+
+
+
+
+                           Initial           After storage             Ratio
+      Storage day
+                    AC-IR        DC-IR      AC-IR      DC-IR   AC-IR   DC-IR   Recovery
+          10                                20.8       36.1    105.4   104.5     98.0
+                    19.8             34.5
+          20                                20.9       37.8    105.0   110.2     97.4
+
+
+
+
+                                               7/9
+Safety Test Results                                                            PROPRIETARY AND
+                                                                                 CONFIDENTIAL
+
+
+
+
+            Tests              Requirements   Results   OK/NG   Level      Criteria
+
+                                                                 L0      No change
+ Overcharge (1C, 3hr)              L1          4L0       OK
+                                                                 L1         Leak
+
+ Hot oven (140℃)                   L1          3L1       OK      L2     Smoke, <200℃
+
+                                                                 L3     Smoke, >200℃
+ Crush (13 kN)                     L3          10L1      OK
+                                                                 L4         Fire
+ Impact
+                                   L3          10L0      OK      L5       Explosion
+ (15.8, 9.1kg, 610mm)
+ External short Circuit @55℃
+                                   L1          5L0       OK
+ (20mΩ)
+
+ Forced-Discharge                  L3          5L0       OK
+
+
+
+
+                                              8/9
+                PROPRIETARY AND
+                  CONFIDENTIAL
+
+
+
+
+- Thank you -
+
+
+
+
+     9/9
+

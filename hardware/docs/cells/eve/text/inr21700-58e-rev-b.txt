@@ -1,0 +1,751 @@
+契约锁
+
+
+
+
+                           -EVE Energy CO., LTD Confidential and Proprietary-
+
+
+      Model     INR21700/58E      Spec. No.      PBRI-INR21700/58E-D06-01       Version No.   B
+
+
+
+
+                 PRODUCT SPECIFICATION
+
+                     Lithium-ion Rechargeable Cell Model
+                               Model: INR21700/58E
+
+
+         Designed          RD Checked             QC Checked            Sales Checked    Approved
+
+
+
+
+      Customer signature
+
+
+
+      Company name:
+
+      Approved by:
+
+      Signature date:
+
+
+
+                                              March 2025
+                                EVE Energy Co., Ltd.
+
+
+
+                                                EVE Confidential
+契约锁
+
+
+
+
+                                  -EVE Energy CO., LTD Confidential and Proprietary-
+
+
+         Model        INR21700/58E       Spec. No.      PBRI-INR21700/58E-D06-01          Version No.      B
+
+                                                 Customer Request
+          If the customer has any particular application or operating conditions different from those described
+      in this document, please list below and communicate with us in advance.
+
+          No.                  Customer Special Requirements                            Specifications
+
+           1
+
+           2
+
+           3
+
+           4
+
+           5
+
+
+
+
+       Customer Code:
+
+
+       Signature:
+
+
+       Date:
+
+
+
+
+                                                       EVE Confidential
+契约锁
+
+
+
+
+                                                            -EVE Energy CO., LTD Confidential and Proprietary-
+
+
+            Model                    INR21700/58E                        Spec. No.                 PBRI-INR21700/58E-D06-01                                      Version No.                      B
+
+
+
+                                                                                             Catalogue
+      1.     Scope ..................................................................................................................................................................................... 1
+
+      2.     Description and Model ........................................................................................................................................................ 1
+
+      3.     Nominal Specifications ........................................................................................................................................................ 1
+
+      4.     Outline Dimensions .............................................................................................................................................................. 2
+
+      5.     Appearance ........................................................................................................................................................................... 2
+
+      6.     Standard Test Condition ...................................................................................................................................................... 2
+
+           6.1.       Environment Condition ................................................................................................................................................. 2
+           6.2.       Measuring Equipment .................................................................................................................................................... 2
+
+      7.     Characteristics ..................................................................................................................................................................... 2
+
+           7.1.       Standard Charge ............................................................................................................................................................ 2
+           7.2.       Maximum Charge .......................................................................................................................................................... 2
+           7.3.       Standard Discharge Capacity ......................................................................................................................................... 3
+           7.4.       Initial Internal Impedan ................................................................................................................................................. 3
+           7.5.       Discharge Rate Capabilities ........................................................................................................................................... 3
+           7.6.       Temperature Dependence of Discharge Capacity .......................................................................................................... 3
+           7.7.       Cycle Life ...................................................................................................................................................................... 3
+           7.8.       Storage Characteristics .................................................................................................................................................. 4
+           7.9.       Status of the Cell as of Ex-factory ................................................................................................................................. 4
+
+      8.     Mechanical Characteristics ................................................................................................................................................. 4
+
+           8.1.       Free Fall Test ................................................................................................................................................................. 4
+           8.2.       Vibration Test................................................................................................................................................................. 4
+
+      9.     Safety ..................................................................................................................................................................................... 4
+
+           9.1.       Overcharge Test ............................................................................................................................................................. 4
+           9.2.       External Short-circuit Test ............................................................................................................................................. 5
+           9.3.       Forced Discharge Test ................................................................................................................................................... 5
+           9.4.       Heating Test ................................................................................................................................................................... 5
+           9.5.       Low Pressure Test .......................................................................................................................................................... 5
+
+      10.          Warranty .......................................................................................................................................................................... 5
+
+      11.          Precautions and Safety Instructions ............................................................................................................................... 6
+
+      12.          Guide for the Use of Lithium-ion Cells .......................................................................................................................... 6
+
+           12.1.      General .......................................................................................................................................................................... 6
+           12.2.      Charging ........................................................................................................................................................................ 6
+契约锁
+
+
+
+
+                                                         -EVE Energy CO., LTD Confidential and Proprietary-
+
+
+            Model                 INR21700/58E                        Spec. No.                  PBRI-INR21700/58E-D06-01                                     Version No.                      B
+
+        12.3.      Discharging .................................................................................................................................................................... 6
+        12.4.      Storage ........................................................................................................................................................................... 7
+        12.5.      Cycle Life ...................................................................................................................................................................... 7
+        12.6.      Design of System ........................................................................................................................................................... 7
+        12.7.      Battery Pack Assembly .................................................................................................................................................. 8
+        12.8.      Others ............................................................................................................................................................................ 8
+
+      13.       Others ............................................................................................................................................................................. 10
+
+        13.1.      Storage for a Long Time .............................................................................................................................................. 10
+        13.2.      Others .......................................................................................................................................................................... 10
+
+      14.       Consultation ................................................................................................................................................................... 10
+契约锁
+
+
+
+
+                                -EVE Energy CO., LTD Confidential and Proprietary-
+
+
+       Model         INR21700/58E      Spec. No.      PBRI-INR21700/58E-D06-01             Version No.       B
+
+
+                                              Revision history
+
+      Revision No.       Date        Page            Item                   Description                  Author
+
+
+           A         2025-01-15        /               /                   First Edition                 Jie Liu
+
+
+                                                                   Upgrade Product Specification
+           B          2025-03-11       /               /                     Template
+                                                                                                         Jie Liu
+契约锁
+
+
+
+
+                                             -EVE Energy CO., LTD Confidential Proprietary-
+
+
+            Model            INR21700/58E        Spec. No.           PBRI-INR21700/58E-D06-01                  Version No.   B
+
+
+
+      1.     Scope
+               This product specification has been prepared to specify the rechargeable lithium-ion cell to be supplied to customer
+           by EVE Energy CO., LTD.
+
+
+      2.     Description and Model
+           2.1 Description           Lithium-ion rechargeable cell
+           2.2 Model name            INR21700/58E
+
+
+      3.     Nominal Specifications
+
+       Item                                   Specification
+
+                                              Minimum 5600mAh        Nominal 5700mAh
+                                              Charge: 1.12A(0.2C), 4.20V, CCCV 0.112A cut-off
+       3.1 Standard Discharge Capacity
+                                              Discharge: 1.12A(0.2C), 2.50V cut-off
+                                              *1C=5.6A
+       3.2 Nominal Voltage                    3.60V
+
+       3.3 Standard Charge                    1.12A(0.2C), 4.20±0.05V, CCCV 0.112A cut-off
+
+
+       3.4 Maximum Charge                     5.6A(1C), 4.20±0.05V, CCCV 0.112A cut-off (not for cycle life)
+
+
+       3.5 Standard Discharge                 1.12A(0.2C), 2.50V cut-off
+
+
+       3.6 Maximum Discharge                  16.8A(3C), 2.50V cut-off (not for cycle life)
+
+
+       3.7 Charge/Discharge Voltage Range     4.20~2.50V
+
+       3.8 Cell Weight                        71.0     2.0g
+
+                                              Height: 70.80±0.20mm
+       3.9 Cell Dimensions
+                                              Diameter: 21.50±0.20mm
+                                              Ambient Temperature:
+                                              Charge: 0 to 45°C
+                                              Discharge: -20 to 60°C
+                                              Cell Surface Temperature
+       3.10 Operation Temperature
+                                              Charge Temperature: 0 to 60°C
+                                                (recommended recharge release <45°C)
+                                              Discharge Temperature: -20 to 70°C
+                                              (recommended re-discharge release <60°C)
+       3.11 Storage Temperature
+                                              1 year                                              -20~25°C
+        (At Shipping SOC)
+
+
+
+                                                               EVE Confidential
+                                                                       1 / 12
+契约锁
+
+
+
+
+                                             -EVE Energy CO., LTD Confidential Proprietary-
+
+
+           Model          INR21700/58E           Spec. No.        PBRI-INR21700/58E-D06-01               Version No.        B
+
+                                              3 months                                        -20~45°C
+
+
+                                              1 month                                         -20~60°C
+
+
+       3.12 Storage Humidity                  ≤65% RH
+
+      Remark: The recovery capacity is more than 90% of standard discharge capacity (=5600mAh) after storage at the condition
+      of 3.11.
+
+
+      4.    Outline Dimensions
+           See the attachment (Fig. 1).
+
+
+      5.    Appearance
+           There shall be no such defects as rust, discoloration, leakage which may adversely affect commercial value of the cell.
+
+
+      6.    Standard Test Condition
+      6.1. Environment Condition
+            Unless otherwise specified, all tests stated in this specification are conducted at temperature 25±2°C and humidity
+      under 65% RH.
+      6.2. Measuring Equipment
+            (1) Amp-meter and volt-meter
+            The amp-meter and volt-meter should have an accuracy of the grade 0.5mA and 0.5mV or higher.
+             (2) Slide caliper
+            The slide caliper should have 0.01mm scale.
+             (3) Impedance meter
+            The impedance meter with AC 1 kHz should be used.
+
+
+      7.    Characteristics
+      7.1. Standard Charge
+            Standard charge means charging the cell CCCV with charge current 1.12A (0.2C), constant voltage 4.20V and 0.112A
+      cut-off in CV mode at 25°C for capacity.
+      7.2. Maximum Charge
+            Maximum charge means charging the cell CCCV with charge current 5.6A (1C), constant voltage 4.20V and 0.112A
+      cut-off in CV mode at 25°C.
+                                                             EVE Confidential
+                                                                  2 / 12
+契约锁
+
+
+
+
+                                            -EVE Energy CO., LTD Confidential Proprietary-
+
+
+          Model              INR21700/58E       Spec. No.          PBRI-INR21700/58E-D06-01                 Version No.           B
+
+      7.3. Standard Discharge Capacity
+           Standard discharge capacity is measured with discharge current of 1.12A (0.2C) and cut-off voltage of 2.50V at 25°C
+      after the standard charge.
+                                                Standard Discharge Capacity ≥ 5600mAh
+                                                    (Referring IEC61960 standard)
+      7.4. Initial Internal Impedance
+           Initial internal impedance is measured at AC 1kHz at shipping SOC.
+
+                                                 Initial Internal Impedance ≤ 18mΩ
+      7.5. Discharge Rate Capabilities
+           Discharge capacity is measured with the various currents in the following table and 2.50V cut-off after the standard
+      charge, rest 30 min between charge and discharge.
+
+
+                    Item                                                Discharge Condition
+
+
+                   Current              1.12A               2.8A                  5.6A              11.2A                 16.8A
+
+
+                    Rate                 0.2C               0.5C                  1.0C              2.0C                  3.0C
+
+
+             Relative Capacity           100%               ≥97%                  ≥95%              ≥93%                  ≥90%
+
+
+        Note: Relative capacity is divided by the standard discharge capacity (=5600mAh).
+      7.6. Temperature Dependence of Discharge Capacity
+           Capacity comparison at each temperature, measured after storage at the test environment according to the below table
+      with discharge constant current 1.12A (0.2C) and 2.50V cut-off after the standard charge at 25°C.
+
+
+                     Item                                                   Discharge Temperature
+
+
+                  Temperature                    -20°C                              25°C                         55°C
+
+
+                  Storage Time                    4h                                 4h                           4h
+
+
+               Relative Capacity                 ≥70%                               100%                         ≥95%
+
+        Note: Relative capacity is divided by the standard discharge capacity (=5600mAh).
+      7.7. Cycle Life
+           Charge: 2.8A(0.5C) to 4.2V, CCCV 0.28A cut-off.
+
+                                                             EVE Confidential
+                                                                   3 / 12
+契约锁
+
+
+
+
+                                              -EVE Energy CO., LTD Confidential Proprietary-
+
+
+           Model            INR21700/58E         Spec. No.         PBRI-INR21700/58E-D06-01               Version No.          B
+
+           Discharge: 5.6A(1C) to 3.0V cut-off.
+           Rest time: 10min after charge and 30min after discharge.
+           Capacity after 500 cycles.
+           Capacity ≥70% Ci
+           Note: Ci is the first discharge capacity of cycle life test at 25±2℃.
+      7.8. Storage Characteristics
+           Recovery Capacity: The capacity of standard discharge of three times cycles after fully standard charged storage at
+      condition as follows.
+           After storage for 28days at 25℃.
+                             Recovery Capacity ≥ 5040mAh (90% of Standard Discharge Capacity (=5600mAh))
+           After storage for 7days at 55℃.
+                             Recovery Capacity ≥ 5040mAh (90% of Standard Discharge Capacity (=5600mAh))
+      7.9. Status of the Cell as of Ex-factory
+           The cell should be shipped in 3.400V to 3.600V charging voltage range.
+
+
+      8.   Mechanical Characteristics
+      8.1. Free Fall Test
+           Test method: Each fully charged cell is dropped three times from a height of 1.0m onto a concrete floor. The cells are
+      dropped so as to obtain impacts in random orientations. After the test, the cells shall be put on rest for 1h and then a visual
+      inspection shall be performed.
+           Criteria: No fire, no explosion.
+           Free fall test is according to the IEC62133 standard.
+      8.2. Vibration Test
+           Test method: For X and Y axis with cylindrical cell 7Hz→200Hz→7Hz for 15min, repetition 12 times totally 3 hours,
+      the acceleration 1g during 7 to 18Hz, then amplitude 1.6mm and maximum 8g up to 200Hz.
+           Criteria: No fire, no explosion, no leakage, with less than 10% of OCV drop.
+           Vibration test is according to the UN38.3 standard.
+
+
+      9.   Safety
+      9.1. Overcharge Test
+           Test method: Fully standard discharged cell is charged with 4.6V and 16.8A (3C) for 7h.
+           Criteria: No fire, no explosion.
+                                                             EVE Confidential
+                                                                   4 / 12
+契约锁
+
+
+
+
+                                                -EVE Energy CO., LTD Confidential Proprietary-
+
+
+             Model         INR21700/58E            Spec. No.         PBRI-INR21700/58E-D06-01                Version No.          B
+
+             Overcharge test is according to the UL1642 standard.
+      9.2. External Short-circuit Test
+             Test method: Fully standard charged cell is to be short-circuited by connecting the positive and negative terminals of
+      the cell with a circuit load having are resistance load of 80±20mΩ at 55±5°C. The cell remains on test for 24h or until the
+      surface temperature declines by 20% of the maximum temperature rise, whichever is the sooner.
+             Criteria: No fire, no explosion.
+             External short-circuit test is according to the IEC62133 standard.
+      9.3. Forced Discharge Test
+             Test method: A discharged cell is subjected to a reverse charge at 5.6A (1C) for 90 min.
+             Criteria: No fire, no explosion.
+             Forced discharge test is according to the IEC62133 standard.
+      9.4. Heating Test
+             Test method: To heat up the standard charged cell at heating rate 5°C per minute up to 130°C and keep the cell in
+      oven for 10 minutes.
+             Criteria: No fire, no explosion.
+             Heating test is according to the UL1642 standard.
+      9.5. Low Pressure Test
+             Test method: Fully standard charged cell is to be stored at a pressure of 11.6 kPa or less for at least six hours at ambient
+      temperature.
+             Criteria: No fire, no explosion and no leakage with less than 10% of OCV drop.
+             Altitude Simulation test is according to the UN38.3 standard.
+
+
+      10. Warranty
+             The cell warranty is one year since the date of delivery. The warranty period is subject to this EVE INR21700/58E
+      Specification and EVE shall exemption from the circumstances below:
+             The cell has been damaged by force majeure factors, including but not limits on natural disasters: typhoons,
+      earthquakes and floods, government actions: expropriation and requisition; and social abnormal events: strikes, riots and
+      etc.
+             The cell has been damaged by clients’ abuse, misuse or inappropriate using (not follow the instruction list in this
+      specifications);
+             The cell has been damaged while the using condition exceed the limits of this specifications;
+
+                                                                EVE Confidential
+                                                                     5 / 12
+契约锁
+
+
+
+
+                                             -EVE Energy CO., LTD Confidential Proprietary-
+
+
+          Model          INR21700/58E            Spec. No.         PBRI-INR21700/58E-D06-01                Version No.          B
+
+           The cell has met the trouble while mating the electric circuit, cell pack and charger;
+           The cell has met the trouble while assembling after acceptance.
+
+
+      11. Precautions and Safety Instructions
+           Abuse of Rechargeable Lithium-ion cells can cause damage to the cell and/or personal injury. Please read and observe
+      the standard cell precautions below before using.
+           Note 1. Customer shall contact and confirm with EVE in advance if intends to use the cell exceed the limitations
+      which has clarified within this specifications.
+           Note 2. EVE will take no responsibility for any accident that occurs when the cell is used under conditions other than
+      those described in this document.
+           Note 3. For the sake of safety assurance, if there are special requirements or special use scenarios for the design of
+      lithium-ion battery packs, related control systems and protection circuit settings, including but not limited to its using
+      condition, current, rapid charge requirements and etc, it is necessary to confirm in writing in advance with the EVE.
+      Otherwise, EVE will not be liable for cell failures or accidents caused by cells that are not suitable for the special
+      requirements or special usage scenarios.
+
+
+      12. Guide for the Use of Lithium-ion Cells
+      12.1.General
+           This chapter has been prepared to describe the appropriate cautions and prohibitions, which the customer should take
+      or employ when the customer uses and handles the lithium ion cell to be manufactured and supplied by EVE Energy CO.,
+      LTD., in order to obtain optimal performance and safety.
+      12.2.Charging
+      12.2.1.   Charging current
+           Charging current shall be less than maximum charge current specified in the specification.
+      12.2.2.   Charging voltage
+           Charging shall be done by voltage less than that specified in the specification.
+      12.2.3.   Charging temperature
+           The cell shall be charged within a range of specified temperatures in the specification.
+      12.2.4.   Reverse charging
+           The cell shall be connected, confirming that its poles are correctly aligned. Inverse charging shall be strictly prohibited.
+      If the cell is connected improperly, it may be damaged. EVE is not liable for any damages resulting therefrom.
+      12.3.Discharging
+                                                             EVE Confidential
+                                                                   6 / 12
+契约锁
+
+
+
+
+                                              -EVE Energy CO., LTD Confidential Proprietary-
+
+
+          Model           INR21700/58E            Spec. No.          PBRI-INR21700/58E-D06-01           Version No.         B
+
+      12.3.1.   Discharging current
+           The cell shall be discharged continuously at less than maximum discharging current specified in the specification. In
+      case of the higher discharging current should be set, it shall be discussed with EVE.
+      12.3.2.   Discharging temperature
+           The cell shall be discharged within a range of temperatures specified in the specification. Otherwise, it may cause
+      loss of performance characteristics.
+      12.3.3.   Over-discharging
+           The system should equip with a device to prevent the cut-off voltage while discharging exceed the recommended
+      limits, the limits has been specified in this specification.
+           Over-discharging may lead to the loss of cell performance. Over-discharging may occur by self-discharging if the cell
+      is stored for a very long time without usage.
+           The charger should equip with a device to detect voltage of cell box and to determine recharging procedures.
+      12.4.Storage
+      12.4.1.   Storage conditions
+           The cell should be stored within a range of temperatures specified in the specification. Otherwise, it may cause loss
+      of performance characteristics, leakage and/or rust.
+      12.4.2.   Long term storage
+           The cell should be used within a short period after charging because long-term storage may cause loss of performance
+      by self-discharging. If long-term storage is required the cell should be stored at lower voltage within a range specified in
+      this specification, as higher voltage storage may also lead to loss of performance.
+      12.5.Cycle Life
+      12.5.1.   The cell can be charged & discharged repeatedly up to times with a certain level of capacity specified in
+      specification.
+      12.5.2.   Cycle life may be determined by conditions of charging, discharging, operating temperature and/or storage.
+      12.6.Design of System
+      12.6.1.   Connection between the cell and the battery
+           To prevent the heat generation the cell         should be connected with solder which shall be welded on             the
+      connector(eg. cell cap or bottom), otherwise the component of the cell such as the separator and insulator may damaged.
+      12.6.2.   Positioning the battery in the system
+           The battery should be positioned as possible as far from heat sources and high temperature components. Otherwise,
+      it may cause loss of characteristics. The recommended spacing between the cells is more than 1mm.
+
+                                                              EVE Confidential
+                                                                     7 / 12
+契约锁
+
+
+
+
+                                             -EVE Energy CO., LTD Confidential Proprietary-
+
+
+            Model         INR21700/58E            Spec. No.        PBRI-INR21700/58E-D06-01             Version No.         B
+
+      12.6.3.    Mechanical shock protection of the battery
+            The battery should be equipped with appropriate shock absorbers in the pack in order to minimize shock, which can
+      damage the cells. Otherwise, it may cause shape distortion, leakage, heat generation and/or rupture and/or open circuit.
+      12.6.4.    Short-circuit protection of the cell
+            The cell equips with an insulating sleeve to protect short-circuit which may occur during transportation, battery
+      assembly and/or system operation. If the cell sleeve is damaged by some cause such as outside impact, it may cause short-
+      circuit with some wiring inside the battery.
+      12.6.5.    Connection between the battery and charger/system
+            The battery should be designed to be connected only to the specified charger and system. A reverse connection of the
+      battery, even in the specified system, should be avoided by employing special battery design such as a special terminal.
+      12.6.6.    Pack design
+            The current consumption of the battery pack should be under 10uA at sleep mode. The system should be equipped
+      with a device to monitor each voltage of cell block to avoid cell imbalance which can cause damage to the cells.
+            The battery pack or system should have warning system such as over temperature, over voltage, over current, and so
+      on.
+      12.7.Battery Pack Assembly
+      12.7.1.    Prohibition of usage of damaged cell
+            The cell should be inspected visually before battery assembly.
+            The cell should not be used if sleeve-damage, can-distortion and/or electrolyte-smell is detected.
+      12.7.2.    Terminals handing
+            Excessive force on the negative terminal should be avoided when external strip terminal is welded.
+      12.7.3.    Transportation
+            If the cell is necessary to be transported to such as the battery manufacturer, careful precautions should be taken to
+      avoid damage of cell.
+      12.8.Others
+      12.8.1.    Disassembly
+            The cell should not be dismantled from the battery pack.
+            Internal short-circuit caused by disassembly may lead to heat generation and/or venting.
+            When the electrolyte with fresh water and seek medical advice.
+      12.8.2.    Short-circuiting
+            Short-circuit results in very high current which leads to heat generation.
+
+                                                              EVE Confidential
+                                                                   8 / 12
+契约锁
+
+
+
+
+                                            -EVE Energy CO., LTD Confidential Proprietary-
+
+
+          Model           INR21700/58E          Spec. No.            PBRI-INR21700/58E-D06-01            Version No.         B
+
+           An appropriate circuitry should be employed to protect accidental short-circuiting.
+      12.8.3.   Incineration
+           Incinerating and disposing of the cell in fire are strictly prohibited, because it may cause rupture and explosion.
+      12.8.4.   Immersion
+           Soaking the cell in water is strictly prohibited, because it may cause corrosion and leakage of components to be
+      damaged to functions.
+      12.8.5.   Mixing use
+           Different types of cell, or same types but different cell manufacturer shall not be used, which may lead to cell
+      imbalance, cell rupture or damage to system due to the different characteristics of cell.
+      12.8.6.   Battery exchange
+           Although the cell contains no environmentally hazardous component, such as lead or cadmium, the battery shall be
+      disposed according to the local regulations when it is disposed.
+           The cell should be disposed with a discharged state to avoid heat generation by an inadvertent short-circuit.
+      12.8.7.   Temperature measurement
+           The temperature monitoring system (K-type thermocouple) is recommended to be placed in the middle of the cell
+      (30mm~34mm up from the bottom of the cell), and the accuracy of the temperature monitoring system should be within
+      ±2℃.
+      12.8.8.   Caution
+           The battery used in this device may present a risk of fire or chemical burn if mistreated.
+           Do not disassemble, expose to heat above 100°C or incinerate it.
+           Do not expose the cell to extreme heat or flame.
+           Do not short circuit, over-charge or over-discharge the cell.
+           Do not subject the cell to strong mechanical shocks.
+           Do not immerse the cell in water or sea water, or get it wet.
+           Do not reverse the polarity of the cell for any reason.
+           Do not disassemble or modify the cell.
+           Do not handle or store with metallic like necklaces, coins or hairpins, etc.
+           Do not use the cell fall off on the ground
+           Do not use the cell with conspicuous damage or deformation.
+           Do not connect cell to the plug socket or car-cigarette-plug.
+           Do not make the direct soldering onto a cell.
+
+                                                            EVE Confidential
+                                                                     9 / 12
+契约锁
+
+
+
+
+                                            -EVE Energy CO., LTD Confidential Proprietary-
+
+
+         Model           INR21700/58E            Spec. No.        PBRI-INR21700/58E-D06-01           Version No.         B
+
+          Do not touch a leaked cell directly.
+          Do not use Lithium-ion cell in mixture.
+          Do not use or leave the cell under the blazing sun (or in heated car by sunshine).
+          Keep cell away from children.
+          Do not drive a nail into the cell, strike it by hammer or tread it.
+          Replace battery with those of EVE only.
+
+
+      13. Others
+      13.1.Storage for a Long Time
+          If the cell or pack is kept for a long time (3 months or more), it is strongly recommended that the cell is performed
+      one cycle, the voltage of the cell is recommended from 3.450V to 3.600V, the environment should be low-temperature
+      (normally 0~25°C), dry and no corrosive gas.
+      13.2.Others
+          Any other matters not covered under this specification shall be separately negotiated and confirmed by both parties.
+
+
+      14. Consultation
+          Address:    EVE Energy Co., Ltd.-EVE Industrial Park on No.38, Huifeng 7th Road, Zhongkai Hi-Tech Zone,
+      Huizhou.
+          Tel No.:    86-752-2630809
+          Fax No.: 86-752-2606033
+          Website: Http://www.evebattery.com.cn
+
+
+
+
+                                                             EVE Confidential
+                                                                 10 / 12
+契约锁
+
+
+
+
+                                   -EVE Energy CO., LTD Confidential Proprietary-
+
+
+      Model         INR21700/58E      Spec. No.        PBRI-INR21700/58E-D06-01               Version No.   B
+
+      Attachment:
+       Fig 1
+
+
+
+
+                                         21.50±0.20
+
+
+
+
+                                                                     70.80±0.20
+
+
+
+
+                                                                                  Unit: mm
+                                                                                  with tube
+
+
+
+                                   Fig. 1. Outline Dimensions of INR21700/58E
+
+
+
+
+                                                  EVE Confidential
+                                                      11 / 12
+契约锁
+
+
+
+
+                                             -EVE Energy CO., LTD Confidential Proprietary-
+
+
+          Model               INR21700/58E      Spec. No.         PBRI-INR21700/58E-D06-01           Version No.   B
+
+          Attachment:
+            Fig 2:
+
+
+
+
+      NO.         Part Name                                  Material                         Q’Ty
+      1           Cell                                       INR21700/58E                     130pcs/box
+      2           Blister upper cover                        PP                               1 pcs/box
+      3           Blister lower cover                        PP                               1 pcs/box
+      4           Inner box                                  K3K Single Wall                  1 pcs/box
+      5           Silica Gel                                 Silica Gel                       1 pcs/box
+      6           PE Bag                                     PE                               1 pcs/box
+      7           Outer box                                  H=H Double Wall                  1 pcs/box
+      8           Tape                                       PE                               0.01rol/box
+      9           Label                                      Art Paper                        1 pcs/box
+
+
+                                                       Fig. 2. Package drawing
+
+
+
+
+                                                            EVE Confidential
+                                                                  12 / 12
+

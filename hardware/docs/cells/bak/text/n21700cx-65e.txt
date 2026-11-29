@@ -1,0 +1,1019 @@
+              锂离子电芯规格书
+
+                Specification
+                     For
+        Lithium-ion Rechargeable Cell
+
+
+               电芯型号 : N21700CX-65E
+               Cell Type : N21700CX-65E
+
+
+
+
+Document No                           Revised date      2025-04-10
+
+  Version           A/00                  Pages              19
+
+ Approved          Checked                        Designed
+    Revision history 修订履历
+Version                             Change Content                                  Page              PIC                   Date
+ 版次                                   修改内容                                          页码               修改人                   修改日期
+
+
+ A/00                                  First edition                              All/全部                               2025-04-10
+                                           初版
+
+
+
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+    本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+                                                                            Contents
+                                                                                   目录
+     1 Preface 前言 ..................................................................................................................................................... 1
+     2 Definition 定义 .................................................................................................................................................1
+            2.1     Standard charge method 标准充电方式 ............................................................................................1
+            2.2     Standard discharge method 标准放电方式 ....................................................................................... 1
+            2.3     Rated capacity 额定容量 ................................................................................................................... 1
+            2.4 Typical capacity 典型容量 ................................................................................................................ 1
+            2.5     Nominal voltage 标称电压 ................................................................................................................. 1
+            2.6     Rated energy 额定能量 ......................................................................................................................1
+            2.7 Typical energy 典型能量 ................................................................................................................... 2
+            2.8     Limited charging voltage 充电限制电压 ........................................................................................... 2
+            2.9     End of discharge voltage 放电终止电压 ............................................................................................2
+            2.10      Upper limited charging voltage 充电上限电压 ............................................................................... 2
+            2.11 Discharge cut-off voltage 放电截止电压 .........................................................................................2
+            2.12 Allowable maximum surface temperature 可允许的最高表面温度 ..............................................2
+     3 Cell model and dimensions 电芯型号及尺寸 .................................................................................................2
+            3.1     Description and model 电芯说明及型号 .......................................................................................... 2
+            3.2     Cell dimensions 电芯尺寸 .................................................................................................................3
+     4 Cell characteristics 电芯特性 .......................................................................................................................... 3
+     5 Technical requirements 技术要求 ................................................................................................................... 5
+            5.1     Cell testing conditions 电芯试验环境 ...............................................................................................5
+            5.2     Requirement of the testing equipment 测量仪表要求 ......................................................................5
+            5.3     Electrochemical characteristics 电化学特性 .....................................................................................6
+            5.4     Environmental and safety characteristics 环境适应性能和安全性能 .............................................. 8
+     6 Cell code and packing instructions 电芯喷码和包装说明 ........................................................................... 12
+            6.1     Code rules and instructions 喷码规则及说明 .................................................................................12
+            6.2     Packing instructions 包装说明 ........................................................................................................ 14
+     7 Shipment 出货 ................................................................................................................................................14
+     8 Warranty 质量保证 ........................................................................................................................................ 15
+     9 Storage and shipment requirement 存储及运输要求 ................................................................................... 15
+     10 Warnings and cautions in handling the lithium-ion cell 电芯使用时警告事项及注意事项 .....................15
+     11 Restriction of hazardous substances 有害物质控制要求 ........................................................................... 18
+     12 Contact information 联系方式 .................................................................................................................... 18
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+    本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page                 1 /19
+
+
+1    Preface 前言
+
+     This specification describes the type, dimension, performance, technical characteristics, warnings and
+cautions of the cylindrical lithium-ion rechargeable cell.
+     本标准描述了圆柱型锂离子电芯的外型、尺寸、特性、技术要求及注意事项。
+
+2    Definition 定义
+2.1 Standard charge method 标准充电方式
+
+     At 25± 2 ℃, the cell is charged to 4.2 V under 3175 mA constant current, then charged under 4.2V constant
+voltage until the current decreases to 100 mA .
+     在 25± 2 ℃下，电芯以 3175 mA 恒流充电至 4.2 V 后，以 4.2 V 恒压充电至电流小于等于 100 mA 。
+
+2.2 Standard discharge method 标准放电方式
+
+     At 25± 2℃, the cell is discharged to 2.5 V under 1270 mA constant current.
+     在 25± 2℃下，电芯 1270 mA 恒流放电至 2.5 V。
+
+2.3 Rated capacity 额定容量
+
+     Rated capacity refers to the minimum capacity of the cell, using mAh as unit. Specifically, it refers to the
+minimum value of the capacity, which is obtained by discharging a cell via standard discharge method after
+standard charge.
+     额定容量指的是电芯的最小容量，单位为毫安时（mAh）。具体地说，是指电芯按标准充电方式充电
+后，按标准放电方式放电得到的容量最小值。
+
+2.4 Typical capacity 典型容量
+
+     Typical capacity is the typical value of the cell’s capacity, which is obtained by discharging a cell via
+standard discharge method after standard charge, using mAh as unit.
+     典型容量指的是电芯容量的典型值，指电芯按标准充电方式充电后，按标准放电方式放电得到的容量
+典型值，单位为毫安时（mAh）。
+
+2.5 Nominal voltage 标称电压
+
+     Nominal voltage of the cell, refers to the platform value of the discharge voltage via standard discharge
+method after standard charge. The unit is volt (V).
+     电芯标称电压，指的是按标准充电方式充电后，按标准放电方式放电电压的平台值，单位为伏特（V）。
+
+2.6 Rated energy 额定能量
+
+     Rated energy of the cell is calculated by multiplying the nominal voltage by the rated capacity. The unit is
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+    本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page                 2 /19
+
+watt hour (Wh).
+       电芯额定能量通过标称电压乘以额定容量计算得出，单位为瓦时（Wh）。
+
+2.7 Typical energy 典型能量
+
+       Typical energy of the cell is calculated by multiplying the nominal voltage by the typical capacity. The unit is
+watt hour (Wh).
+       电芯典型能量通过标称电压乘以典型容量计算得出，单位为瓦时（Wh）。
+
+2.8 Limited charging voltage 充电限制电压
+
+       Limited charging voltage of the cell, refers to the rated maximum charging voltage of the cell, expressed in
+Ucl.
+       电芯充电限制电压，指的是电芯的额定最大充电电压，以 Ucl 表示。
+
+2.9 End of discharge voltage 放电终止电压
+
+       End of discharge voltage of the cell, refers to the voltage at the end of the standard discharge of the cell,
+expressed in Ude.
+       电芯放电终止电压，指的是电芯标准放电结束时的电压，以 Ude 表示。
+
+2.10 Upper limited charging voltage 充电上限电压
+
+       Upper limited charging voltage of the cell, refers to the highest safe charging voltage that the cell can
+withstand, expressed in Uup.
+       电芯的充电上限电压，指的是电芯能承受的最高安全充电电压，以 Uup 表示。
+
+2.11 Discharge cut-off voltage 放电截止电压
+
+       Discharge cut-off voltage of the cell, refers to the minimum safe discharge loaded voltage that the cell can
+withstand, expressed in Udo.
+       电芯的放电截止电压，指的是电芯能承受的安全放电最低负载电压，以 Udo 表示。
+
+2.12 Allowable maximum surface temperature 可允许的最高表面温度
+
+       Allowable maximum surface temperature of the cell, refers to the allowable maximum surface temperature of
+the cell under normal working conditions, expressed in Tmax.
+       电芯可允许最高表面温度，指的是电芯在正常的工作条件下电芯表面可允许的最高温度，以 Tmax 表示。
+
+3      Cell model and dimensions 电芯型号及尺寸
+3.1 Description and model 电芯说明及型号
+
+       Description: Cylindrical lithium-ion rechargeable cell
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+       本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+   Document No                                                              Version         A/00         Page                 3 /19
+
+         说明：圆柱型锂离子二次电芯
+         Model:N21700CX-65E
+         型号：N21700CX-65E
+
+   3.2 Cell dimensions 电芯尺寸
+
+         Cell physical dimensions are showed in Figure 1 (unit: mm), with tube.
+         电芯尺寸示意图如图 1 所示（单位：mm），带热缩膜。
+
+                                                                  Max: 21.7
+
+
+
+
+                                                               Max: 71.0
+
+
+
+
+                                                 Figure 1/ 图 1
+
+   4     Cell characteristics 电芯特性
+
+         Unless otherwise specified, the cell should be fresh cell and tested by standard charge and standard discharge.
+         除非有特殊说明，否则所有样品均为新鲜电芯，且按标准充电和标准放电方式进行测试。
+                            ITEM                                                             SPECIFICATION
+                             项目                                                                   规格
+                                                                           6350mAh by standard charge and discharge at 25℃
+                                Rated capacity
+                                                                             在 25℃下，以标准充放电制式进行充放电，
+Capacity                          额定容量                                                额定容量为 6350 mAh
+ 容量                                                                        6500mAh by standard charge and discharge at 25℃
+                               Typical capacity
+                                                                             在 25℃下，以标准充放电制式进行充放电，
+                                  典型容量                                                典型容量为 6500 mAh
+                      Nominal voltage
+                                                                                                      3.5V
+                        标称电压
+                                Rated Energy
+                                                                                                   22.23Wh
+Energy                            额定能量
+ 能量                            Typical Energy
+                                                                                                   22.75Wh
+                                  典型能量
+
+        This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+   circulation is prohibited.
+       本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00          Page                4 /19
+
+                Limited charging voltage (Ucl)
+                                                                                                      4.20V
+                     充电限制电压(Ucl)
+                 End of discharge voltage(Ude)
+                                                                                                      2.50V
+                     放电终止电压(Ude)
+              Upper limited charging voltage(Uup)
+                                                                                                     4.25V (1)
+                      充电上限电压(Uup)
+                Discharge cut-off voltage(Udo)
+                                                                                                     2.00V (2)
+                     放电截止电压(Udo)
+                 Standard charging current(Icr)
+                                                                                                    3175mA
+                     标准充电电流(Icr)
+               Standard discharging current(Idr)
+                                                                                                    1270mA
+                     标准放电电流(Idr)
+                Maximum charging current(Icm)
+                                                                                                    12700mA
+                    最大充电电流(Icm)
+              Maximum discharging current(Idm)
+                                                                                                    25400mA
+                   最大放电电流(Idm)
+
+                   Upper limited charging temperature(Tcm)
+                                                                                                      45 oC
+                              上限充电温度(Tcm)
+                   Lower limited charging temperature(Tcl)
+                                                                                                       0 oC
+                              下限充电温度(Tcl)
+  Using
+                 Upper limited discharging temperature(Tdm)
+temperature                                                                                            60oC
+                             上限放电温度(Tdm)
+ range (3)
+                 Lower limited discharging temperature(Tdl)
+使用温度                                                                                                  -30oC
+                              下限放电温度(Tdl)
+ 范围 (3)
+                   Allowable maximum                  Charge                   60℃(4) (Recommended recharge release ≤45℃
+                 surface temperature (Tmax)            充电                       再次重新充电电芯表面温度要求≤45℃) (5)
+                 可允许的最高表面温度                          Discharge              70℃(6) (Recommended re-discharge release ≤60℃
+                           (Tmax)                      放电                       再次重新放电电芯表面温度要求≤60℃) (7)
+                                                                                   1 year: -20~25℃（1 年：-20~25℃）
+                     Storage temperature
+                                                                                 3 months: -20~45℃（3 个月: -20~45℃）
+                           存储温度
+                                                                                 1 month: -20~60℃（1 个月: -20~60℃）
+                       Humidity range                                                   0 ~ 60% RH (non-condensing)
+                         湿度范围                                                               0 ~ 60% RH (不冷凝)
+                      Internal resistance                                             ≤ 8mΩ(AC Impedance, 1000 Hz)
+                             内阻                                             交流阻抗测量频率为 1000 Hz，交流内阻≤ 8 mΩ
+                            Weight
+                                                                                                   ≤ 75g
+                            重量
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+          本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page                 5 /19
+
+Note(1): Cell’s upper limited charging voltage shall not exceed 4.25V to prevent any safety events. And cell
+performances have negative effect between 4.20V and 4.25V.                 备 注 (1): 电 芯 的 充 电 上 限 电 压 值 不 得 超 过
+4.25V，以防发生任何安全事件。同时，电芯性能在 4.20V 到 4.25V 之间会有负面影响。
+Note(2): Cell’s discharge cut-off voltage shall not drop below 2.00V to prevent any safety events. And cell
+performances have negative effect between 2.50V and 2.00V.              备注(2):电芯放电截止电压值不得低于 2.00V，
+以防发生任何安全事件。同时，电芯性能在 2.50V 和 2.00V 之间会有负面影响。
+Note(3): Charge-discharge current and voltage profile at different temperature range shall be defined by BAK.
+备注(3):不同温度范围下充放电电流和电压策略请联系比克获取。
+Note(4): Cell’s maximum surface temperature during charging shall not exceed 60℃, cell performance and safety
+can’t be guaranteed above 60℃. 备注(4):充电过程中电芯最高表面温度不允许超过 60℃使用，高于 60℃电芯
+性能和安全无法得到保证。
+Note(5): Charge shall not be allowed after reaching the temperature limits until cell has cooled down to less than
+or equal to 45℃。备注(5):达到温度限制后，电芯表面温度需冷却到≤45℃以下，才允许再次充电。
+Note(6): Cell’s maximum surface temperature during discharging shall not exceed 70 ℃ , cell performance and
+safety can’t be guaranteed above 70℃. 备注(6):放电过程中电芯最高表面温度不允许超过 70℃使用，高于
+70℃电芯性能和安全无法得到保证。
+Note(7): Discharge shall not be allowed after reaching the temperature limits until cell has cooled down to less
+than or equal to 60℃. 备注(7):达到温度限制后，电芯表面温度需冷却到≤60℃以下，才允许再次放电。
+
+5     Technical requirements 技术要求
+5.1    Cell testing conditions 电芯试验环境
+
+      Unless otherwise specified, all tests stated should be done at 25 ± 2 ℃.
+      除非有特殊说明，所有测试须在 25 ± 2 ℃下进行。
+
+5.2    Requirement of the testing equipment 测量仪表要求
+
+      The voltage measurement device: not less than 0.5 grade
+      电压测量装置：不低于 0.5 级
+      The current measurement device: not less than 0.5 grade
+      电流测量装置：不低于 0.5 级
+      AC Impedance: 1000 Hz
+      交流阻抗测量频率：1000 Hz
+      Temperature meter: precision ≤ 0.5 ℃
+      温度仪表要求：测量温度的仪表精度不高于 0.5℃
+      The time measurement device: ± 0.1%
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+      本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00         Page                 6 /19
+
+          时间测量装置：± 0.1%
+          The size measurement device: ± 0.1%
+          尺寸测量装置：± 0.1%
+          The quality measurement device: ± 0.1%
+          质量测量装置：± 0.1%
+
+    5.3    Electrochemical characteristics 电化学特性
+
+          Unless otherwise specified, the temperature should be 25±2℃, the cell should be fresh cell, and tested by
+    standard charge and discharge。
+          除非有特殊说明，否则所有测试要求为：温度在 25±2℃条件下，样品为新鲜电芯，充放电制度为标
+    准充电和标准放电。
+
+
+
+No.         Item                       Test method and conditions                                           Criterion
+序号         测试项目                             测试方法与条件                                                         性能标准
+
+                           (1) Charge: At 25± 2 ℃, 0.5C constant current                  Current     Relative Capacity
+                               charge to 4.2 V followed by 4.2 V constant                  电流           相对容量比
+                               voltage charge to cut-off current 100 mA;                     1C              100%
+          Rate
+                           (2) Discharge: 1C，2C，3C, 4Cconstant current                       2C             ≥95%
+          discharge
+                               discharge to 2.5 V.                                           3C             ≥90%
+5.3.1     performance
+                           (1) 充电：在 25± 2 ℃下, 以 0.5C 恒流充电至
+          倍率放电性                                                                              4C             ≥85%
+                              4.2 V 后，以 4.2 V 恒压充电至截止电流 100
+          能
+                              mA ;
+                           (2) 放电：以 1C，2C，3C, 4C 恒流放电至
+                              2.5 V。
+
+                           (1) Charge: 0.5C constant current charge to 4.2
+                               V followed by 4.2 V constant voltage charge
+                               to cut-off current: 0.02C, rest for 10
+                               minutes;                                      Dischargecapacity of 501th cycle
+          25± 2℃                                                                                              ≥ 80%
+                           (2) Discharge:1C constant current discharge to       Original discharge capacity
+          cycle life
+5.3.2                          cut-off voltage : 2.5 V. rest for 10 minutes.
+          常温循环寿
+                           (1) 充电：以 0.5C 恒流充电至 4.2 V 后，以 4.2 第501次循环的放电容量
+          命                                                                                            ≥ 80%
+                               V 恒压充电至截止电流 0.02C, 静置 10 分                         初始放电容量
+                               钟；
+                           (2) 放电：以 1C 恒流放电至截止电压 2.5 V，
+                               静置 10 分钟。
+
+
+
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+          本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00            Page              7 /19
+
+                           (1) Charge: 0.5C constant current charge to 4.2
+                                                                                        Temperature          Relative Capacity
+                               V followed by 4.2 V constant voltage
+                                                                                           温度                  相对容量比
+                               charge to cut-off current 100 mA, at
+                                                                                            25°C                  100%
+         High-low              25±2 ℃;
+                                                                                            -30°C                 ≥70%
+         temperature       (2) Discharge: 0.2C constant current discharge
+         discharge             to 2.5 V at 60℃, 45 ℃ ， 25℃,           0℃,                   -20°C                 ≥80%
+5.3.3
+         performance           -10℃, -20 ℃, -30℃.                                            -10°                 ≥82%
+         高低温放电             (1) 充电：25±2℃下，以 0.5C 恒流充电至 4.2                                     0℃                  ≥85%
+         性能                    V 后，以 4.2 V 恒压充电至截止电流 100                                    45°C                  ≥90%
+                               mA；
+                                                                                            60°C                  ≥95%
+                           (2) 放电：在 60℃，45℃，25℃， 0℃， -10℃，
+                               -20℃, -30℃下以 0.2C 恒流放电至 2.5 V。
+
+
+                           (1) Charge: 0.5C constant current charge to 4.2
+                               V followed by 4.2 V constant voltage charge
+                               to cut-off current 100 mA;
+                               Discharge:0.2C constant current discharge
+                               to 2.5 V, to obtain the initial capacity;
+                           (2) Charge: 0.5C constant current charge to 4.2
+                               V followed by 4.2 V constant voltage charge
+                               to cut-off current 100 mA;
+                           (3) Stored at 60±2℃ for 30 days;
+                           (4) Discharge: 0.2C constant current discharge
+                               to 2.5 V;
+                                                                                            Capacity            Relative Capacity
+         Storage           (5) Charge: 0.5C constant current charge to 4.2
+                                                                                             容量                   相对容量比
+         performance           V followed by 4.2 V constant voltage charge
+                                                                                        Recovery capacity
+         at 60℃                to cut-off current 100 mA;                                                            ≥90%
+5.3.4                                                                                      恢复容量
+         (100% SOC)            Discharge:0.2C constant current discharge
+                                                                                          Initial capacity
+         60℃满电存                to 2.5 V, to obtain the recovery capacity.                                             100%
+                                                                                            初始容量
+         储性能               (1) 充电：以 0.5C 恒流充电至 4.2 V 后，
+                               以 4.2 V 恒压充电至截止电流 100 mA；放
+                               电：以 0.2C 恒流放电至 2.5 V，获得初始
+                               容量；
+                           (2) 充电：以 0.5C 恒流充电至 4.2 V 后，
+                               以 4.2 V 恒压充电至截止电流 100 mA；
+                           (3) 于 60±2℃下存储 30 天；
+                           (4) 放电：以 0.2C 恒流放电至 2.5 V；
+                           (5) 充电：    以 0.5C 恒流充电至 4.2 V 后，以 4.2V
+                               恒压充电至截止电流 100 mA；
+                               放电：以 0.2C 恒流放电至 2.5 V, 获得恢
+                               复容量。
+
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+        本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00         Page                 8 /19
+
+    5.4    Environmental and safety characteristics 环境适应性能和安全性能
+
+No.            Item                   Criterion                                Testing method                                    Standard
+序号            测试项目                    性能标准                                     测试条件与方法                                             标准
+
+                                                                Cell shall first be charged according to standard
+                                                          charge method, and then cell is to be short-circuited
+                                                          by connecting the positive and negative terminals of
+                                                          the cell with copper wire having a maximum
+                                                          resistance load of 80 ± 20mΩ. This test is done at
+                                 No fire、No
+          Short circuit test                              57±4℃. Monitor the cell temperature while testing.
+                                 explode
+5.4.1     at 57℃                                          The cell is continuously discharged until the cell case                GB31241
+                                 电芯不起火、不爆
+          57℃短路测试                                         temperature has returned to be 20% less then peak
+                                 炸
+                                                          temperature.
+                                                                电芯按照标准充电方式充满电后，在 57±4℃
+                                                          进行短路实验，用铜线短路其正负极(线路总电阻
+                                                          80±20mΩ)，实验过程中监视电芯温度变化，当电
+                                                          芯温度下降到比峰值低 20%时，结束实验。
+                                                          The cell is discharged following the standard
+                                                          discharge method. After that, the cell is to be charged
+                                                          with 3C current to 4.6V, then constant voltage
+                                                          charged at 4.6V，until one of the following situations
+                                 No fire,
+                                                          occurs: the temperature drop’s value of the cell
+          Overcharge test        No explosion
+5.4.2                                                     reaches 20% of the maximum temperature, or the test                    GB31241
+          过充测试                   电芯不起火、不爆
+                                                          time reaches 7 hours.
+                                 炸
+                                                          电芯按照标准放电方式放完电后，采用 3C 电流恒
+                                                          流充电到 4.6V 后，转为 4.6V 恒压充电，当出现以
+                                                          下情况之一时结束测试，电芯温度下降值达到温度
+                                                          最大值的 20%，或总测试时间达到 7 小时。
+
+
+
+
+                                                                Cell shall first be discharged according to
+                                 No fire、No
+          Forced                                          standard discharge method，then the cell is subjected
+                                 explode
+5.4.3     Discharge test                                  to a reverse charge at 1C for 90 min at 25±2°C                         GB31241
+                                 电芯不起火、不爆
+          强制放电测试                                                电芯按照标准充电方式放电后，25±2°C 条件
+                                 炸
+                                                          下以 1C 反向充电 90minutes。
+
+
+
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+          本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00         Page                 9 /19
+
+                                 No fire, No
+                                 explosion, No                  Cell shall first be charged according to standard
+                                 leakage, The             charge method, and then cell is to be stored at an
+          Low Pressure
+                                 maximum mass             absolute pressure of 11.6 kPa for six hours at ambient
+5.4.4     test                                                                                                                   GB31241
+                                 loss ≤0.1%               temperature.
+          低气压测试
+                                 电芯不起火、不爆                       电芯按照标准充电方式充满电后，在绝对气压
+                                 炸、不漏液，最大                 等于 11.6 kPa 的室温条件下存储 6h。
+                                 质量损失≤0.1%
+                                                          The standard fully charged cells are to be placed in a
+                                                          test chamber and subjected to the following cycles:(1)
+                                                          Raising the chamber-temperature to 72±2℃ within
+                                                          30 minutes and maintaining this temperature for 6
+                                                          hours. (2)Reducing the chamber temperature to minus
+                                                          40 ± 2 ℃ within 30 minutes and maintaining this
+                                 No fire,
+                                                          temperature for 6 hours. (3) Repeating the sequence
+          Temperature            No explosion,
+                                                          for a further 9 cycles. (4) After the 10th cycle, storing
+5.4.5     cycling test           No leakage                                                                                      GB31241
+                                                          the cells for a minimum of 6 hours, at a temperature
+          温度循环                   电芯不起火、不爆
+                                                          of 20±5℃ prior to examination.
+                                 炸、不漏液
+                                                          电芯按照标准充电方式充满电后，放入测试箱内，
+                                                          按如下方式测试：
+                                                          (1) 30 分钟内升温至 72±2℃，保持 6h; (2) 30 分钟
+                                                          内降温至－40±2℃，保持 6h; (3) 重复以上步骤 9
+                                                          次; (4) 10 次循环后，在 20±5℃下观察电芯至少
+                                                          6h。
+                                                                After standard fully charge, cell shall be attached
+                                                          to a vibration table directly and subjected to vibration
+                                 No fire, No              that consists of 7 Hz to 55 Hz to 10 Hz at the speed of
+                                 explosion, No            1Hz/min in 90~100mins.The total excursion of the
+                                 leakage, The             vibration is 0.8mm (0.060 inches). The cell shall be
+          Vibration              maximum mass             vibrated in each direction along axis of the cylinder
+5.4.6                                                                                                                            GB31241
+          振动性能                   loss ≤0.1%               and the vertical directions of axis of the cylinder.
+                                 电芯不起火、不爆                       将满电电芯放在振动实验台上，在 90~100mins
+                                 炸、不漏液，最大                 由 7 Hz 到 55 Hz 再到 10Hz 以 1Hz/min 的速率变化，
+                                 质量损失≤0.1%                振幅为 0.8mm（0.060 英寸）进行振动实验。电芯
+                                                          在电芯的轴向和与电芯轴向垂直的两个方向上振
+                                                          动。
+
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+        本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00         Page             10 /19
+
+
+
+
+                                                               Cell shall first be charged according to the
+                                                          standard charge method, fix the cell on the shock
+                                 No fire, No              table, and perform axial and radial half-sine pulse
+                                 explosion, No            shock test，the minimum average acceleration within
+                                 leakage, The             the initial 3ms is 75gn, and the peak acceleration
+          Shock test             maximum mass             during the test is 150gn ± 25gn.Three acceleration
+5.4.7                                                                                                                          UL1642
+          冲击测试                   loss ≤0.1%               shock experiments in one direction.
+                                 电芯不起火、不爆                      电芯按照标准充电方式充满电后，将电芯固定
+                                 炸、不漏液，最大                 在冲击台上，进行轴向和径向半正弦脉冲冲击实
+                                 质量损失≤0.1%                验，最初 3ms 内的最小平均加速度为 75gn，测试
+                                                          过程峰值加速度为 150gn±25gn，每个方向进行三
+                                                          次加速度冲击实验。
+
+
+
+
+                                                                The cell is charged following the standard
+                                                          charge method; The cells is dropped four times from
+                                                          a height of 1.0 m onto a concrete floor, The two end
+                                 No fire、No
+                                                          faces are dropped once, and the cylindrical surface is
+          Drop test              explode
+5.4.8                                                     dropped twice; at 25℃±2℃;Observation of 1 h.                         GB31241
+          跌落测试                   电芯不起火、不爆
+                                                                将电芯按标准充电方式充满电；25℃±2℃下，
+                                 炸
+                                                          将电芯从 1.0m 高度处自由跌落四次到水泥地面
+                                                          上，以此获得随机方向的冲击；两个端面各跌落一
+                                                          次，圆柱面跌落两次；观察 1h。
+
+
+
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+        本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+    Document No                                                              Version         A/00         Page             11 /19
+
+                                                                After charging a cell following the standard
+                                                          charge method, the cell shall be crushed between two
+                                                          flat surfaces. The direction of the crushing force shall
+                                                          be vertical to axis of the cylinder. The crushing force
+                                 No fire、No               is to be applied by a hydraulic ram with a 32mm
+          Crush test             explode                  diameter piston. Crushing force is approximately 13
+5.4.9                                                                                                                          GB31241
+          挤压测试                   电芯不起火、不爆                 KN. Once the maximum pressure has been obtained it
+                                 炸                        is to be released.
+                                                                电芯按照标准充电方式充满电后，放在两个平
+                                                          整的表面进行挤压测试，压力器必须施加一个与圆
+                                                          柱电芯轴向垂直的力，平压于电芯。采用 32 mm
+                                                          直径的液压活塞，所用压力为 13 KN，一旦达到最
+                                                          大压力值，即释放压力。
+
+
+
+
+                                                                The cell is charged following the standard
+                                                          charge method. After charging the cell is put in the
+                                                          oven. And then the oven temperature will be ramped
+                                                          at 5℃ per minute to 130℃ and held at 130℃. When
+                                 No fire、No
+          130℃ hot oven                                   the temperature of the cell reach 130 ℃ , the cell is
+                                 explode
+5.4.11    test                                            maintained in the 130℃ oven for a maximum of 30                      GB31241
+                                 电芯不起火、不爆
+          130℃热箱测试                                        minute or until a fire or explosion is obtained,
+                                 炸
+                                                          whichever comes first.
+                                                              电芯按照标准充电方式充满电后，将电芯放进
+                                                          热箱里，然后将热箱按 5℃/min 升温到 130℃，当
+                                                          电芯的温度也达到 130℃时，电芯在热箱 130℃环
+                                                          境下保持 30 分钟或者电芯起火爆炸为止。
+
+
+
+
+            All above safety tests will be conducted at 25℃±2℃ except where specified differently. Use proper ventilation
+Note
+          with protective equipment.
+备注
+                除特殊说明，以上所有安全测试均应在 25℃±2℃通风橱中，且附带有保护装置的条件下进行。
+
+
+
+
+         This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+    circulation is prohibited.
+         本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+   Document No                                                             Version         A/00         Page             12 /19
+
+  6     Cell code and packing instructions 电芯喷码和包装说明
+
+  6.1   Code rules and instructions 喷码规则及说明
+
+        The cell is packed by tube, and on the tube’s surface marking code, the contents are as follows.
+        电芯表面有热缩膜，并在膜表面进行喷码标识，内容如下。
+
+
+                                      Code marking schematic pictures             喷码标识示意图
+
+
+
+                                                           M1-1 M1-2    M1-3
+
+                                                           M1-4 M1-5    M1-6
+
+
+
+
+                                                             M2-1      M2-2
+
+
+
+
+                                                           Figure 2/ 图2
+
+Mark No.      Mark content           Mark example                                       Mark instructions
+标识序号             标识内容                    标识示例                                                   标识说明
+
+               Cell model           N21700CX-65             Cell model mark
+ M1-1
+                电芯型号                        E               电芯型号标识
+
+             Manufacturer                                   BAK company name logo mark
+ M1-2                                     BAK
+                 生产厂                                        BAK 公司名称 logo 标识
+
+                                                            Cell grade mark, use three digits “AXX” to represent. For example,
+               Cell grade                                   A01 represent the cell’s grade is A01 grade.
+ M1-3                                     A01
+                电芯等级                                        电芯等级标识, 使用三位字符“AXX”表示。例如 A01 代表电芯
+                                                            等级为 A01 等级。
+             Nominal voltage                                Cell nominal voltage mark
+ M1-4                                     3.5V
+                标称电压                                        电芯标称电压标识
+
+               Cell capacity                                Cell rated capacity mark
+ M1-5                                    6.35Ah
+                电芯容量                                        电芯额定容量标识
+
+                Cell energy                                 Cell rated energy mark
+ M1-6                                   22.23Wh
+                电芯能量                                        电芯额定能量标识
+
+
+
+
+       This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+  circulation is prohibited.
+        本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+ Document No                                                             Version         A/00              Page            13 /19
+
+                                                            Cell production batch mark, 1st digit is year code, 2nd digit is month
+                                                            code, 3rd digit is day code. For example, D1K represent the put into
+             Production
+                                                            production time is Jan 19, 2023.
+M2-1              batch                     D1K
+                                                            电芯生产批号标识，第一位字符代表年份，第二位字符代表月
+              生产批号                                          份，第三位字符代表日期。例如，D1K 表示生产时间是 2023
+                                                            年 1 月 19 日。
+
+                                                            Cell serial number mark, use seven digits “X1X2X3X4X5X6X7” to
+             Cell serial
+                                                            represent. For example, the cell serial number is 1000001.
+M2-2           number                      1000001
+                                                            电芯流水码标识, 使用七位数字 “X1X2X3X4X5X6X7” 表示, 例
+            电芯流水码                                           如电芯流水号为 1000001。
+
+                                                            Cell positive polarity symbol mark
+＋
+                                                            电芯正极性符号标识
+
+                                                            Cell negative polarity symbol mark
+－
+                                                            电芯负极性符号标识
+
+
+                                                            Cell barcode mark 电芯条形码标识
+
+
+
+
+Attached tables of production time instructions 生产时间说明附表：
+
+
+
+                           Year Code (30years for one cycle）年份代码（30 年一次循环）
+
+ Year 年份          2011          2012        2013     2014       2015      2016          2017          2018        2019      2020
+
+Code 代码            1             2           3         4          5            6         7             8           9         A
+
+ Year 年份          2021          2022        2023     2024       2025      2026          2027          2028        2029      2030
+
+Code 代码            B             C           D         E          F            G         H             J           K          L
+
+ Year 年份          2031          2032        2033     2034       2035      2036          2037          2038        2039      2040
+
+Code 代码            M             N           P        R           S            T         V             W           X         Y
+
+
+
+                                                     Month Code 月份代码
+
+ Month       Jan          Feb        Mar      Apr     May       Jun      Jul       Aug         Sept        Oct     Nov       Dec
+    月份      1月         2月            3月      4月       5月       6月       7月         8月          9月          10 月    11 月     12 月
+
+    Code
+              1           2            3         4     5         6        7         8           9           A          B      C
+    代码
+
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+      本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00          Page             14 /19
+
+
+
+                                                    Day Code 日期代码
+
+    Day 日期          01         02        03        04         05        06         07        08         09         10           11
+ Code 代码             1         2          3         4          5         6         7          8          9         A            B
+    Day 日期          12         13        14        15         16        17         18        19         20         21           22
+ Code 代码             C         D          E         F         G          H          J         K          L         M            N
+    Day 日期          23         24        25        26         27        28         29        30         31
+
+ Code 代码             P         R          S         T         V         W          X          Y          0
+
+
+
+6.2     Packing instructions 包装说明
+
+       The cell’s shipment package drawing is shown in Figure 3.
+       电芯出货包装示意图，如图 3 所示。
+
+
+
+
+                 Cell 电芯
+
+
+
+
+                                                                                              Small box 小箱
+      Blister tray base 吸塑盘底座                            Small box 小箱
+                                                   (130pcs cells in a small box)                    Small box 小箱
+                                                     (每小箱装 130 只电芯)
+
+
+      Blister tray top cover 吸塑盘顶盖
+
+
+
+                                                        Big box 大箱
+             Pallet 货板
+
+
+                                                                                                       Big box 大箱
+                                                            Big box 大箱                            ( 1 small box in a big box)
+              Pallet 货板
+                                                                                                   (1 个大箱装 1 个小箱)
+                                                          Figure 3/ 图 3
+
+
+
+7      Shipment 出货
+
+       The cell’s shipment voltage range is in the voltage rang of 3.40~3.60V. The remaining capacity and voltage
+of the cell after shipment depend on the storage time and conditions.
+       单体电芯出货充电电压范围为 3.40~3.60V，电芯出货后的剩余容量与电压取决于储存时间和条件。
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+      本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page             15 /19
+
+8     Warranty 质量保证
+
+      The warranty period of cell is made according to business contract. However, even though the problem
+occurs within this period, BAK won’t replace a new cell for free as long as the problem is not due to the failure of
+BAK manufacturing process but is due to customers’ abuse or misuse.
+      自出货之日起，电芯的保质期限依合同而定。但是，在此期限内，如果非比克公司的制程原因，而是
+客户的误用造成的电芯质量问题，比克公司不承诺免费更换。
+      BAK will not be responsible for the trouble caused by handling in violation of cautions in instructions.
+      比克公司对违反安全守则操作所产生的问题不承担任何责任。
+      BAK will not be responsible for the trouble caused by matching electric circuit, cell pack and charger.
+      比克公司对与电路、电芯组、充电器搭配使用所产生的问题不承担任何责任。
+      BAK will not be responsible for any defect of cells caused during assembling after acceptance.
+      出货后客户在电芯组装过程中产生的不良电芯不在比克公司质量保证的范围之列。
+
+9     Storage and shipment requirement 存储及运输要求
+
+    Item                      Conditions                                    Permissible time
+    项目                        环境                                            允许时间
+                                                                            Less than 1 month
+                              -20℃~ 60℃, 60% RH Max
+                                                                            少于 1 个月
+    Storage environment                                                     Less than 3 months
+                              -20℃~ 45℃, 60% RH Max
+    储存环境                                                                    少于 3 个月
+                                                                            Less than 1 year
+                              -20℃~ 25℃, 60% RH Max
+                                                                            少于 1 年
+    About long time storage:
+    If the cell needs to be stored for a long time, the cell’s storage voltage should be 3.40 ~ 3.60 V
+    关于长期存储：若电芯需长期存储，电芯的存储电压应该为 3.40~ 3.60 V。
+
+10 Warnings and cautions in handling the lithium-ion cell 电芯使用时警告事项及注意事项
+
+      Lithium-ion rechargeable cells subjected to abuse can cause damage to the cell and/or personal injury. Please
+read and observe the standard cell precautions below before utilization.
+      滥用锂离子充电电芯可能会造成电芯的损害或人身的伤害。在使用锂离子充电电芯以前，请仔细阅读
+以下的安全守则：
+      Note 1. The customer is required to contact BAK in advance, if and when the customer needs other
+applications or operating conditions not described in this document.
+      注释 1. 如果客户需要其它应用程序或本文档中描述之外的操作条件，客户需要提前联系比克。
+      Note 2. BAK will take no responsibility for any accident when the cell is used under other conditions not
+described in this document.
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+     本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page             16 /19
+
+     注释 2. 在该文件说明的条件之外使用该电芯而产生的事故，比克公司不承担任何责任。
+     Warnings 警告
+     To prevent the possibility of the cell from leaking, heating, explosion, please observe the following
+precautions: (It should be indicated especially in manual or instruction for users.)
+     危险警告：（应在使用说明手册或说明书中，特别注明）为防止电芯可能发生泄漏，发热，爆炸，请
+注意以下预防措施：
+
+
+       Do not use and leave the cell near a heat source such as fire or heater.
+ 1
+       禁止将电芯在热高温源旁，如火，加热器等旁边使用和留置。
+       Do not use or leave the cell under the blazing sun.
+ 2
+       不要将电芯放置在太阳光直射的地方。
+       Do not use or leave the cell at very high temperature conditions (e.g., strong direct sunlight or a vehicle in
+       extremely hot conditions). Otherwise, it can overheat or catch fire or its performance will be degenerate and its
+ 3     service life will be decreased.
+       禁止在高温下（强烈的阳光直射下或车辆处于酷热条件下）使用或放置电芯，否则可能会引起电芯过热，
+       起火或功能失效，寿命减短。
+       Do not short circuit, over-charge or over-discharge the cell.
+ 4
+       不要将电芯短路，过充或过放。
+       Don’t immerse the cell in water and seawater. Please put it in cool and dry environment if no using.
+ 5
+       严禁将电芯浸入海水或水中，保存不用时，应放置在阴凉干燥的环境中。
+       Don’t reverse the positive and negative terminals
+ 6
+       严禁颠倒正负极使用电芯。
+       Do not disassemble or modify the cell.
+ 7
+       不要拆卸或修整电芯。
+       Do not transport or store the cell together with metal objects such as necklaces, hairpins, coins, etc.
+ 8
+       禁止将电芯与金属，如发夹，项链等一起运输或贮存。
+       Make sure the cell is not with conspicuous damage or deformation.
+ 9
+       不要使电芯受到明显的损害或变形。
+       Don’t connect the cell to an electrical outlet directly.
+10
+       严禁将电芯直接插入电源插座。
+       If the cell leaks and the electrolyte splashes into the eyes, rinse the eyes with clean running water immediately
+11     for at least 15 minutes, and go to hospital for treatment if necessary.
+       如果电芯发生泄露，电解液进入眼睛，请立即用清水冲洗眼睛至少 15 min，必要时请立即前往医院接受
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+     本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page             17 /19
+
+       治疗。
+       Mixed use of cells of different types is not allowed.
+12
+       禁止与不同型号的锂离子电芯混合使用。
+       The cell that may be swallowed by children must be placed out of reach of children. Do not swallow the cell, as
+       swallowing may cause burning. If swallowed accidentally , seek medical immediately.
+13
+       须将可能会被儿童吞食的电芯放置到儿童无法触及之处。切勿吞咽电芯，吞咽可能导致灼烧。如果不慎
+       吞食，须迅速就医。
+       Do not directly solder the cell and pierce the cell with a nail or other sharp object
+14
+       禁止直接焊接电芯和用钉子或其它利器刺穿电芯。
+       Do not strike, throw or trample the cell.
+15
+       禁止敲击或抛掷，踩踏电芯等。
+       Use the cell charger specifically for that purpose when charging.
+16
+       充电时请选用锂离子电芯专用充电器。
+       Please separate cells of different electrochemical systems from one another when disposing of secondary cells.
+17
+       二次电芯处理时，请将电芯和其他电化学体系的产品分开。
+       Clean the terminals with a dry cloth before use if the cell terminals are dirty. Otherwise power failure or charge
+18     failure may occur due to the poor connection with the instrument.
+       如果电芯弄脏，使用前应用干布抹净，否则可能会导致接触不良功能失效。
+       Cells should be removed from the device or charger immediately and not used again if they are over heat, give
+       off odor, discolor or deform, or appear abnormally in any way during use, charging and storage.
+19
+       如果电芯发出异味，发热，变色，变形或使用，贮存，充电过程中出现任何异常现象，立即将电芯从装
+       置或充电器中移离并停用。
+       The cell replacement shall be done only by either cell supplier or device supplier instead of the user.
+20
+       更换电芯应由电芯供应商或设备供应商完成，用户不得自行更换。
+       Please tape the terminals to insulate cells before discarding them in case of fire and explosion.
+21
+       废弃电芯之前应用绝缘纸包住电极，以防起火、爆炸。
+
+       Do not use cells in strong electrostatic and magnetic occasions. Otherwise, it can cause safety problems easily.
+22
+       禁止在强静电和强磁场的地方使用，否则易带来不安全的隐患。
+       Use of damaged cells is not permitted.
+23
+       禁止使用已损坏的电芯。
+       Make sure package designing will not cause cell damages.
+24
+       电芯外壳设计和包装禁止损伤电芯。
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+     本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+Document No                                                              Version         A/00         Page             18 /19
+
+       Cell packing should be conducted strictly according to level range, any misuse of different levels should not be
+25     permitted.
+       电芯配组时需严格按等级执行，不能跨等级成组。
+       Disassembling cells from pack or module is not permitted unless under the guidance of professional
+26     technicians.
+       严禁将电芯从电池包或模组中拆卸，除非在专业技术人员的指导下进行。
+
+11 Restriction of hazardous substances 有害物质控制要求
+
+     This model of lithium-ion cell is in accordance with our company’s request of “ The hazardous substances
+and material management standard ” or customer’s requirements.
+     本型号锂离子电芯符合本公司《有害物质与材料管理规范》要求或参照客户要求执行。
+
+12 Contact information 联系方式
+
+     If you have any questions regarding the cell, please contact the following address:
+     如有疑问，请按以下地址联系：
+           1. ZHENGZHOU BAK BATTERY CO., LTD
+           The intersection 300 meters West of Zhongxing Road & BAK Avenue, Zhongmu Country, Zhengzhou
+     City, Henan, China. ZIP: 451450
+           Contact phone number: 0371-62033101
+           郑州比克电池有限公司
+           郑州市中牟县中兴路与比克大道交叉口向西 300 米 邮编 451450
+           联系电话：0371-62033101
+           2. SHENZHEN BAK POWER BATTERY CO., LTD
+           BAK Industrial Park on Kuichong Road, Dapeng District, Shenzhen. ZIP: 518119
+           Contact phone number: 0755-61886818
+           深圳市比克动力电池有限公司
+           深圳市大鹏新区葵涌街道比克工业园 邮编：518119
+           联系电话：0755-61886818
+
+
+
+
+     This spec manual is the enterprise standard of ZhengZhou BAK Battery Co., Ltd. Without authorization, any pirate or
+circulation is prohibited.
+     本规格书为郑州比克电池有限公司企业标准，未经授权，禁止翻印、传播。
+

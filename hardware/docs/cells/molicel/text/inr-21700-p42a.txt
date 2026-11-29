@@ -1,0 +1,139 @@
+                                                                                                       PRODUCT DATA SHEET
+LITHIUM-ION RECHARGEABLE BATTERY                                                                    MODEL INR-21700-P42A
+
+ CELL CHARACTERISTICS                                                                 Charge Characteristics
+                                                                                                    10.0                                5.0                                                                               120
+                                                                                                                                                Charge:
+                                                                                                                                                CC-CV Charge to 4.2V, 50mA cut at 23oC.
+                                 Typical            4200 mAh                                                                                                                                                              100
+                                                                                                      8.0                               4.0
+                                                     15.5 Wh
+   Capacity                                                                                                                                                                                                               80
+                                 Minimum            4000 mAh
+
+
+
+
+                                                                                                                                                                                                                                Capacity (%)
+                                                                                                      6.0                               3.0
+
+
+
+
+                                                                                                                          Voltage (V)
+                                                                                      Current (A)
+                                                                                                                                                                                                                          60
+                                                     14.7 Wh
+                                                                                                      4.0                               2.0
+                                                                                                                                                                                                      4.2A charge         40
+                                 Nominal            3.6 V                                                                                                                                             8.4A charge
+
+   Cell Voltage                  Charge             4.2 V                                             2.0                               1.0
+                                                                                                                                                                                                                          20
+
+                                 Discharge          2.5 V
+                                                                                                      0.0                               0.0                                                                               0
+   Charge Current                Standard           4.2 A                                                                                     0.0                   0.5
+                                                                                                                                                                           Time (hrs)
+                                                                                                                                                                                          1.0                       1.5
+
+
+   Charge Time                   Standard           1.5 hr                             Discharge Rate Characteristics
+                                                                                                                    5.0
+
+   Discharge Current             Continuous         45 A
+                                                                                                                    4.0
+   Typical                       AC (1 KHz)         10 m
+   Impedance                     DC (10A/1s)        16 m
+                                                                                                                    3.0
+
+
+
+
+                                                                                                    Voltage (V)
+                                 Charge             0°C to 45°C
+   Temperature                                                                                                                                                                                  0.84A
+
+                                 Discharge          -40°C to 60°C                                                   2.0                                                                         4.2A
+                                                                                                                                                                                                10A
+                                                                                                                                                                                                20A
+   Energy Density                Volumetric          615 Wh/l                                                                                                                                   30A
+                                                                                                                    1.0
+                                                                                                                                              Charge: CC-CV, 4.2A, 4.2V, 50mA.
+                                 Gravimetric         230 Wh/kg                                                                                Discharge: Cut 0ff at 2.5V.
+                                                                                                                                              Temperature: 23oC.
+                                                                                                                    0.0
+                                                                                                                          0             400         800    1200 1600 2000 2400 2800 3200 3600 4000 4400
+ PHYSICAL CHARACTERISTICS                                                                                                                                          Capacity (mAh)
+                                                                                       Discharge Temperature Characteristics
+                                                                                                                    5.0
+
+
+
+                                                                                                                    4.0
+
+
+                                 Shape         Cylindrical
+                                                                                                                    3.0
+                                                                                                    Voltage (V)
+
+
+
+
+                                 Can           Steel
+                                                                                                                                                                                                 -40oC
+                                 Diameter      21.55 mm (Max)                                                       2.0
+                                                                                                                                                                                                 -30oC
+                                                                                                                                                                                                 -20oC
+                                 Height        70.15 mm (Max)                                                                                                                                    0oC
+                                                                                                                    1.0                                                                          23oC
+
+                                 Weight        70 g (Max)                                                                                Charge: CC-CV, 4.2A, 4.2V, 50mA at 23 oC.
+                                                                                                                                         Discharge: 4.2A, Cut off at 2.5V.
+                                                                                                                                                                                                 45oC
+                                                                                                                                                                                                 60oC
+
+                                                                                                                    0.0
+                                                                                                                          0             400         800    1200 1600 2000 2400 2800 3200 3600 4000 4400
+                                                                                                                                                                    Capacity (mAh)
+
+                                                                                       Cycle Characteristics
+                                                                                                                    120
+
+
+                                                                                                                    100
+
+
+The information contained herein is for reference only and does not                                                  80
+imply a performance guarantee or a product warranty. Specifications                                                                                                    10A discharge
+                                                                                                     Capacity (%)
+
+
+
+
+                                                                                                                                                                       20A discharge
+and characteristics are subject to change without prior notice.
+                                                                                                                     60
+This product is prohibited for use in and shall not be sold for use in e-
+cigarettes, vaporizers (e-cig, vape, mod) or any applications not
+                                                                                                                     40
+permitted in Molicel product specifications and Molicel terms and                                                                                   Charge: Constant Current-Constant Voltage, 4.2A, 4.2V, 50mA
+conditions (https://www.molicel.com/terms-and-conditions/).                                                                                         Discharge: Constant Current, 10A, 20A, Cut off at 2.5V,
+                                                                                                                                                              Rest 10min after 10A, Rest 30min after 20A
+                                                                                                                     20
+                                                                                                                                                    Temperature: 23oC
+For application specific information, please contact E-One Moli Energy
+Sales and Applications or the nearest MOLICEL® recognized agent.                                                      0
+                                                                                                                          0                          100            200            300                 400                500
+                                                                                                                                                                   Cycle Number (times)
+Version: 1.7
+
+
+  Taiwan Facility                                Canada Facility                                                                               Headquarters
+   10 Dali 2nd Rd., Shan-Hwa,                      20 000 Stewart Crescent                                                                        10F, 113, Sec.2, Zhung Shan N Rd.,
+   Tainan City, Taiwan, R.O.C.                     Maple Ridge, BC, Canada, V2X 9E7                                                               Taipei, Taiwan, R.O.C.
+   Tel: 886-6-505-0666                             Tel: 1-604-466-6654                                                                            Tel: 886-2-2567-3500
+   Fax: 886-6-505-0777                             Fax: 1-604-466-6600                                                                            Fax: 886-2-2567-6500
+   mailto:service@molicel.com                      mailto:molicel@molicel.com
+   http://www.molicel.com                          http://www.molicel.com
+

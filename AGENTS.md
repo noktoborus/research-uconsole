@@ -9,6 +9,7 @@ FORM   RULE <topic> = <value>        hard rule
        EX-  <bad example>
        REF  <path>                   where to look
        EXC  <exception>              where a rule is broken, and on whose word
+READ   RULE is binding. WHY is context, not negotiable. EX is literal.
 
 ## Project
 

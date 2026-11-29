@@ -1,0 +1,2535 @@
+                     AXP223
+                                Datasheet
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+                                            Revision 1.1
+
+                                            2013.11.28
+                                                                                                          AXP223
+                                                   PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+                                                                                  Version History
+                   Version               Date                                               Description
+                    1.0             2013.08.30                  First Version
+
+                    1.1             2013.11.28                  Modify some parameters，Supplemental Register
+                    Description
+
+
+
+
+AXP223 Datasheet Revision 1.1     Copyright © 2013 X-Powers Limited. All Rights Reserved.                    PAGE 2
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+                                                                                                                                                                                                           Menu
+
+1           Summary......... ....................................................................................................................................................................................................... 4
+
+2           Feature................................................................................................................................................................................................................. 5
+
+3           Typical Application...............................................................................................................................................................................                               6
+
+4           Pin Diagram .....................................................................................................................................................................................................                7
+
+5           Pin Description..........................................................................................................................................................................................                        8
+
+6           Functional Block Diagram................................................................................................................................................................. 10
+
+7           Absolute Maximum Ratings................................................................................................................................................................. 11
+
+8           Electrical Characteristics............................................................................................................................................................. 12
+
+9           Control and Operating........................................................................................................................................................................... 17
+
+             9.1.             Power On/Off & Reset.......................................................................................................................................................... 17
+
+             9.2.             Power Path Management (IPS ™ ) .................................................................................................................................. 19
+
+             9.3.             Adaptive                 Flash Charger ...................................................................................................................................................... 21
+
+             9.4.             Multi-Power Outputs............................................................................................................................................................. 24
+
+             9.5.             E-Gauge ™ Fuel Gauge system........................................................................................................................................... 26
+
+             9.6.             Multi-Function Pin Description................................................................................................................................ 26
+
+             9.7.             Timer ................................................................................................................................................................................................... 26
+
+             9.8.             Interrupt mechanism........................................................................................................................................................................ 27
+
+10          Registers............................................................................................................................................................................................................ 28
+
+             10.1.            Registers List............................................................................................................................................................................ 28
+
+                  10.2.            Registers                    .............................................................................................................................................................................. 30
+
+       Package ...................................................................................................................................................................................................................... 56
+
+
+
+
+AXP223 Datasheet Revision 1.1                                            Copyright © 2013 X-Powers Limited. All Rights Reserved.                                                                                              PAGE 3
+                                                                                                                 AXP223
+                                                               PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+   1                                                                                                    Summary
+
+AXP223 is designed to be a highly-integrated power system management IC，that is optimized for applications requiring single-
+cell Li-battery (Li-Ion/Polymer) and multiple output DC-DC converters，It is offering an easy-to-use and flexible complete solution
+which can fully meet the increasingly complexity of accurate power control required by modern application processor system.
+
+
+
+AXP223 comprises a USB3.0-Compatible Flash Charger which efficiency up to 94%，Charging current up to 2.1A；Supports 21-
+way power output（Contains five high-current DCDC，high efficiency up to 95%），Includes voltage / current / temperature
+monitoring and other multi-channel 12-Bit ADC；To guarantee the safty and stability of power system，AXP223 has
+integrated various protection circuits such as Over voltage Protection(OVP)/Under voltage Protection(UVP) 、Over
+temperature protection(OTP)、Over current protection(OCP)；Particular E-Gauge ™ fuel Gauge system significantly reducing
+the battery parameters testing process while ensure high-precision measurement.
+
+
+
+   AXP223 provide a fast interface ， allows the system to adjust the output voltage dynamically ， and coordinate application
+   processor system to achieve multiple modes of conversion,extend battery using time maximum.
+
+   AXP223 Intelligent Power Select, IPS ™ circuit can distribue electric energy security transparent in USB and external AC
+   adapter ,Lithium and application system load，and enables applications system working when only external power input but
+   without battery(or battery discharge / damage).
+
+   AXP223 is available in 8mm x 8mm x0.75 mm 68-pin QFN package
+
+
+
+    AXP223 can use on ：
+
+      ■ Tacblet，Smart phone, Smart TV，Digital cameras
+      ■ Ultra-Mobile PC UMPC / UMPC-like，Entertainment and Education Machine
+
+
+
+
+   AXP223 Datasheet Revision 1.1              Copyright © 2013 X-Powers Limited. All Rights Reserved.                    PAGE 4
+ AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+ 2
+Power Management(IPS ™ )          •    Wide input voltage：2.9V~6.3V (AMR:-0.3V~11V)
+                                                                                                      Feature
+                                  •    Configurable high efficient IPS system
+                                  •   Adaptive USB or AC-adaptor with voltage/current-limit (4.4V/900mA/500mA)
+Fully Integrated                  •    Built-in MOSFET max Charge Current up to 2.1A
+Flash Charger                     •    Support Battery Temperature Monitoring
+
+                                  •    Support USB compatible charger
+                                  •   High precision Charging，error is less than ± 0.5% ±0.5%
+                                  •   Support Battery of Various Voltage such as 4.1V/4.2V/4.22V/4.24V
+                                  •   Automatic Charge Procedure Management
+                                  •   Directly drive LED to indicate charge status
+                                  •   Automatical scaling of charge current
+                                      according to the System Load
+14 Low-dropout Linear Regulator   •   RTC_VCC：Always on 30mA，
+(LDO)                             •   ALDO1/2：Low noise LDO, voltage from 0.7V~3.3V ，100mV/step, drive capability 300mA
+                                  •   ALDO3：Low noise LDO,voltage from 0.7V~3.3V ，100mV/step, drive capability 200mA
+                                  •    LDOIO0/LDOIO1：Low noise LDO, voltage from 0.7V~3.3V ,100mV/step, drive capability
+                                       10 0mA
+                                  •   DLDO1/ELDO1：voltage from 0.7V~3.3V ，100mV/step, drive capability 400mA
+                                  •   DLDO2/DLDO3/ELDO2/ELDO3：voltage from 0.7V~3.3V ，100mV/step，drive capability
+                                      200mA
+                                  •   DLDO4：voltage from 0.7V~3.3V ，100mV/step，drive capability 100mA
+                                  •   DC5LDO：voltage from 0.7V~1.4V ，100mV/step, drive capability 200mA
+
+2 Switch
+                                  •   DC1SW：Resistance 160mΩ，power from DCDC1
+                                  •   CHGLED：Internal integration NMOS with 100mA drive capability ，can be used to drive
+                                       vibration motor and charge LED
+5 Synchronous Duck (DC-DC)        •   DCDC1：with Voltage from 1.6V~3.4V ,100mV/step, drive capability 1.4A
+                                  •   DCDC2：with Voltage from 0.6V~1.54V ,20mV/step, drive capability 2A, supporting
+                                      Voltage Ramp Control(VRC)
+                                  •   DCDC3：with Voltage from 0.6V~1.86V ,20mV/step, drive capability 2A
+                                  •   DCDC4：with Voltage from 0.6V~1.54V ,20mV/step, drive capability 0.6A
+                                  •   DCDC5：with Voltage from 1.0V~2.55V ,50mV/step, drive capability 2A
+
+E-Gauge ™ Fuel Gauge system       •    Built-in high-precision dual-mode automatic metering system
+                                  •    Provides high adaptability for different battery under easy mode
+                                  •    Provide high-precision measurement of specific cells (2%) under high-precision mode
+                                  •    Provide Various Power Management data such as Transient Power Consumption(mA
+                                       or mW)， Remaining Battery Life(% or mAh)，Charge State(%) and Charge Time
+                                  •    Two-level Low-Power Warning & Protection
+                                  •   Provide AXP223 Die Temperature
+Host Interface                    •    Host can exchange data with P2WI/RSB(Push-Pull Two Wire Interface/Reduced Serial Bus)
+                                  •    Flexible Interrupts Management
+                                  •    Flexible Pin Function Configuration. 2 GPIO can be set as IO, ADC and so on
+                                  •    On-chip Configurable Timer
+                                  •   12 Registers for Data storage during System Power-off
+System Management                 •    Support Soft Reset and Hard Reset
+                                  •    Support Soft Power-off and Hard Power-off，Support external Wakeup Triggers
+                                  •    PWROK indicating System Reset or Power-off
+                                  •    External Power Detection(Plugin/Removal/Inqualified Drive Capability)
+                                  •    Support Soft Power-on for Input & Output
+                                  •    Overvoltage/Undervoltage Protection (OVP/UVP)
+                                  •    Overcurrent Protection (OCP)
+                                  •    Over temperature Protection (OTP)
+Highly Integration
+                                  •    Internal Reference Voltage with High Accuracy（0.5%）
+                                  •    On-chip MOSFET
+
+
+
+ AXP223 Datasheet Revision 1.1           Copyright © 2013 X-Powers Limited. All Rights Reserved.                   PAGE 5
+                                                                                          AXP223
+                                                 PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+3                                                                 Typical Application
+
+
+
+
+AXP223 Datasheet Revision 1.1   Copyright © 2013 X-Powers Limited. All Rights Reserved.        PAGE 6
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+4                                                                                Pin Diagram
+
+
+
+
+AXP223 Datasheet Revision 1.1   Copyright © 2013 X-Powers Limited. All Rights Reserved.    PAGE 7
+                                                                                                        AXP223
+                                                  PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+5                                                                         Pin Description
+   Num                  Name    Type           Condition                         Function Description
+
+
+
+
+AXP223 Datasheet Revision 1.1    Copyright © 2013 X-Powers Limited. All Rights Reserved.                   PAGE 8
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+   Num                  Name    Type           Condition                          Function Description
+
+
+
+
+AXP223 Datasheet Revision 1.1   Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 9
+                                                                                          AXP223
+                                                 PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+6                                      Functional Block Diagram
+
+
+
+
+AXP223 Datasheet Revision 1.1   Copyright © 2013 X-Powers Limited. All Rights Reserved.        PAGE 10
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+7                                                   Absolute Maximum Ratings
+
+ Symbol                         Description                                                               Value       Units
+ ACIN                           Input Voltage                                                             -0.3 ~ 11   V
+ VBUS                           Input Voltage                                                             -0.3 ~ 11   V
+ Ta                             Operating Temperature Range                                               -20 ~ 80    °C
+ Tj                             Junction Temperature Range                                                -20~130     °C
+ Ts                             Storage Temperature Range                                                 -40 ~150    °C
+ TLEAD                          Maximum Soldering Temperature (at leads，10sec)                            300         °C
+ VESD                           Maximum ESD stress voltage，Human Body Model                               >4000       V
+ PD                             Internal Power Dissipation                                                2700        mW
+
+
+
+
+AXP223 Datasheet Revision 1.1                   Copyright © 2013 X-Powers Limited. All Rights Reserved.                    PAGE 11
+                                                                                                                  AXP223
+                                                                PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+8                                                              Electrical Characteristics
+  Symbol       Description                                Condition               MIN             TYP     MAX      Units
+  ACIN
+  VIN          ACIN Input Voltage                                                 3.8                     6.3      V
+               VOUT Current Available Before              400mV Voltage
+  IOUT                                                                                            3000             mA
+               Loading BAT                                Drop
+  VUVLO        ACIN Under Voltage Lockout                                                         3.8              V
+  VOUT         IPS ™ Output Voltage                                               2.9                     5.0      V
+                                                          PIN to PIN, ACIN
+  RACIN        Internal Ideal Resistance                                                          120              mOhm
+                                                          to IPSOUT
+  VBUS
+  VIN          VBUS Input Voltage                                                 3.8                     6.3      V
+               VOUT Current Available Before              400mV Voltage
+  IOUT                                                                                            500     900      mA
+               Loading BAT                                Drop
+  VUVLO        VBUS Under Voltage Lockout                                                         3.8              V
+  VOUT         IPS ™ Output Voltage                                               2.9                     5.0      V
+                                                          PIN to PIN,
+  RVBUS        Internal Ideal Resistance                                                          170              mOhmΩ
+                                                          VBUS to IPSOUT
+  Battery Charger
+  VTRGT        BAT Charge Target Voltage                                          -0.5%           4.2     +0.5%    V
+  ICHRG        Charge Current                                                                     1200    2100     mA
+  ITRKL        Trickle Charge Current                                                             10%              ICHRG mA
+  VTRKL        Trickle Charge Threshold Voltage                                                   3.0              V
+                                                          Threshold
+  ΔVRECHG      Recharge Battery Threshold Voltage         Voltage Relative                        -100             mV
+                                                          to VTARGET
+
+               Charger Safety Timer Termination
+  TTIMER1                                                 Trickle Mode                            50               Min
+               Time
+               Charger Safety Timer Termination
+  TTIMER2                                                 CC Mode                                 480              Min
+               Time
+               End of Charge Indication Current
+  IEND                                                    CV Mode                                 10%     15%      ICHRG mA
+               Ratio
+  NTC
+               Cold Temperature Fault Threshold           Charge                                  2.112
+  VTL                                                                             0                       3.264    V
+               Voltage                                    Discharge                               3.226
+
+               Hot Temperature Fault Threshold            Charge                                  0.397
+  VTH                                                                             0                       3.264    V
+               Voltage                                    Discharge                               0.5
+                                                          Falling
+  VTE          NTC Disable Threshold Voltage              Threshold                               0.2              V
+                                                          Hysteresis
+
+
+
+
+AXP223 Datasheet Revision 1.1                  Copyright © 2013 X-Powers Limited. All Rights Reserved.                   PAGE 12
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+ Symbol       Description                 Condition                    MIN                TYP   MAX   Units
+
+
+
+
+AXP223 Datasheet Revision 1.1   Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 13
+                                                                                                              AXP223
+                                                              PMIC Optimized For Multi-Core High-Performance System
+
+ Symbol            Description         Conditions                              MIN                TYP   MAX    Units
+ RTC_VCC
+ VRTC_VCC          Output Voltage      IRTC_VCC=1mA                            -1%                3.0   1%     V
+ IRTC_VCC          Output Current                                                                 30           mA
+ ALDO1
+ VALDO1            Output Voltage      I ALDO1 =1mA                            -1%                3.0   1%     V
+ I ALDO1           Output Current                                                                 300          mA
+ IQ                Quiescent Current                                                              60           μA
+                   Power Supply
+ PSRR                                  I ALDO1 =60mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V , Io=20mA                                          31           μVRMS
+                   80KHz
+ ALDO2
+ VALDO2            Output Voltage      I ALDO2 =1mA                            -1%                2.5   1%     V
+ I ALDO2           Output Current                                                                 300          mA
+ IQ                Quiescent Current                                                              62           μA
+                   Power Supply
+ PSRR                                  I ALDO2 =10mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V , Io=20mA                                          31           μVRMS
+                   80KHz
+ ALDO3
+ V ALDO3           Output Voltage      I ALDO3 =1mA                            -1%                3.0   1%     V
+ I ALDO3           Output Current                                                                 200          mA
+ IQ                Quiescent Current                                                              60           μA
+                   Power Supply
+ PSRR                                  I ALDO3 =10mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                           43           μVRMS
+                   80KHz
+ DLDO1
+ V DLDO1           Output Voltage      I DLDO1 =1mA                            -1%                OFF   1%     V
+ I DLDO1           Output Current                                                                 400          mA
+ IQ                Quiescent Current                                                              56           μA
+                   Power Supply
+ PSRR                                  I DLDO1 =10mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                           100          μVRMS
+                   80KHz
+ DLDO2
+ V DLDO2           Output Voltage      I DLDO2 =1mA                            -1%                OFF   1%     V
+ I DLDO2           Output Current                                                                 200          mA
+ IQ                Quiescent Current                                                              60           μA
+                   Power Supply
+ PSRR                                  I DLDO2 =10mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                           100          μVRMS
+                   80KHz
+
+
+
+
+AXP223 Datasheet Revision 1.1                Copyright © 2013 X-Powers Limited. All Rights Reserved.                   PAGE 14
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+ Symbol            Description         Conditions                              MIN                   TYP   MAX   Units
+ DLDO3
+ V DLDO3           Output Voltage      I DLDO3 =1mA                            -1%                   OFF   1%    V
+ I DLDO3           Output Current                                                                    200         mA
+ IQ                Quiescent Current                                                                 60          μA
+                   Power Supply
+ PSRR                                  I DLDO3 =10mA,1KHz                                            TBD         dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                              100         μVRMS
+                   80KHz
+ DLDO4
+ V DLDO4           Output Voltage      I DLDO4 =1mA                            -1%                   OFF   1%    V
+ I DLDO4           Output Current                                                                    100         mA
+ IQ                Quiescent Current                                                                 60          μA
+                   Power Supply
+ PSRR                                  I DLDO4 =10mA,1KHz                                            TBD         dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                              100         μVRMS
+                   80KHz
+ ELDO1
+ V ELDO1           Output Voltage      I ELDO1 =1mA                            -1%                   OFF   1%    V
+ I ELDO1           Output Current                                                                    400         mA
+ IQ                Quiescent Current                                                                 55          μA
+                   Power Supply
+ PSRR                                  I ELDO1 =10mA,1KHz                                            TBD         dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                              100         μVRMS
+                   80KHz
+ ELDO2
+ V ELDO2           Output Voltage      I ELDO2 =1mA                            -1%                   OFF   1%    V
+ IELDO2            Output Current                                                                    200         mA
+ IQ                Quiescent Current                                                                 55          μA
+                   Power Supply
+ PSRR                                  I ELDO2 =10mA,1KHz                                            TBD         dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                              100         μVRMS
+                   80KHz
+ ELDO3
+ V ELDO3           Output Voltage      I ELDO3 =1mA                            -1%                   OFF   1%    V
+ I ELDO3           Output Current                                                                    200         mA
+ IQ                Quiescent Current                                                                 55          μA
+                   Power Supply
+ PSRR                                  IELDO3 =10mA,1KHz                                             TBD         dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                              100         μVRMS
+                   80KHz
+ DC5LDO
+ VDC5LDO           Output Voltage      I DC5LDO=1mA                            -1%                   1.1   1%    V
+
+
+
+
+AXP223 Datasheet Revision 1.1              Copyright © 2013 X-Powers Limited. All Rights Reserved.                       PAGE 15
+                                                                                                              AXP223
+                                                             PMIC Optimized For Multi-Core High-Performance System
+ Symbol            Description         Condition                               MIN                TYP   MAX    Units
+ I DC5LDO          Output Current                                                                 200          mA
+ IQ                Quiescent Current                                                              40           μA
+                   Power Supply
+ PSRR                                  IDC5LDO=10mA,1KHz                                          TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                           100          μVRMs
+                   80KHz
+ LDOIO0
+ V LDOio0          Output Voltage      I LDOio0=1mA                            -1%                OFF   1%     V
+ I LDOio0          Output Current                                                                 100          mA
+ IQ                Quiescent Current                                                              35           μA
+                   Power Supply
+ PSRR                                  I LDOio0=10mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                           40           μVRMS
+                   80KHz
+ LDOIO1
+ V LDOio1          Output Voltage      I LDOio0=1mA                            -1%                OFF   1%     V
+ I LDOio1          Output Current                                                                 100          mA
+ IQ                Quiescent Current                                                              35           μA
+                   Power Supply
+ PSRR                                  I LDOio1=10mA,1KHz                                         TBD          dB
+                   Rejection Ratio
+                   Output Noise,20-
+ eN                                    Vo=3.3V, Io=20mA                                           40           μVRMS
+                   80KHz
+ DC1SW
+                   Internal Ideal
+ RDC1SW                                PIN to PIN,DCDC1, DC1SW                                    160          mOhm
+                   Resistance
+ CHGLED
+                   Internal Ideal
+ RCHGLED                               Vin =0.3V                                                  2            Ohm
+                   Resistance
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                    PAGE 16
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+9                                                              Control and Operating
+Once AXP223is powered on,SCK/SDA pin of P2WI/RSB will be pulled up to IO Power and then Host(system processor) can
+adjust and monitor AXP223，
+
+Remarks: “External Power” below includes ACIN and VBUS input.
+
+
+
+
+9.1.          Power On/Off & Reset
+
+9.1.1.           Power Enable Key (PEK)
+The Power Enable/ Sleep/Wakeup Key can be connected between PWRON pin and GND of AXP223.AXP223 can automatically
+identify the “Long-press” and “Short-press” and then correspond respectively.
+
+
+
+
+9.1.2.           Power On
+    Power on Source
+   ■ ACIN and VBUS
+   ■ PEK
+   ■ IRQ low level
+
+press PEK can power on AXP223 (press time over ONLEVEL),In application, Host Alarm output signal can be connected to IRQ
+Whenever there is a valid Alarm signal ((Low Level)), AXP223 can be powered on..
+
+After power on, DC-DC and LDO will be soft booted in preset timing sequence.
+
+
+
+
+9.1.3.           Power Off
+When you push-and-hold PEK longer than IRQLEVEL, HOST can write “1” into“REG32H [7]” to inform AXP223 to shutdown,
+which can disable all power output except VCC-RTC..
+
+
+
+System power-off is initiated whenever the following conditions occur :
+
+   ■ input voltage is too low( Low-Power Protection)；
+   ■ Power output voltage is too low due to overload( Overload Protection)；
+   ■ Input voltage is too high( Overvoltage Protection)( See more details in chapter “ Intelligent Power Select”；
+   ■ Push PEK longer more than OFFLEVEL( Default 6S), and system will cut off all power output except VCC-RTC；
+
+
+
+
+  With the automatic protection mechanism, AXP223 can protect whole system by preventing
+  Components from irriversable damage due to system abnormality.
+
+
+
+
+AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.                    PAGE 17
+                                                                                                         AXP223
+                                                           PMIC Optimized For Multi-Core High-Performance System
+
+   9.1.4.           Sleep and Wakeup
+   When the running system needs to enter Sleep mode, REG31H [3] will determine whether one or several power rails should
+   be disabled , Wakeup can be triggled by either signal：
+      ■ ACIN plug （REG40[6:5] should be 1）
+      ■ VBUS plug（REG40[3:2] should be 1）
+      ■ Push long time PEK （REG42[0] should be1）
+      ■ PEK falling edge（REG44[5] should be 1）
+      ■ Battery low power alarm（REG43[1:0] should be 1）
+      ■ GPIO[1:0] as a general purpose input when it detects rising and falling edge （REG4C[1:0] should be 1，and
+        REG90[7:6]、REF92[7:6] should be 1）
+      ■ Software wakeup，write 1 in REG31[5]
+      ■ IRQ wakeup ( REG8F[7] should be 1)
+
+   with all power rails resume to default voltage in default，and power on timing sequence
+
+
+
+
+   See control process under sleep and wakeup modes as below:：
+
+
+
+                                   Write “1” to REG31H[3] to
+                                start the sleep，and PMU will save REG10H、
+                                REG12H、REG13H setting at that time
+
+
+
+
+                                              Write REG10H 、
+                                                  REG12H 、
+                                          REG13H register，Close
+                                                corresponding
+
+
+
+
+                                            Sleep and wait to be
+                                                   Wakeup
+
+
+
+
+                                                                N
+
+                                                  Wakeup？
+
+
+                                                           Y
+
+
+                                         Restore the Power to the
+                                          default output voltage.
+
+
+
+
+AXP223 Datasheet Revision 1.1             Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 18
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+9.1.5.         System Reset and Output Monitoring (PWROK)
+The PWROK in AXP223 can be used as the reset signal of application system. During AXP223 startup, PWROK outputs low level,
+which will then be pulled high to startup and reset the system after each output voltage reaches the regulated value.
+
+When application system works normally, AXP223 will be always monitoring the voltage and load status. If overload or under-
+voltage occurs, the PWROK will instantly drive low to reset the system and prevent data losses.
+
+When application system works normally，drive low PWROK，then AXP223 will reboot，and power on timing sequence
+
+
+
+
+9.Power Path management (IPS ™ )
+
+Power input of AXP223 may come from Li-battery, USB VBUS input, external power ACIN (such as AC adapter). IPS can select
+proper power according to external power and Li-battery status.
+   ■ If only Li-battery is available, and no external power input, Li-battery is used for power input；
+   ■   If external power is available (VBUS or ACIN), it is preferred in power supply;
+   ■   If Li-battery is available, it will “Seamlessly”switch to Li-battery once external power is removed；
+   ■   When both VBUS and ACIN are available, ACIN will be applied to supply power in priority, and Li-battery will be charged；
+   ■   If ACIN drive capability is not enough, VBUS will be enabled to achieve ACIN/VBUS common power supply；
+   ■   If the drive capacity is still insufficient, charge current will be reduced to zero, and battery is used for power supply；
+
+
+
+Host can set IPS ™        parameters and read the feedback by visiting internal registers in
+AXP223 via P2WI/RSB.
+
+
+
+
+9.2.1 Voltage-Limit/Current Mode and Direct mode
+In order not to affect the USB communication, VBUS is always working under Voltage-Limit mode by default. In this
+mode, AXP223 ensures that VBUS voltage remains above a configurable reference voltage VHOLD which can meet the
+USB specification. The default VHOLD is 4.4V, adjustable in Reg30H [5:3] register.
+
+If the system has limit on current obtained from USB VBUS, a current-limit mode is provided (See REG30H[1]
+register), with 900mA/500mA/100mA (Reg30H [0]) selectable.
+
+If the system just utilizes the USB for power supply rather than communication, or the USB power adapter is utilized, AXP223
+can be set to “VBUS Direct Mode” by modifying register REG30H[6], and then AXP223 will give priority to the application
+power demand. When the drive ability of USB Host is insufficient or system power consumption is large then the VBUS voltage
+is lower than VHOLD, AXP223 will release IRQ to indicate the weak power supply ability of Host VBUS, which may affect USB
+communication, and then Host software will follow up.
+
+
+
+
+9.2.2 AXP223’s Reaction to External Power Supply Plugin
+AXP223 can automatically detect the plugin of external powers and judge whether the power is usable or not. The result will
+be set in corresponding registers, and IRQ will be released to inform the Host at the same time.
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                   PAGE 19
+                                                                                                                  AXP223
+                                                               PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+The following table has listed the status bits and meanings of external power registers:
+
+ Register Status Bits                    Description
+  REG00_[7]                              Indicating the presence of external ACIN
+  REG00_[6]                              Indicating whether the external ACIN is usable or not
+  REG00_[5]                              Indicating the presence of external VBUS
+  REG00_[4]                              Indicating whether the external VBUS is usable or not
+  REG00_[3]                              Indicating whether the VBUS voltage is above VHOLD when used
+  REG00_[1]                              Indicating whether ACIN/VBUS short circuits on PCB or not
+  REG00_[0]                              Indicating whether the system is triggered to startup by ACIN/VBUS
+                                         or not
+
+
+“ The status bit of “indicating whether the VBUS voltage is above VHOLD or not when used” enables the Host to
+judge when it receives IRQ7(indicating weak supply ability)whether VBUS is pulled low by system load input or the
+external power itself is below VHOLD, which may facilitate Host software to decide either to keep on working in
+Voltage-Limit mode or switch to Direct mode.
+
+
+
+
+9.2.3.           When to Select VBUS as Input Power
+N_VBUSEN and register REG30H[7]、REG30_[2]、REG8F_[4] is used to determined when shall VBUS be used
+as power supply :
+
+  REG30_[7]               REG8F_[4]                            N_VBUSEN                        REG30H[2]       YES/NO
+  0                       0                                    High                            0               No
+  0                       0                                    Low                             1               Yes
+  0                       1                                    High                            X               No
+  0                       1                                    Low                             X               Yes
+  1                       X                                    X                               X               Yes
+Note: X represents any state and any value
+
+
+
+9.2.4.           Low-Power Protection (Automatic Power off)
+With AXP223, the value of VOFF(automatic shutdown voltage) can be set,If the system power is found ALDOIN is lower than VOFF,
+AXP223 will automatically enter Shutdown Mode,and disable all other outputs except VCC-RTC.
+
+The default value of VOFF can set in register REG31H Bit[2:0] .
+
+
+
+
+9.2.5.           Over-Voltage Protection
+If the external power voltage exceeds 6.3V, AXP223 will release IRQ1/4 for indication. If the external power voltage exceeds 7V,
+AXP223 will automatically shutdown the system.
+
+
+
+
+AXP223 Datasheet Revision 1.1                 Copyright © 2013 X-Powers Limited. All Rights Reserved.                      PAGE 20
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+9.3.          Adaptive Flash Charger
+AXP223 integrates a adaptive Flash charger to automatically control the charge cycle, with a built-in safety clock capable of automatic
+charge termination without processor intervention. This charger features automatic charge current scaling in accordance with the system
+power consumption, as well as battery detection, trickle charge and activation. In addition, the built-in temperature detection circuit can
+automatically decrease the charge current when the temperature is too high or too low.
+
+
+
+
+9.3.1.           Adaptive Charge Startup
+The default state of the charger is “Enable”. (It can be programmed via registers. Refer to register REG33H.) When
+external power is plugged in, AXP223 will firstly judge whether it is chargeable. If the charger is suitable for the power, and
+the charge function is usable, AXP223 will automatically start the charge, and send IRQ to Host for indication. At the same
+time, GHGLED pin will output low level to drive external LED to indicate the charging state.
+
+Charge Voltage/Current：
+
+
+
+
+9.3.2.           Two Symbolic Voltages
+VTRGT =charge target voltage. The VTRGT is 4.2V by default, which can be set by register (Refer to“REG33H[6:5]”) . At the same time,
+AXP223 will automatically adjust the charge target voltage when external power voltage is low. VRCH=automatic recharge voltage.
+VRCH=VTRGT-0.1V.
+
+
+VRCH =automatic recharge voltage. VRCH =VTRGT-0.1V
+
+
+
+
+9.3.3.           Charge Current
+The charge current is 500mAor 1200mA by default, which can be set by REG33H [3:0].
+
+
+
+
+AXP223 Datasheet Revision 1.1                 Copyright © 2013 X-Powers Limited. All Rights Reserved.                             PAGE 21
+                                                                                                                AXP223
+                                                                PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+    9.3.4.           Charge Process
+    If the battery voltage is lower than 3.0V, the charger will automatically enter the pre-charge mode, with charge
+    current be 1/10 of the preset value. If the battery voltage is still below 3.0V 40 minutes later (adjustable, see
+    “REG34H”), charger will automatically enter the battery activate mode. Refer to “Battery Activate Mode”
+    section for details.
+
+  When the battery voltage reaches the VTRGT, the charger will switch from the constant current mode to constant voltage mode,
+and the charge current will fall
+
+
+    When the charge current is lower than 10% or 15% (adjustable, see register “REG33H”) of the preset value, a
+    charge cycle ends, and AXP223 will release IRQ13 while the CHGLED pin will stop indicating the charging state.
+    When the battery voltage is below VRCH again, the automatic charge will restart, and IRQ12 will be released.
+
+
+
+
+    9.3.5.           Battery Activate Mode
+    At the entering the battery activate mode from either pre-charge mode or constant current mod(the
+    timer expires), AXP223 will release IRQ10 in both cases to indicate that the battery may be damaged.
+    In battery activate mode, the charger always inputs relatively low current to batteries. AXP223 will exit
+    activate mode and release IRQ11 only if the battery voltage has reached VRCH.
+
+
+
+
+    AXP223 will indicate whether the charger is in battery activate mode or not in register REG01H.
+
+
+
+
+    9.3.6.           CHGLED
+    CHGLED pin is used to indicate charge state and warning. CHGLED is NMOS Open Drain output, so a LED can be directly driven by a
+    current-limit resistor to show the four states.
+
+    The following table has displayed its two operation modes
+
+    Type A
+
+     Status                      Performance                    Remark
+     Charging                    Low Level
+     Not Charging                High Resistance
+     Battery Abnormal            25% duty 1Hz flicker           The charger enters the battery activate mode, or
+                                                                the battery temperature is too high/low.
+     Over-Voltage                25% duty 4Hz flicker           External voltage input is too high
+    Type B
+
+
+     Status                      Performance                    Remark
+     Charging                    25% duty 1Hz flicker
+     Not Charging                High Resistance
+     Battery Abnormal            25% duty 1Hz flicker           The charger enters the battery activate mode, or
+     Over-Voltage                                               the battery temperature is too high/low.
+                                                                voltage output is too high
+     No battery                  Low Level                      No external power is available.
+
+
+ AXP223 Datasheet Revision 1.1                 Copyright © 2013 X-Powers Limited. All Rights Reserved.                   PAGE 22
+ AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+ 9.3.7.           Battery Temperature Detection
+ AXP223 can connect a temperature-sensitive resistor via the TS pin to monitor the battery temperature when the battery is
+ charging or discharging. The diagram is shown below :
+
+
+
+
+ In the diagram above, VTH/VTL refer to the high temperature threshold and low temperature threshold,
+ which is programmable via registers REG38H/39H/3CH/3DH respectively. VTE=0.2V. The temperature-sensitive resistor
+ is suggested to choose the NTC temperature-sensitive resistor, which is 10Kohm and 1% accuracy at 25℃. AXP223 will
+ send constant current via TS pin, and the current can be set as 20uA、40uA、60uA、and 80uA (See registerREG84H) to
+ adapt to different NTC resistors. When the current goes through the temperature-sensitive resistor, a test voltage is
+ generated, which will be measured by ADC, and compared with regulated value to release corresponding IRQ or
+ suspend the charge.
+
+ If the resistance value of temperature-sensitive resistor is too high or too low, extra resistors can be serial or parallel
+connected to expand the detect extent.
+
+ If the battery is free from temperature-sensitive resistor, TS pin can be linked to the ground, and in that
+case, AXP223 will automatically disable the battery temperature monitoring function
+
+
+
+
+ 9.3.8 Battery Detection
+
+ AXP223 will automatically detect the battery presence, record the result in registers (refer to REG01H)
+
+ and release IRQ13, IRQ14.
+
+ The battery detection can be enabled and disabled by Host. (Refer to register REG32H.)
+
+
+
+
+ AXP223 Datasheet Revision 1.1                Copyright © 2013 X-Powers Limited. All Rights Reserved.                 PAGE 23
+                                                                                                                     AXP223
+                                                             PMIC Optimized For Multi-Core High-Performance System
+9.4. Multi-Power Outputs
+ The following table has listed the multi-power outputs and their functions of AXP223
+
+  Output Path                   Type          Default Voltage               Start-up                  Application Drive Ability
+                                                                            procedure                 Examples
+  DCDC1                         BUCK          3.0V                          1                         3.0V I/O    1400mA
+  DCDC2                         BUCK          1.1V                          1                         1.1V CPU    2000mA
+  DCDC3                         BUCK          1.1V                          1                         1.1VGPU     2000mA
+  DCDC4                         BUCK          1.1V                          1                         1.1V Core   600mA
+  DCDC5                         BUCK          1.5/DC5SET setting            1                         1.5V DDR3   2000mA
+ RTC-LDO                        LDO           3.0V                          1                         RTC         30mA
+ ALDO1                          LDO           3.0                           1                         N/A         300mA
+ ALDO2                          LDO           2.5V                          1                         N/A         300mA
+ ALDO3                          LDO           3.0V                          1                         N/A         200mA
+ LDOIO0                         LDO           OFF                           OFF                       N/A         100mA
+ LDOIO1                         LDO           OFF                           OFF                       N/A         100mA
+ DLDO1                          LDO           OFF                           OFF                       N/A         400mA
+ DLDO2                          LDO           OFF                           OFF                       N/A         200mA
+ DLDO3                          LDO           OFF                           OFF                       N/A         200mA
+ DLDO4                          LDO           OFF                           OFF                       N/A         100mA
+ ELDO1                          LDO           OFF                           OFF                       N/A         400mA
+ ELDO2                          LDO           OFF                           OFF                       N/A         200mA
+ ELDO3                          LDO           OFF                           OFF                       N/A         200mA
+ DC5LDO                         LDO           1.1V                          1                         N/A         200mA
+ DC1SW                          Switch        OFF                           OFF                       N/A         400mA
+
+
+
+
+   AXP223 comes with 5 synchronous step-down DC-DCs, 14 LDOs,2 switch as well as multiple timing and controlling methods.
+   The work frequency of DC-DC is 3MHz by default, which is adjustable via registers. External small inductors and capacitors can
+   be connected as well. In addition, 5 DC-DCs can be set in PWM mode or auto mode (automatically switchable according to
+   the AXP223 load). See register REG80H.
+
+
+
+
+   9.4.1.           DCDC1/2/3/4/5
+   DCDC1 output voltage ranges from 1.6 V to 3.4V，
+   DCDC2/4 output voltage ranges from 0.6 V to 1.54V
+   DCDC3 output voltage ranges from 0.6 V to 1.86V
+   DCDC5 output voltage ranges from 1.0 V to 2.55V
+   Can be programmed via registers
+
+   DCDC5 Voltage setting depends on DC5SET pin Voltage：
+
+
+    DC5SET Status                 Low            Floating                       High
+    DCDC5 Voltage                 1.5V           1.2V                           1.35V
+
+   DCDC output capacitor is recommended to use small ESR ceramic capacitors above 10uF X7R；recommend 1.5uH
+   inductors，Besides, the inductor saturation current should be larger than 50% of the largest demanded current in power
+   circuitry.
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                         PAGE 24
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+  9.4.2.            VCC-RTC
+  VCC-RTC always on，Can provide uninterrupted power supply for real-time clock circuit (RTC) of application system，drive
+  ability is 30mA.
+
+
+
+
+  9.4.3.            ALDO1/2/3
+  ALDO1/2/3 using a low-noise design，can be used to supply power for analog circuits of application system，
+
+  drive ability is 300mA /300mA /200mA.
+
+
+
+9.4.4.           LDOIO0 /LDOIO1
+LDOIO0/LDOIO1 using a low-noise design too ，both output drive ability is 100mA.
+
+
+
+
+9.4.5.           DLDO1/DLDO2/DLDO3/DLDO4
+DLDO1/DLDO2/DLDO3/DLDO4 are common low dropout linear regulators，drive ability is 400mA /200mA /200mA/100mA.
+
+
+
+
+9.4.6.           ELDO1/ELDO2/ELDO3/
+ELDO1/ELDO2/ELDO3/ are common low dropout linear regulators，drive ability is 400mA /200mA /200mA/.
+
+
+
+
+9.4.7.           DC5LDO
+Power input of DC5LDO is DCDC5，drive ability is 200mA.
+
+
+
+
+9.4.8.           DC1SW
+Power input of DC1SW is DCDC1，equivalent resistance is 160mOhm.
+
+
+
+
+9.4.9.           Soft Start
+All DC-DCs and LDOs support soft start which can avoid the impact of dramatic current change on the input path in system boot
+stage.
+
+All DCDC does not require external Schottky diode and resistor divider feedback circuit,if don’t need some DCDC in
+application，Just let the corresponding LX pin unconnected.
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 25
+                                                                                                                 AXP223
+                                                             PMIC Optimized For Multi-Core High-Performance System
+
+9.5.           E-Gauge ™ Fuel Gauge system
+Multiple 12Bit ADC of AXP223 can measuring the battery voltage and current ，battery charge and discharge coulometer are
+internal integration at the same time .Based on this，AXP223 integrated dual-mode fuel gauge system.Under the easy mode，
+save the exact of the battery parameters needs to initialize，achieve high compatibility with a large number of batteries；but in
+precision mode，Optimized parameters of particular battery ， achieve measurement accuracy of up to 2%.
+
+ Enable control and sampling rate of all ADC can be set visa register REG84H ，sample results are stored in the
+corresponding register，See the ADC data description of register .decide by register REG00H[2] .
+
+
+
+
+    Channel                                                       000H                        STEP             FFFH
+    Battery Voltage                                               0mV                         1.1mV            4.5045V
+    Bat discharge current                                         0mA                         1mA              4.095A
+    Bat charge current                                            0mA                         1mA              4.095A
+    Internal temperature                                          -267.7℃                     0.1℃             165.8℃
+    TS pin input                                                  0mV                         0.8mV            3.276V
+
+
+
+
+   9.6.           Multi-Function Pin Description
+   GPIO[1:0]
+   Can be defined as GPIO[1:0],or LDO, etc. Please refer to REG90H-96H Instruction for details.
+
+
+   CHGLED
+   Features charge state indication, over-temperature/over-voltage warning, and Motor-drive ，if REG32[2]=0 ，the PIN
+   driveability is 100mA，connect micro vibration motor to 3.3V
+   Power serial links to current limiting resistor ，vibration motor can be driven directly.if REG32[2]=1，the PIN state is charging、
+   over-temperature and over-voltage warning function indicator.
+
+
+
+
+   9.7.           Timer
+   AXP223 features a internal timer, whose values can be programmed via register REG8AH[6:0]. The minimum time step of timer is
+   minute，timer will be set in REG8AH[7] after timeout.
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                       PAGE 26
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+9.8 Interrupt mechanism
+Host can visit AXP223 registers via the P2WI/RSB interface, and the highest rate can reach 2MHz. In
+addition, multi read and write operation is supported.
+
+When certain events occur, AXP223 will inform Host by pulling down the IRQ interrupt mechanism, and
+the interrupt state will be reserved in interrupt state registers (See registers REG48H, REG49H,
+REG4AH, REG4BH and REG4CH). The interrupt can be cleared by writing 1 to corresponding state
+register bit. When there is no interrupt, IRQ output will be pulled high (51K resistance higher through
+the external). Each interrupt can be masked via interrupt control registers (Refer to registers REG40H,
+REG41H, REG42H, REG43H, and REG44H).
+
+ REG                      IRQ          Description                       REG                          IRQ        Description
+ REG 48_[7]               IRQ1         ACIN Over voltage                 REG 4B_[7]
+ REG 48_ [6]              IRQ2         ACIN plug in                      REG 4B_ [6]
+ REG 48_ [5]              IRQ3         ACIN removal                      REG 4B_ [5]
+ REG 48_ [4]              IRQ4         VBUS Over voltage                 REG 4B_ [4]
+ REG 48_ [3]              IRQ5         VBUS plug in                      REG 4B_ [3]
+ REG 48_ [2]              IRQ6         VBUS removal                      REG 4B_ [2]
+ REG 48_ [1]              IRQ7         VBUS voltage lower                REG 4B_ [1]                  IRQ19      Low power LEVEL1
+                                       than VHOLD
+ REG 48_ [0]              Reserved                                       REG 4B_ [0]                  IRQ20      Low power LEVEL2
+ REG 49_[7]               IRQ8         Battery plugin                    REG 4C_[7]                   IRQ21      Timer Done
+ REG 49_ [6]              IRQ9         Battery Removal                   REG 4C_ [6]                  IRQ22      PEK rising edge
+ REG 49_ [5]              IRQ10        Enter battery                     REG 4C_ [5]                  IRQ23      PEK falling edge
+                                       activate mode
+ REG 49_ [4]              IRQ11        Exit battery activate             REG 4C_ [4]
+                                       mode
+ REG 49_ [3]              IRQ12        charging                          REG 4C_ [3]
+ REG 49_ [2]              IRQ13        Charge Done                       REG 4C_ [2]                  Reserved
+ REG 49_ [1]              IRQ14        Battery temp too                  REG 4C_ [1]                  IRQ24      GPIO1 edge trigger
+                                       high
+ REG 49_ [0]              IRQ15        Battery temp too low              REG 4C_ [0]                  IRQ25      GPIO0 edge trigger
+ REG 4A_ [7]              IRQ16        Die Temp too high
+ REG 4A_ [6]              Reserved
+ REG 4A_ [5]              Reserved
+ REG 4A_ [4]              Reserved
+ REG 4A_ [3]              Reserved
+ REG 4A_ [2]              Reserved
+ REG 4A_ [1]              IRQ17        PEK short-press
+ REG 4A_ [0]              IRQ18        PEK long-press
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                           PAGE 27
+                                                                                                             AXP223
+                                                             PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+   10                                                                                                       Register
+
+   10.1. Register
+   10.1.1.          Power Control
+    Address                     Register Description                                                  R/W     Default value
+    00                          Power status register                                                 R
+    01                          Power mode/ charge state register                                     R
+    04-0F                       Data buffer register                                                  R/W     00H
+    10                          DCDC1/2/3/4/5&ALDO1/2&DC5LDO enable and disable control               R/W     BFH
+                                register
+    12                          ELDO1/2/3&DLDO1/2/3/4&DC1SW enable and disable control                R/W     00H
+                                register
+    13                          ALDO3 ON/OFF control register                                         R/W     01H
+    15                          DLDO1 voltage setting register                                        R/W     00H
+    16                          DLDO2 voltage setting register                                        R/W     00H
+    17                          DLDO3 voltage setting register                                        R/W     00H
+    18                          DLDO4 voltage setting register                                        R/W     00H
+    19                          ELDO1 voltage setting register                                        R/W     00H
+    1A                          ELDO2 voltage setting register                                        R/W     00H
+    1B                          ELDO3 voltage setting register                                        R/W     00H
+    1C                          DC5LDO voltage setting register                                       R/W     00H
+    21                          DCDC1 voltage setting register                                        R/W     00H
+    22                          DCDC2 voltage setting register                                        R/W     00H
+    23                          DCDC3 voltage setting register                                        R/W     00H
+    24                          DCDC4 voltage setting register                                        R/W     00H
+    25                          DCDC5 voltage setting register                                        R/W     00H
+    27                          DCDC2/3 voltage ramp parameter setting register                       R/W     00H
+    28                          ALDO1 voltage setting register                                        R/W     00H
+    29                          ALDO2 voltage setting register                                        R/W     00H
+    2A                          ALDO3 voltage setting register                                        R/W     00H
+    30                          VBUS-IPSOUT channel setting register                                  R/W     60H
+    31                          Wakeup control and VOFF shutdown voltage setting register             R/W     03H
+    32                          Shutdown, battery detection, CHGLED control                           R/W     43H
+    33                          register control register 1
+                                Charge                                                                R/W     C6H
+    34                          Charge control register 2                                             R/W     45H
+    35                          Charge control register 3                                             R/W     0EH
+    36                          PEK parameter control register                                        R/W     5DH
+    37                          DCDC converter work frequency setting register                        R/W     08H
+    38                          Battery charge under-temperature warning setting register             R/W     A5H
+
+
+
+
+AXP223 Datasheet Revision 1.1               Copyright © 2013 X-Powers Limited. All Rights Reserved.                 PAGE 28
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+ Address                        Register Description                                                     R/W   Default value
+ 39                             Battery charge over-temperature warning setting                          R/W   1FH
+ 3C                             register discharge under-temperature warning setting
+                                Battery                                                                  R/W   FCH
+ 3D                             register
+                                Battery discharge over-temperature warning setting                       R/W   16H
+ 80                             register
+                                DCDC work mode setting register                                          R/W   80H
+ 82                             ADC enable setting register1                                             R/W   E0H
+ 84                             ADC sample rate setting，TS pin control register                          R/W   32H
+ 85                             TS ADC sample rate setting register                                      R/W   00H
+ 8A                             Timer control register                                                   R/W   00H
+ 8C/8D                          PWREN control register                                                   R/W   00H
+ 8F                             Over-temperature shutdown control register                               R/W   01H
+
+
+10.1.2.          GPIO Control
+ Address           Register Description                                                                R/W     Default value
+ 90                GPIO0 control register                                                              R/W     07H
+ 91                GPIO0 LDO output voltage setting register                                           R/W     1FH
+ 92                GPIO1 control register                                                              R/W     07H
+ 93                GPIO1 LDO mode output voltage setting control register                              R/W     1FH
+ 94                GPIO[1:0] signal status register                                                    R/W     00H
+ 97                GPIO[1:0] Pull-down control register                                                R/W     00H
+
+
+10.1.3.          Interrupt control
+
+ Address              Register Description                                                             R/W     Default value
+ 40             IRQ enable control register 1                                                          R/W     D8H
+ 41             IRQ enable control register 2                                                          R/W     FFH
+ 42             IRQ enable control register 3                                                          R/W     03H
+ 43             IRQ enable control register 4                                                          R/W     03H
+ 44             IRQ enable control register 5                                                          R/W     00H
+ 48             IRQ status register 1                                                                  R/W     00H
+ 49             IRQ status register 2                                                                  R/W     00H
+ 4A             IRQ status register 3                                                                  R/W     00H
+ 4B             IRQ status register 4                                                                  R/W     00H
+ 4C             IRQ status register5                                                                   R/W     00H
+
+
+10.1.4.          ADC Data
+ Address              Register Description                                                                     R/W
+
+ 56                   AXP223 internal temperature monitoring ADC data high 8 bits                              R
+ 57                   AXP223 internal temperature monitoring ADC data low 4 bits                               R
+ 58                   TS input ADC data high 8 bits，default monitoring battery                                 R
+ 59                   temperature
+                      TS input ADC data low 4 bits，default monitoring battery                                  R
+ 78                   temperature
+                      Battery voltage high 8 bits                                                              R
+
+
+
+
+AXP223 Datasheet Revision 1.1                Copyright © 2013 X-Powers Limited. All Rights Reserved.                    PAGE 29
+                                                                                                               AXP223
+                                                                PMIC Optimized For Multi-Core High-Performance System
+
+  Address             Register Description                                                                     R/W
+
+  79                  Battery voltage low 4 bits                                                               R
+  7A                  Battery charge current high 8 bits                                                       R
+  7B                  Battery charge current low 4 bits                                                        R
+  7C                  Battery discharge current high 8 bits                                                    R
+  7D                  Battery discharge current low 5 bits                                                     R
+
+
+  B8                  Fuel Guage control register                                                        R/W   C0H
+  B9                  Fuel Guage result register                                                         R     64H
+  E0                  Total capacity of battery bit[14:8]                                                R/W   00H
+  E1                  Total capacity of battery bit[7:0]                                                 R/W   00H
+  E6                  Low battery alarm setting register                                                 R/W   A0H
+  E8H                 set the interval update time for Fuel Gauge percentage                             R/W   00H
+  E9H                 Fuel Gauge calibration interval setting                                            R/W   00H
+  ECH                 Coulomb counter percentage of electricity calibration points setting               R/W   00H
+Note：The total capacity of battery unit is 1.456mAH
+
+
+
+10.2. Register Description
+10.2.1.          REG 00H: Power Input Status
+
+
+
+
+AXP223 Datasheet Revision 1.1                  Copyright © 2013 X-Powers Limited. All Rights Reserved.               PAGE 30
+  AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+  10.2.2.          REG 01H: Power Working Mode and Charge Status Indication
+       Bit                                                       Description                                      R/W
+        7          Indicating whether AXP223 is over-temperature                                                    R
+                   0: not over-temperature； 1: over-temperature
+        6          Charge indication                                                                                R
+                   0:not charge or charge finished； 1: in charging
+        5          Battery existence indication                                                                     R
+                   0:no battery connected to AXP223； 1:battery already connected to AXP223
+        4          Reserved and unchangeable                                                                        R
+
+        3          Indicating whether the battery enters the activate mode                                          R
+                   0: not enter the activate mode； 1: already entered the activate mode
+        2-0        Reserved and unchangeable                                                                        R
+
+
+
+
+10.2.3.          REG 04-0FH: Data Cache
+Note: As long as one of the external powers, batteries or backup batteries exists, this data will be reserved and free
+from the startup and shutdown influence.
+
+
+
+10.2.4.          REG 10H: DCDC1/2/3/4/5&ALDO1/2&DC5LDO Power Output Control
+
+Default Value :FFH
+
+ Bit                                            Description                                            R/W   Default
+                                                                                                             Value
+ 7            ALDO2 enable and disable control                                                         RW    1
+ 6            ALDO1 enable and disable control                                                         RW    1
+ 5            DCDC5 enable and disable control                                                         RW    1
+ 4            DCDC4 enable and disable control           0: disable； 1: enable                         RW    1
+ 3            DCDC3 enable and disable control                                                         RW    1
+ 2            DCDC2 enable and disable control                                                         RW    1
+ 1            DCDC1enable and disable control                                                          RW    1
+ 0            DCDC0 enable and disable control                                                         RW    1
+
+
+
+
+  AXP223 Datasheet Revision 1.1              Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 31
+                                                                                                         AXP223
+                                                           PMIC Optimized For Multi-Core High-Performance System
+
+
+
+10.2.5.        REG 12H: Power Output Control
+Default Value :00H
+   Bit                                         Description                                          R/W    Default
+                                                                                                           Value
+   7          DC1SW enable and disable control                                                      RW     0
+   6          DLDO4 enable and disable control                                                      RW     0
+   5          DLDO3 enable and disable control                                                      RW     0
+   4          DLDO2 enable and disable control          0: disable； 1: enable                       RW     0
+   3          DLDO1 enable and disable control                                                      RW     0
+   2          ELDO3 enable and disable control                                                      RW     0
+   1          ELDO2 enable and disable control                                                      RW     0
+   0          ELDO1 enable and disable control                                                      RW     0
+
+
+10.2.6.        REG 13H: Power Output Control
+Default Value :81H
+
+
+   Bit                                         Description                                          R/W   Default
+                                                                                                          Value
+   7          ALDO3 enable and disable control          0: disable； 1: enable                       RW    1
+   6-0        Reserved and unchangeable
+
+
+
+  10.2.7.         REG 15H:DLDO1 Output Voltage Setting
+  Default Value :00H
+
+   Bit                                         Description                                          R/W   Default
+                                                                                                          Value
+   7-5        Reserved and unchangeable
+   4          DLDO1 output voltage setting Bit4                                                     RW    0
+   3          DLDO1 output voltage setting Bit3                                                     RW    0
+                                                      0.7-3.3V,100mV/step
+   2          DLDO1 output voltage setting Bit2                                                     RW    0
+   1          DLDO1 output voltage setting Bit1                                                     RW    0
+   0          DLDO1 output voltage setting Bit0                                                     RW    0
+
+
+
+  10.2.8.         REG 16H:DLDO2 Output Voltage Setting
+  Default Value :00H
+
+   Bit                                        Description                                           R/W    Default
+                                                                                                           Value
+   7-5      Reserved and unchangeable
+   4        DLDO2 output voltage setting Bit4                                                       RW     0
+   3        DLDO2 output voltage setting Bit3                                                       RW     0
+   2        DLDO2 output voltage setting Bit2          0.7-3.3V,100mV/step                          RW     0
+   1        DLDO2 output voltage setting Bit1                                                       RW     0
+   0        DLDO2 output voltage setting Bit0                                                       RW     0
+
+
+
+
+ AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.              PAGE 32
+  AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+  10.2.9.          REG 17H:DLDO3 Output Voltage Setting
+  Default Value :00H
+
+ Bit                                       Description                                            R/W   Default
+                                                                                                        Value
+ 7-5        Reserved and unchangeable
+ 4          DLDO3 output voltage setting Bit4                                                     RW    0
+ 3          DLDO3 output voltage setting Bit3                                                     RW    0
+ 2          DLDO3 output voltage setting Bit2       0.7-3.3V,100mV/step                           RW    0
+ 1          DLDO3 output voltage setting Bit1                                                     RW    0
+ 0          DLDO3 output voltage setting Bit0                                                     RW    0
+
+
+  10.2.10.         REG 18H:DLDO4 Output Voltage Setting
+  Default Value:00H
+
+
+
+
+ Bit                                       Description                                            R/W   Default
+                                                                                                        Value
+ 7-5        Reserved and unchangeable
+ 4          DLDO4 output voltage setting Bit4                                                     RW    0
+ 3          DLDO4 output voltage setting Bit3                                                     RW    0
+                                                   0.7-3.3V,100mV/step
+ 2          DLDO4 output voltage setting Bit2                                                     RW    0
+ 1          DLDO4 output voltage setting Bit1                                                     RW    0
+ 0          DLDO4 output voltage setting Bit0                                                     RW    0
+
+
+
+10.2.11.        REG 19H:ELDO1 Output Voltage Setting
+Default Value :00H
+
+ Bit                                       Description                                            R/W   Default
+                                                                                                        Value
+ 7-5        Reserved and unchangeable
+ 4          ELDO1 output voltage setting Bit4                                                     RW    0
+ 3          ELDO1 output voltage setting Bit3                                                     RW    0
+                                                   0.7-3.3V,100mV/step
+ 2          ELDO1 output voltage setting Bit2                                                     RW    0
+ 1          ELDO1 output voltage setting Bit1                                                     RW    0
+ 0          ELDO1 output voltage setting Bit0                                                     RW    0
+
+
+
+
+  AXP223 Datasheet Revision 1.1         Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 33
+                                                                                                              AXP223
+                                                           PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+10.2.12.       REG 1AH:ELDO2 Output Voltage Setting
+Default Value :00H
+
+ Bit                                      Description                                               R/W        Default
+                                                                                                               Value
+ 7-5       Reserved and unchangeable
+ 4         ELDO2 output voltage setting Bit4                                                        RW         0
+ 3         ELDO2 output voltage setting Bit3                                                        RW         0
+                                                     0.7-3.3V,100mV/step
+ 2         ELDO2 output voltage setting Bit2                                                        RW         0
+ 1         ELDO2 output voltage setting Bit1                                                        RW         0
+ 0         ELDO2 output voltage setting Bit0                                                        RW         0
+
+
+
+10.2.13.       REG 1BH:ELDO3 Output Voltage Setting
+Default Value :00H
+ Bit                                        Description                                              R/W           Default
+                                                                                                                   Value
+ 7-5       Reserved and unchangeable
+ 4         ELDO3 output voltage setting Bit4                                                         RW            0
+ 3         ELDO3 output voltage setting Bit3                                                         RW            0
+                                                   0.7-3.3V,100mV/step
+ 2         ELDO3 output voltage setting Bit2                                                         RW            0
+ 1         ELDO3 output voltage setting Bit1                                                         RW            0
+ 0         ELDO3 output voltage setting Bit0                                                         RW            0
+
+
+
+
+  10.2.14.        REG 1CH:DC5LDO Output Voltage Setting
+  Default Value :04H
+
+     Bit                                       Description                                               R/W           Default
+                                                                                                                       Value
+     7-3      Reserved and unchangeable
+     2        DC5LDO output voltage setting Bit2                                                         RW            1
+     1        DC5LDO output voltage setting Bit1                                                         RW            0
+                                                      0.7-1.4V,100mV/step
+     0        DC5LDO output voltage setting Bit0                                                         RW            0
+
+
+
+  10.2.15.        REG 21H:DCDC1 Output Voltage Setting
+  Default Value :0EH
+
+     Bit                                       Description                                               R/W           Default
+                                                                                                                       Value
+     7-5      Reserved and unchangeable
+     4        DCDC1 output voltage setting Bit4                                                          RW            0
+     3        DCDC1 output voltage setting Bit3                                                          RW            1
+     2        DCDC1 output voltage setting Bit2       1.6-3.4V，100mV/step                                RW            1
+     1        DCDC1 output voltage setting Bit1                                                          RW            1
+     0        DCDC1 output voltage setting Bit0                                                          RW            0
+
+
+
+
+ AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.                          PAGE 34
+  AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+  10.2.16.         REG 22H:DCDC2 Output Voltage Setting
+  Default Value :19H
+
+
+ Bit                                       Description                                            R/W    Default
+                                                                                                         Value
+ 7-6        Reserved and unchangeable
+ 5          DCDC2 output voltage setting Bit5                                                     RW     0
+ 4          DCDC2 output voltage setting Bit4                                                     RW     1
+ 3          DCDC2 output voltage setting Bit3      0.6-1.54V，20mV/step                            RW     1
+ 2          DCDC2 output voltage setting Bit2                                                     RW     0
+ 1          DCDC2 output voltage setting Bit1                                                     RW     0
+ 0          DCDC2 output voltage setting Bit0                                                     RW     1
+
+
+
+
+  10.2.17.         REG 23H:DCDC3 Output Voltage Setting
+  Default Value :19H
+     Bit                                      Description                                          R/W       Default
+                                                                                                             Value
+     7-6      Reserved and unchangeable
+     5        DCDC3 output voltage setting Bit5                                                    RW        0
+     4        DCDC3 output voltage setting Bit4                                                    RW        1
+     3        DCDC3 output voltage setting Bit3 0.6-1.86V，20mV/step                                RW        1
+     2        DCDC3 output voltage setting Bit2                                                    RW        0
+     1        DCDC3 output voltage setting Bit1                                                    RW        0
+     0        DCDC3 output voltage setting Bit0                                                    RW        1
+
+
+
+
+10.2.18.        REG 24H:DCDC4 Output Voltage Setting
+Default Value :19H
+     Bit                                      Description                                          R/W       Default
+                                                                                                             Value
+     7-6      Reserved and unchangeable
+     5        DCDC4 output voltage setting Bit5                                                    RW        0
+     4        DCDC4 output voltage setting Bit4                                                    RW        1
+     3        DCDC4 output voltage setting Bit3 0.6-1.86V，20mV/step                                RW        1
+     2        DCDC4 output voltage setting Bit2                                                    RW        0
+     1        DCDC4 output voltage setting Bit1                                                    RW        0
+     0        DCDC4 output voltage setting Bit0                                                    RW        1
+
+
+
+
+  AXP223 Datasheet Revision 1.1         Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 35
+                                                                                                         AXP223
+                                                           PMIC Optimized For Multi-Core High-Performance System
+
+
+
+10.2.19.       REG 25H:DCDC5 Output Voltage Setting
+Default Value :0AH
+
+
+   Bit                                         Description                                          R/W   Default
+                                                                                                          Value
+   7-5        Reserved and unchangeable
+   4          DCDC5 output voltage setting Bit4                                                     RW    0
+   3          DCDC5 output voltage setting Bit3                                                     RW    1
+   2          DCDC5 output voltage setting Bit2 1.0-2.55V，50mV/step                                 RW    0
+   1          DCDC5 output voltage setting Bit1                                                     RW    1
+   0          DCDC5 output voltage setting Bit0                                                     RW    0
+
+Note: The default voltage depends on DC5SET
+
+
+
+
+10.2.20.       REG 27H:DCDC2/3 Dynamic Voltage Scaling Parameter Setting
+Default Value :00H
+
+
+
+   Bit                                         Description                                          R/W   Default
+                                                                                                          Value
+   7-4        Reserved and unchangeable
+   3        DCDC3 VRC ENABLING CONTROL                                                              RW    0
+
+            0: enable； 1: disable
+   2        DCDC2 VRC ENABLING CONTROL                                                              RW    0
+
+            0: enable； 1: disable
+   1        DCDC3 VRC voltage rising slope             0: 25mV/15.625us=1.6mV/us                    RW    0
+
+            control                                    1: 25mV/31.250us=0.8mV/us
+
+   0        DCDC2 VRC voltage rising slope             0: 25mV/15.625us=1.6mV/us                    RW    0
+
+            control                                    1: 25mV/31.250us=0.8mV/us
+
+
+
+
+ AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 36
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.21.         REG 28H:ALDO1 Output Voltage Setting
+Default Value :17H
+
+ Bit                                         Description                                         R/W   Default
+                                                                                                       Value
+ 7-5       Reserved and unchangeable
+ 4          ALDO1 output voltage setting Bit4                                                    RW    1
+ 3          ALDO1 output voltage setting Bit3                                                    RW    0
+                                                     0.7-3.3V,100mV/step
+ 2          ALDO1 output voltage setting Bit2                                                    RW    1
+ 1          ALDO1 output voltage setting Bit1                                                    RW    1
+ 0          ALDO1 output voltage setting Bit0                                                    RW    1
+
+
+
+10.2.22.         REG 29H:ALDO2 Output Voltage Setting
+Default Value :12H
+
+ Bit                                         Description                                         R/W   Default
+                                                                                                       Value
+ 7-5       Reserved and unchangeable
+ 4          ALDO2 output voltage setting Bit4                                                    RW    1
+ 3          ALDO2 output voltage setting Bit3                                                    RW    0
+                                                     0.7-3.3V,100mV/step
+ 2          ALDO2 output voltage setting Bit2                                                    RW    0
+ 1          ALDO2 output voltage setting Bit1                                                    RW    1
+ 0          ALDO2 output voltage setting Bit0                                                    RW    0
+
+
+
+10.2.23.         REG 2AH:ALDO3 Output Voltage Setting
+Default Value :17H
+
+ Bit                                         Description                                         R/W   Default
+                                                                                                       Value
+ 7-5       Reserved and unchangeable
+ 4          ALDO3 output voltage setting Bit4                                                    RW    1
+ 3          ALDO3 output voltage setting Bit3                                                    RW    0
+                                                     0.7-3.3V,100mV/step
+ 2          ALDO3 output voltage setting Bit2                                                    RW    1
+ 1          ALDO3 output voltage setting Bit1                                                    RW    1
+ 0          ALDO3 output voltage setting Bit0                                                    RW    1
+
+
+
+
+AXP223 Datasheet Revision 1.1          Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 37
+                                                                                                            AXP223
+                                                              PMIC Optimized For Multi-Core High-Performance System
+
+
+
+10.2.24 REG 30H:VBUS-IPSOUT Power Path Management
+Default Value :60H
+ Bit                                              Description                                          R/W   Default
+                                                                                                             Value
+ 7           The VBUS-IPSOUT path select control signal when VBUS is usable                            RW    0
+             0: whether to enable the path is decided by N_VBUSEN pin
+             1:VBUS-IPSOUT can be enabled，regardless of the N_VBUSEN status
+ 6         VBUS VHOLD voltage-limit control                                                            RW    1
+
+           0: not limit the voltage； 1: limit the voltage
+
+ 5          VHOLD Setting Bit 2                 000: 4.0V； 001: 4.1V； 010: 4.2V                        RW    1
+ 4          VHOLD Setting Bit 1                 011: 4.3V； 100: 4.4V； 101: 4.5V                        RW    0
+ 3          VHOLD Setting Bit 0                 10: 4.6V； 111: 4.7V                                    RW    0
+ 2         DRIVEVBUS as the output state control when output                                           RW    0
+
+           0:low level out put   1:IPS out
+ 1-0       VBUS current-limit setting                                                                  RW    00
+
+           00:900mA ; 01:500mA; 10:100mA; 11:not limit
+
+
+
+
+AXP223 Datasheet Revision 1.1                Copyright © 2013 X-Powers Limited. All Rights Reserved.              PAGE 38
+  AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+10.2.25.        REG 31H: Wakeup control and VOFF Power off Voltage Setting
+Default Value :03H
+
+
+   Bit                                             Description                                         R/W   Default
+                                                                                                             Value
+       7      If PWROK is pulled low in the wake process                                               RW      0
+              0:No       1: Yes
+       6     Soft reboot control, write 1 in this bit then PMU will restart,                           RW       0
+
+
+             and bit is automatically cleared
+       5     software wake control , write 1 in bit then each output will resume, and bit is           RW       0
+
+             automatically cleared
+       4     when enable wakeup function ,if IRQ enable wakeup, if masked in wakeup                    RW       0
+             process
+             0：IRQ enable wakeup,and masked in wakeup process
+             1：IRQ working ,but disable wakeup
+       3     wakeup function enable setting in Sleep mode                                              RW       0
+             0：disable
+             1：enable
+             This bit will be automatically cleared to 0 after writing，so “1 ”should be
+             rewritten whenever enters the Sleep mode.
+       2     VOFF Set Bit2                               000-2.6V； 001-2.7V； 010-2.8V； 011-            RW       0
+       1     VOFF Set Bit1                               2.9V； 100-3.0V； 101-3.1V；                     RW       1
+       0     VOFF Set Bit0                               110-3.2V； 111-3.3V                            RW       1
+
+
+
+
+10.2.26.        REG 32H: Shutdown Setting, Battery Detection and CHGLED Pin Control
+Default Value :43H
+
+
+
+   Bit                                             Description                                         R/W   Default
+                                                                                                             Value
+       7     Shutdown Control                                                               RW                 0
+             Writing “1” to this bit will disable the AXP223 output,expect RTC and charging
+             module
+       6      Battery monitoring function setting bit:                                                 RW       1
+               0: disable； 1: enable
+      5-4 CHGLED pin function setting                    00: high resistance                           RW      00
+                                                         01: 25% 0.5Hz flicker
+                                                         10: 25% 2Hz flicker
+                                                         11: low level output
+       3     CHGLED pin control setting                  0: controlled by register REG 32H[5:4]        RW       0
+                                                         1: controlled by charging
+       2     Output disable timing control               0: disable at the same time                   RW       0
+                                                         1: contrary to the startup timing
+      1-0 PWROK start delay time compare                 00: 8ms； 01: 16ms；                            RW      11
+          last power output                              10: 32ms； 11: 64ms
+
+
+
+
+  AXP223 Datasheet Revision 1.1              Copyright © 2013 X-Powers Limited. All Rights Reserved.           PAGE 39
+                                                                                                          AXP223
+                                                            PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+10.2.27.         REG 33H: Charging control 1
+Default Value :C6H
+
+
+ Bit                                            Description                                          R/W   Default
+                                                                                                           Value
+       7    Charging enable control bit,include Internal and external channel                        RW        1
+            0: disable， 1:enable
+      6-5    Charging target-voltage setting                                                         RW         10
+             00:4.1V； 01:4.22V； 10:4.2V； 11:4.24V
+       4    Charging end-current setting                                                             RW         0
+            0: end when the charge current is lower than 10% of the set value
+            1: end when the charge current is lower than 15% of the set value
+      3-0 Charge current setting                                                                     RW        0110
+          0000:300mA； 0001:450mA； 0010:600mA； 0011:750mA；
+          0100:900mA； 0101:1050mA； 0110:1200mA； 0111:1350mA；
+          1000:1500mA； 1001:1650mA； 1010:1800mA； 1011:1950mA；
+          1100:2100mA；
+
+
+
+
+10.2.28.         REG 34H: Charging control 2
+Default Value :45H
+  Bit                                           Description                                          R/W   Default
+                                                                                                           Value
+  7          Pre-charge timeout setting Bit1        00: 40 min； 01: 50min；                           RW    0
+  6          Pre-charge timeout setting Bit0        10: 60min； 11: 70min                             RW    1
+             If close charg output after charge finsih
+  5                                                                                                  RW    0
+            0：close； 1：open
+
+             CHGLED mode selection
+  4                                                                                                  RW    0
+             0：Type A 1：Type B
+  3          Reserved and unchangeable
+             if charging constant follows charging current when value changed
+  2                                                                                                  RW    1
+            0：Not follow 1：Follow
+  1          Constant-current mode timeout        00: 6Hours； 01: 8Hours；                            RW    0
+             setting Bit1
+  0    Constant-current mode timeout         10: 10Hours； 11: 12Hours                                RW    1
+       setting Bit0
+Note：Type A/B Please refer to "Adaptive Flash Charger" Instruction for details.
+
+
+
+
+AXP223 Datasheet Revision 1.1              Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 40
+  AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+  10.2.29.         REG 35H: Charging control 3
+  Default Value :0EH
+
+     Bit                                       Description                                          R/W       Default
+                                                                                                              Value
+       7-4 Reserved and unchangeable
+       3-0 limit Charging loop current setting                                                      RW          1110
+           0000:300mA； 0001:450mA； 0010:600mA；                                                                0011:750mA；
+           0100:900mA； 0101:1050mA； 0110:1200mA； 0111:1350mA；
+           1000:1500mA； 1001:1650mA； 1010:1800mA； 1011:1950mA；
+           1100:2100mA； 1101:2250mA;                                                                          1110: 2400mA; 1111: 25
+
+
+
+
+10.2.30.        REG 36H:PEK Key Parameters Setting
+Default Value :59H
+
+ Bit                                        Description                                            R/W    Default
+                                                                                                          Value
+ 7          Startup time setting Bit1             00: 128mS； 01: 1S；                               RW     0
+ 6          Startup time setting Bit0             10: 2S； 11: 3S.                                  RW     1
+ 5          Long-press time setting Bit1          00: 1S； 01: 1.5S；                                RW     0
+ 4          Long-press time setting Bit0          10: 2S； 11: 2.5S.                                RW     1
+            Automatic shutdown setting when the key press-time
+ 3                                                                                                 RW     1
+            exceeds the shutdown time
+            0: disable； 1: enable
+            Automatic restart after automatic shutdown when the key
+ 2                                                                                                 RW     0
+            press-time exceeds the shutdown time
+            0: disable； 1: enable
+
+ 1          Shutdown time setting Bit1               00: 4S； 01: 6S；                               RW     0
+ 0          Shutdown time setting Bit0               10: 8S； 11: 10S                               RW     1
+
+
+
+
+  AXP223 Datasheet Revision 1.1          Copyright © 2013 X-Powers Limited. All Rights Reserved.                PAGE 41
+                                                                                                       AXP223
+                                                         PMIC Optimized For Multi-Core High-Performance System
+
+
+
+10.2.31.       REG 37H:DCDC Working Frequency Setting
+Default Value :08H
+
+
+   Bit                                       Description                                          R/W    Default
+                                                                                                         Value
+   7           DCDC and PWM Charger Spread Spectrum function setting                                     0
+               0: disable 1:enable
+   6           DCDC and PWM Charger Spread Spectrum Frequency setting                                    0
+               0: 50KHZ 1:100KHZ
+   5           Reserved and unchangeable                                                                 0
+   4           DCDC 2&2 Poly-Phase function setting                                                      0
+               0:disable 1:enable
+   3           DCDC enable/disable frequency setting                                              RW     1
+               Bit 3
+   2           DCDC enable/disable frequency setting Each level changes by 5%，Default             RW     0
+               Bit 2
+   1           DCDC enable/disable frequency setting                                              RW     0
+               2 1
+                                                     Value1.3MHz
+               Bit
+   0           DCDC enable/disable frequency setting                                              RW     0
+               Bit 0
+
+
+
+
+10.2.32.       REG 38H:VLTF-charge Battery Charge Under-temperature Threshold Setting
+Default Value:A5H
+
+
+
+
+   Bit                                       Description                                          R/W   Default
+                                                                                                        Value
+   7-0        Battery Under-temperature threshold M*10H，when M=A5H, corresponding                 RW    A5H
+                                                  voltage is 2.112V ； corresponding
+              setting when the battery is
+                                                  voltage ranges from 0V~3.264V
+              charging，M
+
+  VLTF-charge = M *10H * 0.0008V
+
+
+
+
+  10.2.33.        REG 39H:VHTF-charge Battery Charge Over-Temperature Threshold Setting
+  Default Value :1FH
+   Bit                                       Description                                          R/W   Default
+                                                                                                        Value
+              The battery Over-temperature          N*10H ， when N=1FH ， the corresponding
+   7-0                                                                                     RW           1FH
+                                                    voltage is 0.397V；
+              threshold setting when the battery is
+                                                    corresponding voltage ranges from
+              charging，N                            0V~3.264V
+  VHTF-charge = N *10H * 0.0008V
+
+
+ AXP223 Datasheet Revision 1.1          Copyright © 2013 X-Powers Limited. All Rights Reserved.               PAGE 42
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.34.         REG 3CH:VLTF-discharge Battery Discharging Under-Temperature
+Threshold Setting
+Default Value :FCH
+ Bit                                        Description                                         R/W   Default
+                                                                                                      Value
+            The battery Over-temperature             M*10H， when M=FC, corresponding
+ 7-0                                                                                            RW    FCH
+                                                     voltage is 3.226V ； corresponding
+            threshold setting when the battery
+                                                     voltage ranges from 0V~3.264V
+            is discharging，M
+
+VLTF-discharge = M *10H* 0.0008V
+
+
+10.2.35.         REG 3DH:VHTF-discharge Battery Discharging Over-Temperature
+Threshold Setting
+Default Value :16H
+
+ Bit                                        Description                                         R/W   Default
+                                                                                                      Value
+            The battery Over-temperature             N*10H，when N=16H，corresponding
+ 7-0                                                                                            RW    16H
+                                                     voltage is 0.282V ； corresponding
+            threshold setting when the battery
+                                                     voltage ranges from 0V~3.264V
+            is discharging，，N
+
+VLTF-discharge = N *10H* 0.0008V
+
+
+
+
+10.2.36.         REG 80H:DCDC Working Mode Selection
+Default Value :80H
+
+
+ Bit                                        Description                                         R/W   Default
+                                                                                                      Value
+ 7-5        Reserved and unchangeable
+
+ 4          DCDC4 work mode control                                                             RW    0
+
+ 3          DCDC3work mode control                                                              RW    0
+
+ 2          DCDC2 work mode control                     0:PFM/PWM automatic switching           RW    0
+                                                        1: fixed PWM
+ 1          DCDC1 work mode control                                                             RW    0
+
+ 0          DCDC0 work mode control                                                             RW    0
+
+
+
+
+AXP223 Datasheet Revision 1.1         Copyright © 2013 X-Powers Limited. All Rights Reserved.               PAGE 43
+                                                                                                        AXP223
+                                                         PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+  10.2.37.        REG 82H:ADC Enable
+  Default Value :E0H
+
+
+
+
+ Bit                                      Description                                             R/W    Default
+                                                                                                         Value
+ 7         Battery voltage ADC enable            0: disable， 1: enable                            RW     1
+ 6         Battery current ADC enable                                                             RW     1
+ 5         Internal temperature ADC enable                                                        RW     1
+ 4-1       Reserved and unchangeable
+ 0         TS pin ADC function enable            0: disable， 1: enable                            RW     0
+
+
+
+
+10.2.38.       REG 84H:ADC Sample Rate Setting and TS Pin Control
+Default Value :32H
+
+ Bit                                      Description                                             R/W    Default
+                                                                                                         Value
+ 7         ADC sample rate setting Bit 1             10×2n                                        RW     0
+ 6         ADC sample rate setting Bit 0             sample rate is 100， 200， 400， 800Hz          RW     0
+           TS pin output current setting:
+ 5-4                                                                                              RW     11
+           00:20uA； 01:40uA； 10:60uA； 11:80uA
+ 3         Reserved and unchangeable
+           TS pin function selection
+ 2                                                                                                RW     0
+           0: battery temperature monitoring function，1: external independent ADC
+                                                     00: disable                                  RW     1
+           TS pin current output method setting      01: current output when charging
+ 1-0                                                 10: input when the ADC is sampling，          RW     0
+                                                     reducing the power consumption
+                                                     11: always enable
+
+
+
+
+ AXP223 Datasheet Revision 1.1          Copyright © 2013 X-Powers Limited. All Rights Reserved.               PAGE 44
+    AXP223
+    PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.39.          REG 85H:TS ADC Sample Rate Setting
+Default Value :00H
+    Bit                                        Description                                            R/W   Default
+                                                                                                            Value
+
+    7        TS ADC sample rate setting 1              10×2n                                          RW    0
+    6        TS ADC sample rate setting 0              sample rate is 100， 200， 400， 800Hz            RW    0
+    5-0      Reserved and unchangeable
+
+
+
+
+10.2.40.          REG 8AH: Timer Control
+Default Value :00H
+    Bit                                        Description                                            R/W   Default
+                                                                                                            Value
+              The timer is timeout
+    7                                                                                                 RW    0
+              Write “1” to clear the status.
+              Set the time，unit: minute
+    6-0       Write full 0 to shutdown the timer.                                                     RW    0000000
+
+
+
+
+10.2.41.          REG 8CH:PWREN Control Setting 1
+Default Value :00H
+
+Bit                                            Description                                            R/W   Default
+                                                                                                            Value
+7            DCDC1 Whether control by PWREN                                                           RW    0
+
+6            DCDC2 Whether control by PWREN                                                           RW    0
+
+5            DCDC3 Whether control by PWREN                                                           RW    0
+
+4            DCDC4 Whether control by PWREN                                                           RW    0
+
+3            DCDC5 Whether control by PWREN                                                           RW    0
+                                                         0:NO       1:Yes
+2            ALDO1 Whether control by PWREN                                                           RW    0
+
+1            ALDO2 Whether control by PWREN                                                           RW    0
+
+0            ALDO3 Whether control by PWREN                                                           RW    0
+
+
+
+
+    AXP223 Datasheet Revision 1.1           Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 45
+                                                                                                    AXP223
+                                                      PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+   10.2.42.         REG 8DH:PWREN Control Setting 2
+   Default Value :00H
+
+
+ Bit                                       Description                                         R/W    Default
+                                                                                                      Value
+ 7            DLOD1 Whether control by PWREN                                                   RW     0
+
+ 6            DLOD2 Whether control by PWREN                                                   RW     0
+
+ 5            DLOD3 Whether control by PWREN                                                   RW     0
+
+ 4            DLOD4 Whether control by PWREN                                                   RW     0
+
+ 3            ELOD1 Whether control by PWREN                                                   RW     0
+                                                      0:NO      1:Yes
+ 2            ELDO2 Whether control by PWREN                                                   RW     0
+
+ 1            ELDO3 Whether control by PWREN                                                   RW     0
+
+ 0            DC5LDO Whether control by PWREN                                                  RW     0
+
+
+
+
+AXP223 Datasheet Revision 1.1        Copyright © 2013 X-Powers Limited. All Rights Reserved.              PAGE 46
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+  10.2.43.          REG 8FH: Function Setting, Over-temperature Shutdown, etc.
+  Default Value :01H
+
+ Bit                                             Description                                        R/W   Default
+                                                                                                          Value
+ 7            IRQ PIN Trigger boot or wake-up settings 0:disable 1:enable                           RW    0
+
+ 6            ACIN/VBUS In-shot Function Setting                                                    RW    0
+              0:Automatic detection 1:control by REG8F_[5]
+ 5            ACIN/VBUS set by In-short                                                             RW    0
+              0:on Not In-short status 1: on In-short status
+ 4            N_VBUSEN PIN Function Control                                                         RW    0
+              0:output PIN,be DRIVEBUS function( output to drive external OTG boost
+              module)
+              1:input PIN,be N_VBUSEN function(input control VBUS path)
+ 3          Reset IC when press Longtime key 16seconds                                              RW    0
+
+
+            0:No Reset          1:Reset
+ 2            AXP223 internal over-temperature shutdown setting                                     RW    0
+              0: not shutdown； 1: shutdown
+ 1-0        Reserved and unchangeable                                                               RW    01
+
+
+
+
+AXP223 Datasheet Revision 1.1             Copyright © 2013 X-Powers Limited. All Rights Reserved.              PAGE 47
+                                                                                                        AXP223
+                                                          PMIC Optimized For Multi-Core High-Performance System
+
+
+   10.2.44.         REG 90H:GPIO0 Function setting
+   Default Value :07H
+
+  Bit                                            Description                                       R/W       Default
+                                                                                                             Value
+  7            GPIO0 be input function ,rising edge IRQ or Wakeup function                         RW        0
+               0：disable 1：enable
+  6            GPIO0 be input function ,falling edge IRQ or Wakeup function                        RW        0
+               0：disable 1：enable
+  5-3          Reserved and unchangeable
+  2          GPIO0 pin function setting Bit 2            000: output low                           RW        1
+                                                         001: output high
+  1          GPIO0 pin function setting Bit 1            010: general input function               RW        1
+                                                         011: enalbe low noise LDO
+  0          GPIO0 pin function setting Bit 0            100: disalbe low noise LDO                RW        1
+                                                         101-111:floating
+
+
+
+
+10.2.45.         REG 91H:GPIO0 be LDO Mode and Output High Level Setting
+Default Value :1FH
+ Bit                                            Description                                        R/W   Default
+                                                                                                         Value
+ 7-5         Reserved and unchangeable
+ 4           GPIO0 LDO output voltage setting Bit4                                                 RW    1
+ 3           GPIO0 LDO output voltage setting Bit3                                                 RW    1
+ 2           GPIO0 LDO output voltage setting Bit2       0.7-3.3V,100mV/step                       RW    1
+ 1           GPIO0 LDO output voltage setting Bit1                                                 RW    1
+ 0           GPIO0 LDO output voltage setting Bit0                                                 RW    1
+
+
+
+
+AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.                 PAGE 48
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.46.         REG 92H:GPIO1 Function Setting
+Default Value :07H
+
+  Bit                                            Description                                       R/W   Default
+                                                                                                         Value
+  7           GPIO0 be input function ,rising edge IRQ or Wakeup function                          RW    0
+              0：disable 1：enable
+  6           GPIO0 be input function ,falling edge IRQ or Wakeup function                         RW    0
+              0：disable 1：enable
+  5-3         Reserved and unchangeable
+  2          GPIO0 pin function setting Bit 2              000: output low                         RW    1
+                                                           001: output high
+  1          GPIO0 pin function setting Bit 1              010: general input function             RW    1
+                                                           011: enable low noise LDO
+  0          GPIO0 pin function setting Bit 0              100: disable low noise LDO              RW    1
+                                                           101-111:floating
+
+
+
+
+10.2.47.         REG 93H:GPIO1 be LDO Mode and Output High Level Setting
+Default Value:1FH
+
+
+
+
+      Bit                                         Description                                      R/W   Default
+                                                                                                         Value
+      7-5       output voltage setting
+      4        GPIO1 LDO output voltage setting Bit4                                               RW    1
+      3        GPIO1 LDO output voltage setting Bit3                                               RW    1
+                                                                    0.7-3.3V,100mV/step
+      2        GPIO1 LDO output voltage setting Bit2                                               RW    1
+      1        GPIO1 LDO output voltage setting Bit1                                               RW    1
+      0        GPIO1 LDO output voltage setting Bit0                                               RW    1
+
+
+
+  10.2.48.          REG 94H:GPIO[1:0] In put Signal Status Monitoring
+  Default Value :00H
+
+      Bit                                         Description                                      R/W   Default
+                                                                                                         Value
+      7-2
+      1        GPIO1 input status                          0: input low level                      R     0
+                                                           1: input high level
+      0        GPIO0 input status                                                                  R     0
+
+
+
+
+AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 49
+                                                                                                           AXP223
+                                                            PMIC Optimized For Multi-Core High-Performance System
+
+
+   10.2.49.         REG 97H:GPIO[1:0] Pull-down setting for input
+   Default Value :00H
+
+      Bit                                         Description                                         R/W       Default
+                                                                                                                Value
+      7-2      Reserved and unchangeable
+      1        GPIO1 Pull-down resistor control           0:disable 1:enable                          RW        0
+      0        GPIO0 Pull-down resistor control                                                       RW        0
+
+
+
+   10.2.50.         REG 40H:IRQ Enable 1
+   Default Value :D8H
+
+      Bit                                         Description                                        R/W        Default
+                                                                                                                Value
+      7         ACIN over-voltage, IRQ enable                                                        RW         1
+      6         ACIN connected, IRQ enable                                                           RW         1
+      5         ACIN removed, IRQ enable                                                             RW         0
+      4         VBUS over-voltage, IRQ enable                                                        RW         1
+      3         VBUS connected, IRQ enable                                                           RW         1
+      2         VBUS removed, IRQ enable                                                             RW         0
+      1         VBUS is available, but lower than VHOLD IRQ enable                                   RW         0
+      0         Reserved and unchangeable                                                            RW         0
+
+
+
+
+   10.2.51.         REG 41H:IRQ Enable 2
+   Default Value :FFH
+  Bit                                           Description                                          R/W    Default
+                                                                                                            Value
+  7          Battery connected, IRQ enable                                                           RW     1
+  6          Battery removed, IRQ enable                                                             RW     1
+  5          Battery activate mode, IRQ enable                                                       RW     1
+  4          Exit battery activate mode, IRQ enable                                                  RW     1
+  3          Be charging, IRQ enable                                                                 RW     1
+  2          Charge finished, IRQ enable                                                             RW     1
+  1          Battery over-temperature, IRQ enable                                                    RW     1
+  0          Battery low-temperature, IRQ enable                                                     RW     1
+
+
+
+10.2.52.         REG 42H:IRQ Enable 3
+Default Value :03H
+
+  Bit                                           Description                                          R/W    Default
+                                                                                                            Value
+  7          AXP223 internal over-temperature, IRQ enable                                            RW     0
+  6-2        Reserved and unchangeable
+  1          PEK short press, IRQ enable                                                             RW     1
+  0          PEK long press, IRQ enable                                                              RW     1
+
+
+
+
+AXP223 Datasheet Revision 1.1              Copyright © 2013 X-Powers Limited. All Rights Reserved.              PAGE 50
+AXP223
+PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.53.         REG 43H:IRQ Enable 4
+Default Value :03H
+
+ Bit                                           Description                                         R/W    Default
+                                                                                                          Value
+ 7-2        Reserved and unchangeable
+ 1          Battery level reaches the alarm threshold 1 IRQ enable（tips）                           RW     1
+ 0          Battery level reaches the alarm threshold 2 IRQ enable（shut down）                      RW     1
+
+
+
+10.2.54.         REG 44H:IRQ Enable 5
+Default Value :00H
+
+ Bit                                           Description                                         R/W    Default
+                                                                                                          Value
+ 7          Timer timeout IRQ enable                                                               RW     0
+ 6          PEK rising edge, IRQ enable                                                            RW     0
+ 5          PEK falling edge, IRQ enable                                                           RW     0
+ 4-2        Reserved and unchangeable
+ 1          GPIO1 input edge trigger, IRQ enable                                                   RW     0
+ 0          GPIO0 input edge trigger, IRQ enable                                                   RW     0
+
+
+
+
+10.2.55.         REG 48H:IRQ Status 1
+
+ Bit                                           Description                                         R/W    Default
+                                                                                                          Value
+ 7          ACIN over-voltage IRQ status                                                           RW     0
+ 6          ACIN connected IRQ status                                                              RW     0
+ 5          ACIN removed IRQ status                                                                RW     0
+ 4          VBUS over-voltage IRQ status                                                           RW     0
+ 3          VBUS connected IRQ status                                                              RW     0
+ 2          VBUS removed IRQ status                                                                RW     0
+ 1          VBUS is available, but lower than VHOLDIRQ status                                      RW     0
+ 0          Reserved and unchangeable                                                              RW     0
+
+
+
+  10.2.56.          REG 49H:IRQ Status 2
+
+     Bit                                          Description                                       R/W       Default
+                                                                                                              Value
+     7         Battery connected IRQ status                                                         RW        0
+     6         Battery removed IRQ status                                                           RW        0
+     5         Battery activate mode IRQ status                                                     RW        0
+     4         Exit battery activate mode IRQ status                                                RW        0
+     3         Be charging IRQ status                                                               RW        0
+     2         Charge finished IRQ status                                                           RW        0
+     1         Battery over-temperature IRQ status                                                  RW        0
+     0         Battery low-temperatureIRQ status                                                    RW        0
+
+
+
+
+AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 51
+                                                                                                           AXP223
+                                                            PMIC Optimized For Multi-Core High-Performance System
+
+
+    10.2.57.         REG 4AH:IRQ Status3
+
+       Bit                                        Description                                         R/W       Default
+                                                                                                                Value
+
+       7         AXP223 internal over-temperature IRQ status                                          RW        0
+       6-2       Reserved and unchangeable
+       1         PEK short press IRQ status                                                           RW        0
+       0         PEK long press, IRQ status                                                           RW        0
+
+
+
+    10.2.58.         REG 4BH:IRQ Status 4
+
+       Bit                                        Description                                         R/W           Default
+                                                                                                                    Value
+       7-2       Reserved and unchangeable
+       1         Battery level reaches the alarm threshold IRQ 1 status                               RW            0
+       0         Battery level reaches the alarm threshold IRQ 2 status                               RW            0
+
+
+
+    10.2.59.         REG 4CH:IRQ Status 5
+
+       Bit                                        Description                                         R/W       Default
+                                                                                                                Value
+     7       Timer timeout IRQ status                                                                 RW        0
+     6       PEK rising edge IRQ status                                                               RW        0
+     5       PEK falling edge IRQ status                                                              RW        0
+     4-2     Reserved and unchangeable
+     1       GPIO1 input edge trigger IRQ status                                                      RW        0
+     0       GPIO0 input edge trigger IRQ status                                                      RW        0
+    Note: Writing 1 to all IRQ status register bits will clear corresponding status.
+
+
+
+
+10.2.60.       REG B8H: Fuel Gauge Control
+Default Value C0H
+
+
+   Bit                                          Description                                          R/W    Default
+                                                                                                            Value
+   7          Fuel gauge enable                                 0:disable               1:enable     RW     1
+   6          Coulomb Counter enable                            0:disable               1:enable     RW     1
+   5          Total capacity of battery calibration function enable                                  RW     0
+               0:disable   1:enable
+   4          Total capacity of battery calibration function status                                  RW     0
+              0:calibration 1: No calibration
+   3-0        Reserved and unchangeable                                                              RW     0
+
+
+
+
+ AXP223 Datasheet Revision 1.1             Copyright © 2013 X-Powers Limited. All Rights Reserved.                  PAGE 52
+  AXP223
+  PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.61.        REG B9H: Indicate Battery level
+
+ Default Value 64H
+  Bit                                            Description                                         R/W   Default
+                                                                                                           Value
+             battery is calculated correctly
+  7                                                                                                  R     0
+            0：No 1：Yes
+  6-0       Indicate Battery level                                    0%~100%                        R     64
+
+
+
+ 10.2.62.       REG E0H: Battery capacity setting 1
+ Default Value 00H
+
+
+
+  Bit                                            Description                                         R/W   Default
+                                                                                                           Value
+            battery capacity is configured
+  7                                                                                                  RW    0
+           0：No 1：Yes
+  6-0       battery capacity setting bit[14:8]                        0%~100%                        RW    0
+
+
+
+ Note : battery capacity = Value * 1.456mAh
+
+
+
+
+  AXP223 Datasheet Revision 1.1            Copyright © 2013 X-Powers Limited. All Rights Reserved.              PAGE 53
+                                                                                                                AXP223
+                                                                 PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+10.2.63.        REG E1H: Battery capacity setting 2
+Default Value : 00H
+  Bit                                             Description                                             R/W    Default
+                                                                                                                 Value
+  7-0       battery capacity setting bit[7:0]                                                             RW     0
+
+
+
+
+10.2.64. REG E6H: Low battery power alarm
+threshold settings
+
+ Bit                                              Description                                             R/W   Default
+                                                                                                                Value
+ 7-4        Low battery power alarm threshold settings 1                                                  RW    1010
+            0000-1111 : 5%-20%
+ 3-0        Low battery power alarm threshold settings 2                                                  RW    0000
+            0000-1111 : 5%-15%
+Default Value:A0H
+
+
+
+
+10.2.65. REG E8H: Interval update time for Fuel
+Gauge percentage Setting
+Default Value:00H
+
+
+
+  Bit                                             Description                                             R/W    Default
+                                                                                                                 Value
+  7-3       Reserved and unchangeable                                                                     RW
+
+  2         000-30s; 001-60s; 010-120s                                                                    RW     0
+  1         011-164s; 100-0s; 101-5s                                                                      RW     0
+            110-10s; 111-20s
+  0                                                                                                       RW     0
+
+
+
+
+  AXP223 Datasheet Revision 1.1                 Copyright © 2013 X-Powers Limited. All Rights Reserved.                PAGE 54
+ AXP223
+ PMIC Optimized For Multi-Core High-Performance System
+
+
+10.2.66. REG E9H: Fuel Gauge calibration interval
+setting
+
+Default Value：00H
+
+ Bit                                       Description                                           R/W   Default
+                                                                                                       Value
+ 7         00-60s； 01-120s；                                                                      RW    0
+ 6         10-15s； 11-30s                                                                        RW    0
+ 5:0       Reserved and unchangeable
+
+
+
+
+10.2.67. REG ECH: Coulomb counter percentage
+of electricity calibration points setting
+
+Default Value：00H
+
+ Bit                                       Description                                           R/W   Default
+                                                                                                       Value
+ 7:3       Reserved and unchangeable
+ 2         When OCV power percentage is less than or equal following settings                    RW    0
+           Begin calibration fuel gauge
+ 1         000-REG_E6_[3:0] +5； 001-REG_E6_[3:0] +6；                                             RW    0
+           010-REG_E6_[3:0] +7； 011-REG_E6_[3:0] +8；
+ 0         100-REG_E6_[3:0] +1； 101-REG_E6_[3:0] +2；                                             RW    0
+           110-REG_E6_[3:0] +3； 111-REG_E6_[3:0] +4；
+
+
+
+
+ AXP223 Datasheet Revision 1.1         Copyright © 2013 X-Powers Limited. All Rights Reserved.             PAGE 55
+                                                                                          AXP223
+                                                 PMIC Optimized For Multi-Core High-Performance System
+
+
+
+
+  Package
+
+
+
+
+AXP223 Datasheet Revision 1.1   Copyright © 2013 X-Powers Limited. All Rights Reserved.        PAGE 56
+

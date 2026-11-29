@@ -1,0 +1,177 @@
+                                               NCR18650B Standard data
+                                                            March, 2012
+
+
+
+
+                                                  Lithium-Ion Battery Business Unit
+Free Datasheet http://www.datasheetlist.com/
+                                                 High Capacity type
+
+                                                               TIVE                                                                    Cell Type NCR18650B
+                                                             A
+                                                           NT                                                                                         Specification
+                                                      TE                                                           Rated Capacity                     s
+                                                                                                                                               *at 20deg.C                     Min.3200mAh
+                                                                                                                                                                               Min.3250mAh
+                                                                                                                   Nominal Capacity
+                                                                                                                                               *at 25deg.C                     Typ.3350mAh
+                                                                                                                   Nominal Voltage                                                  3.6V
+                                                                                                                                                                             Constant Current
+                                                                                                                   Charging Method
+                                                                                                                                                                             -Constant Voltage
+                                                                                                                   Charging Voltage                                                 4.2V
+                                                                                                                   Charging Current                                             Std.1625mA
+                                                                                                                   Charging Time                                                   4.0hrs.
+                                                                                                                                                              Charge              10～+45℃
+                                                                                                                   Ambient Temperature                       Discharge          -20～+60℃
+                                                                                                                                                              Storage           -20～+50℃
+                                                                                                                   Weight (Max.)                                                    47.5g
+                                                                                                                                                                                 18.25mm *without tube
+                                                                                                                                                                (D)
+                                                                                                                                                                                 18.50mm *with tube
+                                                       Dimensions(Typ.) H                   64.93mm                Dimensions (Max.)*
+                                                                                                                                                                                 65.10mm *without tube
+                                                              of        D                   18.2mm                                                              (H)
+                                                          Bare Cell                                                                                                              65.30mm *with tube
+                                                                        d                    7.9 mm
+                                                                                            Volumetric Energy Density                                                             676Wh/l
+                                                          Discharged State after Assembling Gravimetric Energy Density                                                           243Wh/kg
+                                                                                                                                                                            *Maximum size without tube
+
+                                               The data in this document is for descriptive purposes only and is not intended to make or imply any guarantee or warranty.
+Free Datasheet http://www.datasheetlist.com/
+                                                                  VE
+                                                            TAT
+                                                                 I   Discharge Rate Characteristics for NCR18650B
+                                                           N 5.0
+                                                      TE
+                                                                                  CHARGE CONDITION     : CVCC 4.2V MAX.0.3It ( 975mA) , 65mA cut-off at 25deg.C
+                                                                                  DISCHARGE CONDITION : CC, VARIOUS CURRENT , 2.5V cut-off at 25deg.C
+
+                                                                        4.5
+                                                          VOLTAGE [V]
+
+
+
+
+                                                                        4.0                                   2.0It(6500mA)                 1.0It(3250mA)                   0.2It(650mA)
+
+
+                                                                        3.5
+
+
+
+                                                                        3.0
+
+
+
+                                                                        2.5
+                                                                              0            500            1000               1500                2000               2500            3000   3500
+                                                                                                          DISCHARGE CAPACITY [mAh]
+
+
+
+                                               The data in this document is for descriptive purposes only and is not intended to make or imply any guarantee or warranty.
+Free Datasheet http://www.datasheetlist.com/
+                                                                                E
+                                                                       A TIV
+                                                                      Discharge Temperature Characteristics for NCR18650B
+                                                        N             T
+                                                      TE 5.0
+                                                                                CHARGE CONDITION     : CVCC 4.2V MAX.0.3It ( 975mA) , 65mA cut-off at 25deg.C
+                                                                                DISCHARGE CONDITION : CC, 1.0It( 3250mA) , 2.5V cut-off at VARIOUS TEMPERATURE
+
+                                                                      4.5
+                                                        VOLTAGE [V]
+
+
+
+
+                                                                      4.0
+                                                                                                                25℃
+                                                                                                                                                         45℃
+                                                                                                                                                                               60℃
+                                                                      3.5
+
+                                                                                           -10℃
+                                                                                                               0℃
+                                                                      3.0                                                        10℃
+
+
+                                                                      2.5
+                                                                            0           500             1000               1500                2000               2500      3000     3500
+                                                                                                        DISCHARGE CAPACITY [mAh]
+
+
+                                               The data in this document is for descriptive purposes only and is not intended to make or imply any guarantee or warranty.
+Free Datasheet http://www.datasheetlist.com/
+                                                                IVE
+                                                             TAT                     Charge Characteristics for NCR18650B
+                                                           N
+                                                      TE                 5.0                                                                                                        5000
+                                                                                   CHARGE CONDITION: CVCC 4.2V Max.0.3It ( 975mA), 65mA-cut-off at
+                                                                                   25d C
+
+
+                                                                         4.5                                                                                                        4000
+
+
+
+
+                                                                                                                                                                                           CAPACITY [mAh]
+                                                                                                                                                                                           CURRENT [mA]
+                                                           VOLTAGE [V]
+
+
+
+
+                                                                         4.0                                                                                                        3000
+                                                                                        VOLTAGE
+                                                                                                                                            CAPACITY
+                                                                         3.5                                                                                                        2000
+
+
+
+                                                                         3.0                                                                                                        1000
+                                                                                                                                                                  CURRENT
+
+                                                                         2.5                                                                                                        0
+                                                                               0                 1                      2                       3                           4   5
+                                                                                                                            TIME [hour]
+
+                                               The data in this document is for descriptive purposes only and is not intended to make or imply any guarantee or warranty.
+Free Datasheet http://www.datasheetlist.com/
+                                                                         IVE
+                                                                      TAT
+                                                                    N                Cycle Characteristics for NCR18650B
+                                                          TE
+                                                                    4000
+
+                                                                    3500
+
+                                                                    3000
+                                                   CAPACITY (mAh)
+
+
+
+
+                                                                    2500
+
+                                                                    2000
+
+                                                                    1500
+
+                                                                    1000
+                                                                               CHARGE CONDITION    : CVCC 4.2V Max.0.3It( 975mA), 65mA cut-off
+                                                                     500       DISCHARGE CONDITION : CC, 1.0It( 3250mA), 2.5V cut-off at 25deg.C
+                                                                               CHARGE / DISCHARGE REST TIME : 20min.
+
+                                                                       0
+                                                                           0                                   100                                           200            300
+                                                                                                                           CYCLE NUMBER
+
+                                               The data in this document is for descriptive purposes only and is not intended to make or imply any guarantee or warranty.
+Free Datasheet http://www.datasheetlist.com/
+Free Datasheet http://www.datasheetlist.com/
+

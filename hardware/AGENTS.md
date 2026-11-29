@@ -45,3 +45,8 @@ RULE notes.evidence : a fact in a note names the file it comes from
 EX+  GPIO8 is the panel reset (`clockworkpi-uconsole-cm5-overlay.dts`).
 EX-  GPIO8 is probably the panel reset.
 RULE notes.open : what is not known yet stays under `## Open questions`
+
+## README
+
+RULE readme.index : README.md lists every note with its state
+THEN add a new note and its index entry together
