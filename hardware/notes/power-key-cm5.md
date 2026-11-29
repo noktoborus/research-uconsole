@@ -90,38 +90,46 @@ From the AXP228 datasheet ([axp228-v1.1.txt](../docs/x-powers/text/axp228-v1.1.t
 - After the crash at 3 %: "The hardware is not totally shut down
   though. I need to remove the batteries" ([t23476.md](../sources/forum/t23476.md),
   post 12).
-- Owners wait for the cells to run out, or add a switch on J6, or "remove
-  R120 and bridge CM5 test pins" (the same file, posts 26-30). Which
-  board has that R120 is not said.
+- Owners wait for the cells to run out, add a switch on J6, or point
+  to the R120 mod (the same topic, posts 26–30).
 
-## Hypothesis
+## The R120 fix
 
-Taken as the working one (the user, 2026-11-16): the AXP22x turns off
-its 3.3 V rail, SYS_3V3 from DCDC1, but the Raspberry Pi (the CM5) keeps
-its power. Not measured.
+The [forum thread](../sources/forum/t22729.md) has the wiring and reports
+from three working setups. The author used a CM5 Lite 16 GB with the
+HackerGadgets adapter. Post 36 confirms the fix with the HackerGadgets
+21700 board. The stock case key still acts through the AXP228 PEK.
 
-The AXP228 turns off its outputs: the panel goes dark, and the LED
-goes dim. The CM5 stays powered by another path from the cells.
-Candidates:
+- R120 is a 0 Ω link on the ClockworkPi v3.14 rev 5 mainboard. It joins
+  `SYS_3V3` to `BANK0_VREF`, the reference line that reaches
+  `GPIO_VREF` at the CM5. Remove R120 to break that path.
+  [Mainboard schematic](https://github.com/clockworkpi/uConsole/blob/master/clockwork_Mainboard_V3.14_V5_Schematic.pdf)
+- Feed `GPIO_VREF` from the module's own `CM5_3V3`. The author made the
+  link on the adapter. The same link can be made on the CM5 between
+  `TP33` (`CM5_3V3`) and `TP77` (`GPIO_VREF`). Post 19 names the
+  pads. The first post calls the line `GND_VREF`; use the later pad
+  names. A link on the CM5 fixes its GPIO reference at 3.3 V. Keep that
+  module away from carriers that drive `GPIO_VREF` at 1.8 V.
+  [Posts 19 and 26–29](https://forum.clockworkpi.com/t/finally-hard-reset-button-fix/22729/19)
+- The author reports about 1.7 V on the reference path after the AXP228
+  turns off `SYS_3V3`. With R120 in place, that path can hold the
+  TPS61178 enable input above its 0.4 V low threshold. U102 can then
+  keep `SYS_5V` on. Removing R120 isolates the enable line. The exact
+  source of the residual voltage inside the CM5 is the author's
+  hypothesis. [Posts 5–6](https://forum.clockworkpi.com/t/finally-hard-reset-button-fix/22729/5)
+- A test with the CM5 link alone left the backlight, power LED and NVMe
+  indicator on. The author confirmed R120 must also come off. The final
+  report used both changes. [Posts 34–36](https://forum.clockworkpi.com/t/finally-hard-reset-button-fix/22729/34)
 
-1. U102 passes the battery voltage to `SYS_5V` while EN is low, if it
-   has no load disconnect.
-2. The HackerGadgets adapter or battery board feeds the CM5 from the
-   cells.
+R14 is on the HackerGadgets battery board. Removing it and adding a
+switch at J6 is a separate way to disconnect the cells.
 
-The dim LED is then SYS_3V3 fed back: by the pins of the live CM5, or
-from IPSOUT. Not proven.
+## Still to check on this device
 
-A start again of the AXP228 (REG 36H bit 2, or a charger) would
-rather give a reboot than a dim LED. It is not excluded yet.
-
-If so, every power off by the AXP22x alone leaves the CM5 on: the long
-press past OFFLEVEL, a cut by a low battery, and the hardware power off
-of the key (10 s in the kernel series of the image, patch 0016 of
-clockwork-uconsole-linux, `x-powers,pek-power-off-ms`). The other way
-round, a halt of the CM5 (partition 63 of `PM_RSTS`, the power off of
-`drivers/watchdog/bcm2835_wdt.c` of the kernel) stops the CM5 only, and
-the AXP22x keeps the board on.
+The forum reports explain a path that could account for the dim LED.
+The voltage on `SYS_3V3` and `SYS_5V` after a long press has yet to be
+measured on this device. A start again of the AXP228 (REG 36H bit 2, or
+a charger) could also affect the result.
 
 REG 36H read on 2026-10-24, on a CM4 with the kernel 7.1.4 of Rex:
 `5b`: power on 1 s, long press 1.5 s, the hardware power off on, no
@@ -132,8 +140,7 @@ start again after it, OFFLEVEL 10 s
 
 - A push lock switch on J6, R14 removed: the way of HackerGadgets. It
   takes the cells off.
-- The mod with R120 and the test pins of the CM5: no details in the
-  sources. Not advised before the photo of post 28 is read.
+- The [R120 fix](#the-r120-fix) restores forced power off in the forum tests.
 - `poweroff`, with the long press kept for a hang. Whether `poweroff`
   turns the console fully off with this board is not known.
   `POWER_OFF_ON_HALT=1` in the EEPROM of the CM5 is given on the forum
@@ -156,5 +163,4 @@ start again after it, OFFLEVEL 10 s
   the long press?
 - Has the TPS61178 a load disconnect? Its datasheet is not in `docs/`.
 - Is the green LED D102, or a LED of a HackerGadgets board?
-- Which R120 and which test pins the mod of post 27 means.
 - Does `poweroff` turn the console fully off with this board?

@@ -51,3 +51,4 @@ The original URL is `https://forum.clockworkpi.com/uploads/short-url/<name>`.
 | [t21039.md](t21039.md) | a hardware reset switch; the J6 and R14 mod quoted (2026-11-01) |
 | [t21553.md](t21553.md) | a power switch MSK12C02 for the HackerGadgets battery board (2026-11-01) |
 | [t21645.md](t21645.md) | a reset button on J6: Crouzet 83170.4, toggle, push button (2026-11-01) |
+| [t22729.md](t22729.md) | R120 and GPIO_VREF fix for forced power off on the CM5; all 36 posts, taken on 2026-11-29 |

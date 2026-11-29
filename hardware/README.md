@@ -49,7 +49,7 @@ three minutes after the battery readings stopped.
 | The speakers hiss at a low charge | hypothesis: ALDO1 (AUD_3V3) leaves regulation; checks not done | [notes/speaker-hiss.md](notes/speaker-hiss.md) |
 | The lowest `arm_freq_min` of the CM5 | answered: the firmware takes 200 and up; 500-600 in use, boot problems reported below 500; small gain | [notes/arm-freq-min-cm5.md](notes/arm-freq-min-cm5.md) |
 | The plug of the RTC battery on the HackerGadgets adapter | answered: Molex 51146 ultra thin, 1.25 mm; polarity not known | [notes/rtc-battery-cm5.md](notes/rtc-battery-cm5.md) |
-| A long press of the power key does not turn off the CM5 with the 21700 board; the LED goes dim | hypothesis: the CM5 is fed from the cells past the AXP228; native CM5 button pads identified | [notes/power-key-cm5.md](notes/power-key-cm5.md) |
+| A long press of the power key does not turn off the CM5 with the 21700 board; the LED goes dim | R120 fix confirmed on the forum with the 21700 board; local voltages still to measure | [notes/power-key-cm5.md](notes/power-key-cm5.md) |
 | The AXP228 leaves I2C with a full battery (4.03 V); an undervoltage of the CM5 in the same seconds; `axp22x-soft-battery` powers off | one event logged; order of the drop and the PMIC open | [notes/pmic-silent-undervoltage.md](notes/pmic-silent-undervoltage.md) |
 
 In short:
