@@ -5,6 +5,10 @@ The name is `t<topic>_<post>.md`; `t<topic>.md` holds the whole topic,
 `t<topic>_page2.md` its posts after 100. Those of `t9157.md` to
 `t23476.md` taken on 2026-10-24 are battery topics.
 
+Posts with images link to local copies in `images/`. The original
+Markdown is in `raw/`. Each image keeps its forum upload name.
+The original URL is `https://forum.clockworkpi.com/uploads/short-url/<name>`.
+
 | file | topic |
 |---|---|
 | [t9157.md](t9157.md) | 18650 brands; size of the holder |

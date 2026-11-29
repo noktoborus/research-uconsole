@@ -4,6 +4,10 @@ Raw markdown of forum posts, from `https://forum.clockworkpi.com/raw/<topic>/<po
 The name is `t<topic>_<post>.md`. The posts on the hardware are in
 `sources/forum/` of the hardware.
 
+Posts with images link to local copies in `images/`. The original
+Markdown is in `raw/`. Each image keeps its forum upload name.
+The original URL is `https://forum.clockworkpi.com/uploads/short-url/<name>`.
+
 | file | topic |
 |---|---|
 | [t19796_4.md](t19796_4.md) | Rex: `clockworkpi-custom-battery` and its line in config.txt; taken on 2026-10-24 |
